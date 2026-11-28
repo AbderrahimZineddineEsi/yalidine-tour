@@ -1,6 +1,6 @@
 # Yalidine Tour
 
-**One courier, 201 Yalidine agencies, one shattered mosaic of Algeria. What is the shortest tour that collects every piece?**
+**One competitor, 201 Yalidine agencies, one scattered puzzle of Algeria. Who collects every piece first?**
 
 This is a university AI mini-project (genetic algorithms) taken further than the brief: instead of the 58 wilaya capitals, the tour visits **all 201 real Yalidine agencies** over **real road data** (OSRM), with an **asymmetric** cost matrix (A→B is not B→A), a **machine-learning ETA correction** trained on a Google Routes sample, and a **proven lower bound** to judge how good the tours really are.
 
@@ -8,7 +8,7 @@ This is a university AI mini-project (genetic algorithms) taken further than the
 
 ## The story
 
-A mapmaker's will leaves one rule: *the great mosaic of Algeria must be reassembled before the festival opens.* He cut it into **196 jigsaw pieces** (14 × 14) and posted one parcel to each of the **201 agencies** (5 parcels hold keepsakes instead of pieces). You are the courier: collect every parcel **once** and come back to where you started.
+Yalidine runs a competition: *the first to reassemble the great puzzle of Algeria wins.* It has **196 jigsaw pieces** (14 × 14), hidden in parcels across the **201 agencies** (5 parcels are decoys with keepsakes instead of pieces, and nobody says which). So you must visit **every** agency **once** and come back to the start line. The shortest, fastest tour wins.
 
 Why this is a real optimisation problem, not just a game:
 
