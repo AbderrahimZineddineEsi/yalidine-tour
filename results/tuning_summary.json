@@ -1,0 +1,3234 @@
+{
+  "total_wall_s": 74.4072592290031,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary_200k": [
+    {
+      "algo": "ga",
+      "name": "pop30",
+      "budget": 200000.0,
+      "mean_cost": 13536.174400000002,
+      "std_cost": 320.75397417151345,
+      "min_cost": 13277.030200000001,
+      "max_cost": 13988.1715,
+      "mean_runtime_s": 2.108865982333858,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pop50",
+      "budget": 200000.0,
+      "mean_cost": 13670.485966666667,
+      "std_cost": 312.65047990127465,
+      "min_cost": 13267.4432,
+      "max_cost": 14029.464900000008,
+      "mean_runtime_s": 1.779020516667515,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "k5",
+      "budget": 200000.0,
+      "mean_cost": 14079.180133333335,
+      "std_cost": 370.41059538573785,
+      "min_cost": 13580.114099999999,
+      "max_cost": 14466.574800000002,
+      "mean_runtime_s": 1.6501546503326001,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pc0.7",
+      "budget": 200000.0,
+      "mean_cost": 14226.362033333333,
+      "std_cost": 128.37907040407552,
+      "min_cost": 14130.645400000001,
+      "max_cost": 14407.826199999996,
+      "mean_runtime_s": 1.6896570253350849,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "default",
+      "budget": 200000.0,
+      "mean_cost": 14550.3424,
+      "std_cost": 559.1122948298869,
+      "min_cost": 13891.584600000004,
+      "max_cost": 15258.453999999994,
+      "mean_runtime_s": 1.6449826943329147,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "no_skip_clones",
+      "budget": 200000.0,
+      "mean_cost": 14988.553300000005,
+      "std_cost": 732.7332296568021,
+      "min_cost": 13954.792900000004,
+      "max_cost": 15567.494400000009,
+      "mean_runtime_s": 1.1336465246664982,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pm0.1",
+      "budget": 200000.0,
+      "mean_cost": 16490.11123333333,
+      "std_cost": 194.2525724549696,
+      "min_cost": 16237.418700000002,
+      "max_cost": 16709.789999999986,
+      "mean_runtime_s": 1.4199150096659043,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "mut_swap",
+      "budget": 200000.0,
+      "mean_cost": 18454.443466666668,
+      "std_cost": 1525.4918091356985,
+      "min_cost": 16416.770200000006,
+      "max_cost": 20086.960500000005,
+      "mean_runtime_s": 1.7481711823347723,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "mut_ins",
+      "budget": 200000.0,
+      "mean_cost": 18712.499033333344,
+      "std_cost": 660.5132793150087,
+      "min_cost": 17808.193900000013,
+      "max_cost": 19367.36040000001,
+      "mean_runtime_s": 2.1209766843312536,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pc1.0",
+      "budget": 200000.0,
+      "mean_cost": 22214.462633333325,
+      "std_cost": 1564.3454298701915,
+      "min_cost": 20143.2098,
+      "max_cost": 23923.289399999998,
+      "mean_runtime_s": 1.6215669836674351,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pm0.5",
+      "budget": 200000.0,
+      "mean_cost": 23016.023466666666,
+      "std_cost": 1146.9018491158306,
+      "min_cost": 22062.512000000002,
+      "max_cost": 24629.083599999994,
+      "mean_runtime_s": 1.4719815556672984,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pop200",
+      "budget": 200000.0,
+      "mean_cost": 26227.893400000004,
+      "std_cost": 884.9343901221044,
+      "min_cost": 24977.069300000006,
+      "max_cost": 26888.556200000017,
+      "mean_runtime_s": 1.4754113413315888,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pm0.8",
+      "budget": 200000.0,
+      "mean_cost": 26671.51513333333,
+      "std_cost": 538.5870160635448,
+      "min_cost": 26013.585299999977,
+      "max_cost": 27332.835600000017,
+      "mean_runtime_s": 1.630669993001599,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "k2",
+      "budget": 200000.0,
+      "mean_cost": 28747.640766666667,
+      "std_cost": 137.22967171692548,
+      "min_cost": 28553.612900000004,
+      "max_cost": 28848.241399999988,
+      "mean_runtime_s": 2.1786959013309874,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pop30",
+      "budget": 200000.0,
+      "mean_cost": 12282.82606666667,
+      "std_cost": 5.104296193951798,
+      "min_cost": 12275.742600000001,
+      "max_cost": 12287.57160000001,
+      "mean_runtime_s": 1.4214826643365086,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "ls_topk20",
+      "budget": 200000.0,
+      "mean_cost": 12323.085633333336,
+      "std_cost": 32.09110096816198,
+      "min_cost": 12286.785500000007,
+      "max_cost": 12364.825600000002,
+      "mean_runtime_s": 1.313192934995944,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pop50",
+      "budget": 200000.0,
+      "mean_cost": 12335.173033333334,
+      "std_cost": 51.53705925081533,
+      "min_cost": 12271.438700000004,
+      "max_cost": 12397.6597,
+      "mean_runtime_s": 1.364175970668536,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "ls_prob0.5",
+      "budget": 200000.0,
+      "mean_cost": 12355.487133333341,
+      "std_cost": 37.78400014523978,
+      "min_cost": 12302.13990000001,
+      "max_cost": 12384.806600000005,
+      "mean_runtime_s": 1.253502589665004,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_prob": 0.5
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "no_skip_clones",
+      "budget": 200000.0,
+      "mean_cost": 12363.028366666671,
+      "std_cost": 43.184302549603366,
+      "min_cost": 12326.820600000006,
+      "max_cost": 12423.724200000008,
+      "mean_runtime_s": 1.114973562999997,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pc0.7",
+      "budget": 200000.0,
+      "mean_cost": 12363.227733333335,
+      "std_cost": 50.48557269618753,
+      "min_cost": 12309.332400000003,
+      "max_cost": 12430.7298,
+      "mean_runtime_s": 1.4691822523333637,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pc1.0",
+      "budget": 200000.0,
+      "mean_cost": 12365.823000000004,
+      "std_cost": 11.558396243715759,
+      "min_cost": 12356.985199999996,
+      "max_cost": 12382.150500000009,
+      "mean_runtime_s": 1.4607815473306498,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "k5",
+      "budget": 200000.0,
+      "mean_cost": 12375.223866666673,
+      "std_cost": 30.212467228869063,
+      "min_cost": 12334.861700000007,
+      "max_cost": 12407.544200000004,
+      "mean_runtime_s": 1.4058202056670173,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pm0.8",
+      "budget": 200000.0,
+      "mean_cost": 12379.070033333332,
+      "std_cost": 22.129026365135683,
+      "min_cost": 12357.824399999994,
+      "max_cost": 12409.592799999997,
+      "mean_runtime_s": 1.499263543000173,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "default",
+      "budget": 200000.0,
+      "mean_cost": 12385.240366666667,
+      "std_cost": 43.83768892785718,
+      "min_cost": 12342.692400000004,
+      "max_cost": 12445.563900000003,
+      "mean_runtime_s": 1.4730794243320513,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pm0.5",
+      "budget": 200000.0,
+      "mean_cost": 12387.40353333334,
+      "std_cost": 40.21345205577736,
+      "min_cost": 12341.740800000005,
+      "max_cost": 12439.592500000008,
+      "mean_runtime_s": 1.3164890979993895,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "mut_swap",
+      "budget": 200000.0,
+      "mean_cost": 12387.596066666667,
+      "std_cost": 37.803929871228476,
+      "min_cost": 12334.306100000003,
+      "max_cost": 12417.961299999995,
+      "mean_runtime_s": 1.6452390969983146,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "k2",
+      "budget": 200000.0,
+      "mean_cost": 12389.189033333341,
+      "std_cost": 27.23603445025435,
+      "min_cost": 12358.33330000001,
+      "max_cost": 12424.583000000004,
+      "mean_runtime_s": 1.6941537686652737,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "mut_ins",
+      "budget": 200000.0,
+      "mean_cost": 12391.308233333335,
+      "std_cost": 34.42987236439826,
+      "min_cost": 12342.692400000004,
+      "max_cost": 12417.961299999995,
+      "mean_runtime_s": 1.7330663496662357,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pop200",
+      "budget": 200000.0,
+      "mean_cost": 12399.367566666673,
+      "std_cost": 44.37655752686728,
+      "min_cost": 12358.33330000001,
+      "max_cost": 12461.007200000004,
+      "mean_runtime_s": 1.518358826666372,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pm0.1",
+      "budget": 200000.0,
+      "mean_cost": 12400.742700000004,
+      "std_cost": 43.04658224536053,
+      "min_cost": 12358.33330000001,
+      "max_cost": 12459.770600000005,
+      "mean_runtime_s": 1.278767259333108,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "oropt_L1",
+      "budget": 200000.0,
+      "mean_cost": 12428.724033333338,
+      "std_cost": 29.792493040176034,
+      "min_cost": 12401.593700000007,
+      "max_cost": 12470.206000000006,
+      "mean_runtime_s": 1.2103416056658414,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "use_or_opt": true,
+        "or_opt_max_len": 1
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "summary_2m": [
+    {
+      "algo": "ga",
+      "name": "default",
+      "budget": 2000000.0,
+      "mean_cost": 12824.808899999996,
+      "std_cost": 106.30551192956386,
+      "min_cost": 12691.859399999998,
+      "max_cost": 12952.066999999997,
+      "mean_runtime_s": 15.142551986663117,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pop50",
+      "budget": 2000000.0,
+      "mean_cost": 12947.442066666665,
+      "std_cost": 26.327429539590337,
+      "min_cost": 12920.960499999997,
+      "max_cost": 12983.348799999994,
+      "mean_runtime_s": 15.771639523334064,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "tuned_pop30",
+      "budget": 2000000.0,
+      "mean_cost": 12980.717533333334,
+      "std_cost": 282.8419732928911,
+      "min_cost": 12669.381899999997,
+      "max_cost": 13353.875500000002,
+      "mean_runtime_s": 20.84700059766571,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "pop30",
+      "budget": 2000000.0,
+      "mean_cost": 12980.717533333334,
+      "std_cost": 282.8419732928911,
+      "min_cost": 12669.381899999997,
+      "max_cost": 13353.875500000002,
+      "mean_runtime_s": 20.431090250664663,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga",
+      "name": "k5",
+      "budget": 2000000.0,
+      "mean_cost": 13264.166766666667,
+      "std_cost": 243.77240798901275,
+      "min_cost": 13013.487999999998,
+      "max_cost": 13594.463699999997,
+      "mean_runtime_s": 14.021611119998852,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "tuned_pop30",
+      "budget": 2000000.0,
+      "mean_cost": 12238.228599999997,
+      "std_cost": 0.2658721497284296,
+      "min_cost": 12238.040599999995,
+      "max_cost": 12238.6046,
+      "mean_runtime_s": 11.128707379333113,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pop30",
+      "budget": 2000000.0,
+      "mean_cost": 12238.228599999997,
+      "std_cost": 0.2658721497284296,
+      "min_cost": 12238.040599999995,
+      "max_cost": 12238.6046,
+      "mean_runtime_s": 11.196627179000643,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "pop50",
+      "budget": 2000000.0,
+      "mean_cost": 12239.115799999998,
+      "std_cost": 0.3614729865380027,
+      "min_cost": 12238.604600000004,
+      "max_cost": 12239.371399999995,
+      "mean_runtime_s": 8.160570436002066,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "default",
+      "budget": 2000000.0,
+      "mean_cost": 12240.78536666667,
+      "std_cost": 1.0050835332888903,
+      "min_cost": 12239.371400000005,
+      "max_cost": 12241.618100000005,
+      "mean_runtime_s": 11.388204575002115,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "algo": "ga_2opt",
+      "name": "ls_topk20",
+      "budget": 2000000.0,
+      "mean_cost": 12309.345699999998,
+      "std_cost": 17.112194636770298,
+      "min_cost": 12285.508799999996,
+      "max_cost": 12324.882499999998,
+      "mean_runtime_s": 8.886885728999914,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "raw_200k": [
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 15258.453999999994,
+      "runtime_s": 1.576743218996853,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12367.4648,
+      "runtime_s": 1.4180268369964324,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 14500.988599999999,
+      "runtime_s": 1.6043047290004324,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12342.692400000004,
+      "runtime_s": 1.4563329689990496,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 13891.584600000004,
+      "runtime_s": 1.7539001350014587,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12445.563900000003,
+      "runtime_s": 1.5448784670006717,
+      "n_evals": 199999.99502487565,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 13343.3215,
+      "runtime_s": 2.153786098002456,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12285.164000000006,
+      "runtime_s": 1.409524771006545,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 13988.1715,
+      "runtime_s": 2.1213610019985936,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12287.57160000001,
+      "runtime_s": 1.5624249210013659,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 13277.030200000001,
+      "runtime_s": 2.051450847000524,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12275.742600000001,
+      "runtime_s": 1.292498301001615,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 13714.549799999992,
+      "runtime_s": 1.8012216459974297,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12336.420700000002,
+      "runtime_s": 1.4093563560018083,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 14029.464900000008,
+      "runtime_s": 2.0007159400047385,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12397.6597,
+      "runtime_s": 1.3293154510029126,
+      "n_evals": 199999.99502487565,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 13267.4432,
+      "runtime_s": 1.5351239640003769,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12271.438700000004,
+      "runtime_s": 1.3538561050008866,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 26888.556200000017,
+      "runtime_s": 1.4630414200000814,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12461.007200000004,
+      "runtime_s": 1.5173578449976048,
+      "n_evals": 199999.99999999985,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 26818.054699999997,
+      "runtime_s": 1.449726267994265,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12358.33330000001,
+      "runtime_s": 1.472448346001329,
+      "n_evals": 199999.99502487568,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 24977.069300000006,
+      "runtime_s": 1.5134663360004197,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop200",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12378.762200000006,
+      "runtime_s": 1.565270289000182,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 200,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 14407.826199999996,
+      "runtime_s": 1.7838865640005679,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12430.7298,
+      "runtime_s": 1.3228196359996218,
+      "n_evals": 199999.99502487574,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 14130.645400000001,
+      "runtime_s": 1.6199340340026538,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12309.332400000003,
+      "runtime_s": 1.5707773129979614,
+      "n_evals": 199999.99502487568,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 14140.614500000007,
+      "runtime_s": 1.6651504780020332,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc0.7",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12349.621000000005,
+      "runtime_s": 1.5139498080025078,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.7,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 23923.289399999998,
+      "runtime_s": 1.6252881830005208,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12382.150500000009,
+      "runtime_s": 1.609247628999583,
+      "n_evals": 199999.9999999998,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 22576.888699999978,
+      "runtime_s": 1.689465334005945,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12358.33330000001,
+      "runtime_s": 1.4331525129964575,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 20143.2098,
+      "runtime_s": 1.5499474339958397,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pc1.0",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12356.985199999996,
+      "runtime_s": 1.3399444999959087,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 1.0,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 16237.418700000002,
+      "runtime_s": 1.4818360799981747,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12384.124200000002,
+      "runtime_s": 1.3473566289976588,
+      "n_evals": 199999.99999999977,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 16709.789999999986,
+      "runtime_s": 1.3642892170028063,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12358.33330000001,
+      "runtime_s": 1.2568487009993987,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 16523.125,
+      "runtime_s": 1.4136197319967323,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.1",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12459.770600000005,
+      "runtime_s": 1.2320964480022667,
+      "n_evals": 199999.99502487574,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.1,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 22062.512000000002,
+      "runtime_s": 1.3299792079997133,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12380.87730000001,
+      "runtime_s": 1.2515094929985935,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 24629.083599999994,
+      "runtime_s": 1.5254115930001717,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12341.740800000005,
+      "runtime_s": 1.2902087190013845,
+      "n_evals": 199999.9950248758,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 22356.474799999993,
+      "runtime_s": 1.5605538660020102,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.5",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12439.592500000008,
+      "runtime_s": 1.4077490819981904,
+      "n_evals": 199999.9950248759,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.5,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 26668.124499999998,
+      "runtime_s": 1.6699184050012263,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12369.792900000006,
+      "runtime_s": 1.353974723999272,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 27332.835600000017,
+      "runtime_s": 1.5825776170022436,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12357.824399999994,
+      "runtime_s": 1.5313125930042588,
+      "n_evals": 199999.99502487565,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 26013.585299999977,
+      "runtime_s": 1.639513957001327,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pm0.8",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12409.592799999997,
+      "runtime_s": 1.6125033119969885,
+      "n_evals": 199999.99502487574,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.8,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 16416.770200000006,
+      "runtime_s": 1.8090193390016793,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12417.961299999995,
+      "runtime_s": 1.7973543709958903,
+      "n_evals": 199999.99999999985,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 18859.599700000002,
+      "runtime_s": 1.7167481500000576,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12334.306100000003,
+      "runtime_s": 1.6749972100005834,
+      "n_evals": 199999.99502487577,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 20086.960500000005,
+      "runtime_s": 1.71874605800258,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_swap",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12410.520800000006,
+      "runtime_s": 1.4633657099984703,
+      "n_evals": 199999.99999999985,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "swap",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 18961.94280000001,
+      "runtime_s": 2.1942314019979676,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12417.961299999995,
+      "runtime_s": 1.6532097509989399,
+      "n_evals": 199999.9999999999,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 19367.36040000001,
+      "runtime_s": 1.9243387289970997,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12342.692400000004,
+      "runtime_s": 1.519793421997747,
+      "n_evals": 199999.99502487588,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 17808.193900000013,
+      "runtime_s": 2.2443599219986936,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "mut_ins",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12413.271000000004,
+      "runtime_s": 2.0261958760020207,
+      "n_evals": 199999.99502487577,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "insertion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 28553.612900000004,
+      "runtime_s": 2.0439447030003066,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12384.650800000007,
+      "runtime_s": 1.8349471440014895,
+      "n_evals": 199999.99999999988,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 28848.241399999988,
+      "runtime_s": 2.1808829739966313,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12358.33330000001,
+      "runtime_s": 1.6611944169999333,
+      "n_evals": 199999.9950248758,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 28841.068000000014,
+      "runtime_s": 2.311260026996024,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k2",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12424.583000000004,
+      "runtime_s": 1.5863197449943982,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 2,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 13580.114099999999,
+      "runtime_s": 1.7022583299985854,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12383.265700000005,
+      "runtime_s": 1.525123152998276,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 14190.851500000004,
+      "runtime_s": 1.735494574000768,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12334.861700000007,
+      "runtime_s": 1.3912860019991058,
+      "n_evals": 199999.99999999983,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 14466.574800000002,
+      "runtime_s": 1.5127110469984473,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12407.544200000004,
+      "runtime_s": 1.3010514620036702,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12286.785500000007,
+      "runtime_s": 1.3435117459957837,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12317.6458,
+      "runtime_s": 1.3349897059961222,
+      "n_evals": 199999.99999999977,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12364.825600000002,
+      "runtime_s": 1.261077352995926,
+      "n_evals": 199999.99999999994,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "ls_prob0.5",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12302.13990000001,
+      "runtime_s": 1.2089014569937717,
+      "n_evals": 199999.9950248757,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_prob": 0.5
+      }
+    },
+    {
+      "name": "ls_prob0.5",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12384.806600000005,
+      "runtime_s": 1.242888963999576,
+      "n_evals": 199999.99502487574,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_prob": 0.5
+      }
+    },
+    {
+      "name": "ls_prob0.5",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12379.51490000001,
+      "runtime_s": 1.3087173480016645,
+      "n_evals": 199999.99502487565,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_prob": 0.5
+      }
+    },
+    {
+      "name": "oropt_L1",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12414.372399999998,
+      "runtime_s": 1.2189313490016502,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "use_or_opt": true,
+        "or_opt_max_len": 1
+      }
+    },
+    {
+      "name": "oropt_L1",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12470.206000000006,
+      "runtime_s": 1.1825137279956834,
+      "n_evals": 199999.99502487568,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "use_or_opt": true,
+        "or_opt_max_len": 1
+      }
+    },
+    {
+      "name": "oropt_L1",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12401.593700000007,
+      "runtime_s": 1.2295797400001902,
+      "n_evals": 199999.99502487565,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "use_or_opt": true,
+        "or_opt_max_len": 1
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 15567.494400000009,
+      "runtime_s": 1.1913034199969843,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 200000.0,
+      "cost": 12326.820600000006,
+      "runtime_s": 1.2674577489960939,
+      "n_evals": 199999.99999999974,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 15443.372600000002,
+      "runtime_s": 1.1330029320015456,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 200000.0,
+      "cost": 12338.540300000002,
+      "runtime_s": 1.1486917389993323,
+      "n_evals": 199999.99999999997,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 13954.792900000004,
+      "runtime_s": 1.0766332220009645,
+      "n_evals": 200000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    },
+    {
+      "name": "no_skip_clones",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 200000.0,
+      "cost": 12423.724200000008,
+      "runtime_s": 0.9287712010045652,
+      "n_evals": 199999.99502487585,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": false
+      }
+    }
+  ],
+  "raw_2m": [
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12691.859399999998,
+      "runtime_s": 14.959019417998206,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12830.500299999998,
+      "runtime_s": 15.197551547993498,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12952.066999999997,
+      "runtime_s": 15.271084993997647,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12918.895200000004,
+      "runtime_s": 21.259999207002693,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 13353.875500000002,
+      "runtime_s": 20.65958417699585,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12669.381899999997,
+      "runtime_s": 20.62141840899858,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12918.895200000004,
+      "runtime_s": 20.581379659997765,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 13353.875500000002,
+      "runtime_s": 20.797993100000895,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12669.381899999997,
+      "runtime_s": 19.913897991995327,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12983.348799999994,
+      "runtime_s": 16.324160452000797,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12920.960499999997,
+      "runtime_s": 16.232958701002644,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12938.016900000006,
+      "runtime_s": 14.75779941699875,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 13184.548600000004,
+      "runtime_s": 13.89070484900003,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 13013.487999999998,
+      "runtime_s": 13.775481750999461,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "k5",
+      "algo": "ga",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 13594.463699999997,
+      "runtime_s": 14.398646759997064,
+      "n_evals": 2000000.0,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 5,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12241.366600000005,
+      "runtime_s": 11.457597607004573,
+      "n_evals": 1999999.9950249111,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12241.618100000005,
+      "runtime_s": 11.404389183000603,
+      "n_evals": 1999999.9950249202,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "default",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12239.371400000005,
+      "runtime_s": 11.302626935001172,
+      "n_evals": 1999999.9950248913,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12238.040599999995,
+      "runtime_s": 11.15389498299919,
+      "n_evals": 1999999.9950252345,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12238.040599999997,
+      "runtime_s": 11.139624831994297,
+      "n_evals": 1999999.9950251803,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "tuned_pop30",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12238.6046,
+      "runtime_s": 11.092602323005849,
+      "n_evals": 1999999.995025218,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12238.040599999995,
+      "runtime_s": 11.339652021000802,
+      "n_evals": 1999999.9950252345,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12238.040599999997,
+      "runtime_s": 11.105459279002389,
+      "n_evals": 1999999.9950251803,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop30",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12238.6046,
+      "runtime_s": 11.144770236998738,
+      "n_evals": 1999999.995025218,
+      "cfg": {
+        "pop_size": 30,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12285.508799999996,
+      "runtime_s": 8.788506008997501,
+      "n_evals": 1999999.9950259237,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12317.6458,
+      "runtime_s": 9.11604717800219,
+      "n_evals": 1999999.9950259235,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "ls_topk20",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12324.882499999998,
+      "runtime_s": 8.75610400000005,
+      "n_evals": 1999999.9950259167,
+      "cfg": {
+        "pop_size": 100,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true,
+        "ls_top_k": 20
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 0,
+      "budget": 2000000.0,
+      "cost": 12238.604600000004,
+      "runtime_s": 7.994199887005379,
+      "n_evals": 1999999.995025179,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 1,
+      "budget": 2000000.0,
+      "cost": 12239.371399999995,
+      "runtime_s": 8.32467236899538,
+      "n_evals": 1999999.9950251973,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    },
+    {
+      "name": "pop50",
+      "algo": "ga_2opt",
+      "seed": 2,
+      "budget": 2000000.0,
+      "cost": 12239.371399999995,
+      "runtime_s": 8.162839052005438,
+      "n_evals": 1999999.9950252334,
+      "cfg": {
+        "pop_size": 50,
+        "tournament_k": 3,
+        "pc": 0.9,
+        "pm": 0.3,
+        "mutation": "inversion",
+        "elitism": 2,
+        "skip_clones": true
+      }
+    }
+  ]
+}

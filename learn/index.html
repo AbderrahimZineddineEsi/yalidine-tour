@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn This Project • 201-Agency Algeria ATSP</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnSidebarToggle" class="btn btn-icon mobile-only" aria-label="Toggle table of contents" aria-expanded="false">☰</button>
+        <a href="#project-map" class="brand-link">
+          <span class="brand-badge">TSP</span>
+          <span class="brand-text">
+            <strong>Yalidine 201-Agency ATSP</strong>
+            <small>Interactive Theory &amp; Defense Guide</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search sections &amp; glossary (e.g. asymmetric, budget, OSRM)..." aria-label="Search sections and glossary" autocomplete="off" />
+          <div id="searchResults" class="search-dropdown" hidden></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="progress-pill" title="Sections completed (run a widget or finish a quiz)">
+          <span id="progressText" class="mono">0 / 6</span>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+        <button id="btnContinue" class="btn btn-chip" title="Jump to the last section you read">Continue</button>
+        <a id="linkDashboard" class="btn btn-chip" href="http://127.0.0.1:8765/" target="_blank" rel="noopener" title="Open the Puzzle Quest dashboard (map, puzzle, Lab, Compare)" style="text-decoration:none">🎮 Dashboard</a>
+        <button id="btnOpenGlossary" class="btn btn-chip" title="Open full glossary">Glossary</button>
+        <button id="btnThemeToggle" class="btn btn-icon" aria-label="Toggle light/dark theme" title="Switch light / dark theme">☀</button>
+      </div>
+    </header>
+
+    <!-- Persistent Collapsible Sidebar TOC -->
+    <aside id="sidebar" class="sidebar" aria-label="Table of contents">
+      <div class="sidebar-header">
+        <span>Table of Contents</span>
+        <span id="jitStatusChip" class="jit-chip" title="Python Numba JIT status">Warming JIT…</span>
+      </div>
+      <nav id="tocNav" class="toc-nav"></nav>
+    </aside>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main Teaching Canvas -->
+    <main id="mainContent" class="main-content">
+      <div id="contentRoot" class="content-root">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <p>Loading the 201 Yalidine agencies and real road matrices…</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Glossary Tooltip (shared floating popover) -->
+  <div id="glossaryTooltip" class="glossary-tooltip" role="tooltip" hidden></div>
+
+  <!-- Full Glossary Drawer / Modal -->
+  <div id="glossaryModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="glossaryModalTitle">Project Glossary</h2>
+        <button id="btnCloseGlossary" class="btn btn-icon" aria-label="Close glossary">✕</button>
+      </div>
+      <input id="glossaryFilterInput" type="search" class="glossary-filter" placeholder="Filter glossary terms..." aria-label="Filter glossary terms" />
+      <div id="glossaryList" class="glossary-list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function showBootError(msg) {
+        var root = document.getElementById("contentRoot");
+        if (!root || !root.querySelector(".loading-card")) return;
+        root.innerHTML = "";
+        var card = document.createElement("div");
+        card.className = "loading-card";
+        var p = document.createElement("p");
+        p.style.color = "var(--danger-text, #f87171)";
+        p.textContent = "Failed to start application: " + msg;
+        card.appendChild(p);
+        root.appendChild(card);
+      }
+      window.addEventListener("error", function (e) {
+        var loc = e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : "";
+        showBootError((e.message || "Script error") + loc);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        var msg = e.reason && e.reason.message ? e.reason.message : String(e.reason || "Unhandled promise rejection");
+        showBootError(msg);
+      });
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

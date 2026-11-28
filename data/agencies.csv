@@ -1,0 +1,202 @@
+id,name,wilaya_code,wilaya_name,commune,address,lat,lon,source
+0,Agence Aoulef [EasyAndSpeed],1,Adrar,Aoulef,"Cité Amanat, Section 035, Groupe de propriété 026, porte N°23,Commune Aoulef, Wilaya d’Adrar",26.971047,1.083332,yalidine_site
+1,Agence Centre Ville (Adrar) [EasyAndSpeed],1,Adrar,Adrar,"Rue Allal, Section 22, Groupe de propriété 262, Porte N°01, Commune et Wilaya d’Adrar",27.877111,-0.293092,yalidine_site
+2,Agence de Adrar [Yalidine],1,Adrar,Adrar,"Rue Benhachem Maamar, Adrar",27.875696,-0.284886,yalidine_site
+3,Agence de Reggane [Yalidine],1,Adrar,Reggane,شارع الأمير عبد القادر حي 20 مسكن للتوفير و الاحتياط,26.722592,0.167566,yalidine_site
+4,Agence de Boukadir [Guepex],2,Chlef,Boukadir,"Quartier Ouest, Rue des Frères Ben Daoudia, Section 82 Groupe de Propriété N°105, Boukadir, Chlef",36.062829,1.120955,yalidine_site
+5,Agence de Chlef [Guepex],2,Chlef,Chlef,"Cité Cherifi Kadour, 113, Chlef",36.160735,1.330725,yalidine_site
+6,Agence de Chlef [Yalidine],2,Chlef,Chlef,"Route National N°4, Chlef",36.170713,1.334965,yalidine_site
+7,Agence de Chlef à coté de l'hôtel Castellum [Zimou Express],2,Chlef,Chlef,"Chlef 02000 رقم 26, شارع الإخوة شايب",36.169223,1.336439,yalidine_site
+8,Agence de Ténès [Guepex],2,Chlef,Ténès,"Bâtiment : A2 RDC Local 28, Sortie Ouest Route De Mostaganem, Ténès, Chlef",36.504732,1.286762,yalidine_site
+9,Agence Laghouat (Cité Oasis) [EasyAndSpeed],3,Laghouat,Laghouat,"Cité l'Oasis, Centre Ville, Laghouat",33.811562,2.859734,yalidine_site
+10,Agence de Aflou [Yalidine],3,Laghouat,Aflou,"Hai Zahi Ben Aïssa, Route El Bayadh (à Coté de la Centrale de Police), Aflou, Laghouat",34.111142,2.096117,yalidine_site
+11,Agence Aïn Beïda [Yalidine],4,Oum El Bouaghi,Aïn Beïda,"Cité Villigence lot: 5 N°48 Partie (A), Aïn Beïda, Oum El Bouaghi",35.798339,7.392546,yalidine_site
+12,Agence de Aïn M'lila [Yalidine],4,Oum El Bouaghi,Aïn M'lila,"Route Messas (à Côté Superette Amiche), Aïn M'lila, Oum El Bouaghi",36.046721,6.568679,yalidine_site
+13,Agence de Oum el Bouaghi [Yalidine],4,Oum El Bouaghi,Oum el Bouaghi,"Cité El Moustakbel, Oum el Bouaghi",35.871999,7.107743,yalidine_site
+14,Agence de Barika [Guepex],5,Batna,Barika,"Boulevard Azil Abdul Rahman, Rue Les Frères Debache, Route De Batna, Barika, Annaba",35.379844,5.378197,yalidine_site
+15,Agence de Merouana [Guepex],5,Batna,Merouana,"75 Logements, Ancienne Station de Taxi, Merouana, Batna",35.626566,5.913590,yalidine_site
+16,Agence des 500 Logements [Yalidine],5,Batna,Batna,"Lotissement Meddour (En Face Lycée 500 Logements), Batna",35.550625,6.154747,yalidine_site
+17,Agence du CHU Route de Tazoult [Guepex],5,Batna,Batna,"Cité Frères Lombarkia, EX Parc à Fourrage, Batna",35.531111,6.191823,yalidine_site
+18,Agence de Akbou [Yalidine],6,Béjaïa,Akbou,"Cite 16 Logement EPLF, Akbou, Béjaïa",36.459418,4.536392,yalidine_site
+19,Agence de Béjaïa (Cité Tobal) [Guepex],6,Béjaïa,Béjaïa,"Cité Tobal en Face de Syken Collège, Béjaïa",36.749449,5.071126,yalidine_site
+20,Agence de Béjaïa (Edimco) [Yalidine],6,Béjaïa,Béjaïa,"Zone Industrielle, Rue Mahfoudi Fateh, (Derrière le Centre Commercial Ritadj-Mall), Edimco, Béjaïa",36.745008,5.056511,yalidine_site
+21,Agence de El Kseur [Guepex],6,Béjaïa,El Kseur,"Rue Zema Abdelkader, Commune d’El Kseur, Béjaïa",36.680971,4.849057,yalidine_site
+22,Agence El Kantara [Yalidine],7,Biskra,El Kantara,"Coopérative El Amel Cité 5 juillet, El Kantara, Biskra",35.218028,5.710245,yalidine_site
+23,Agence Guepex Biskra Centre Ville [Guepex],7,Biskra,Biskra,"Quartier El Menchi, Section 71, Groupe de propriété n° 356.",34.837225,5.717538,nominatim
+24,Agence de Biskra (Centre Ville) [EasyAndSpeed],7,Biskra,Biskra,"Coopératif du Verger N°22 Zone Ouest, Biskra",34.864103,5.715920,yalidine_site
+25,Agence de Tolga [Guepex],7,Biskra,Tolga,نهج كرباع الرساي رسوطة الغربية بلدية طولقة ، ولاية بسكرة,34.727839,5.378846,yalidine_site
+26,Agence Béchar (Jet d'eau) [EasyAndSpeed],8,Béchar,Béchar,"Centre Ville Jet d'eau , Béchar",31.617950,-2.214671,yalidine_site
+27,Agence de Béchar (Centre Ville) [Yalidine],8,Béchar,Béchar,"Cite Hai El Badr, Lot N°50, Secteur N°49, Local 01, Béchar",31.605982,-2.232913,yalidine_site
+28,Agence Ouled Yaïch [Yalidine],9,Blida,Ouled Yaïch,"Rue de la Mosquée, Ouled Yaïch, Blida",36.495599,2.860403,yalidine_site
+29,Agence de Bab Dzair [Guepex],9,Blida,Blida,"21 Centre d'artisans, Rue d'Alger, Bab Dzair, Blida",36.472777,2.831326,yalidine_site
+30,Agence de Blida [Yalidine],9,Blida,Blida,"La zone industrielle Ben Boulaid (Devant Family Shop), Beni Mered, Blida",36.491968,2.842485,yalidine_site
+31,Agence de Boufarik [Guepex],9,Blida,Boufarik,"64 Rue Si Ben Youcef, Boufarik, Blida",36.574093,2.914074,yalidine_site
+32,Agence de Bouinan [Yalidine],9,Blida,Bouinan,"Café Sibous, Bouinan, Blida",36.532554,2.989151,yalidine_site
+33,Agence de Larbaa [Yalidine],9,Blida,Larbaa,"Stade Communal, Larbaa, Blida",36.566613,3.146472,yalidine_site
+34,Agence de Larbaa [Zimou Express],9,Blida,Larbaa,"Rue El Emir Khaled, Larbaa, Blida",36.566627,3.154398,yalidine_site
+35,Agence de Mouzaia [Guepex],9,Blida,Mouzaia,"Quartier du Marché Groupe 36, Mouzaia, Blida",36.466840,2.686859,yalidine_site
+36,Agence Aïn Bessem [Guepex],10,Bouira,Aïn Bessem,"Rue Abdelkader Bouziane, Section 46 Groupe de Propriété N°156, Aïn Bessem, Bouira",36.293843,3.675648,yalidine_site
+37,Agence de Bouira [Yalidine],10,Bouira,Bouira,"Lotissement Amar Khoudja B: 0 (A Gauche du Nouveau Rond Point d'Aigle En Allant Vers Le Boulevard), Bouira",36.370420,3.875849,yalidine_site
+38,Agence de Lakhdaria [Yalidine],10,Bouira,Lakhdaria,"Cité Si Lakhdar Derrière l'Algérienne des Eaux, à Côté du Laboratoire Boudina, Lakhdaria, Bouira",36.563973,3.599314,yalidine_site
+39,Agence de Sour El Ghouzlane [Guepex],10,Bouira,Sour El Ghouzlane,"N°03 Cité Sayeh, Section 13, Sour El Ghouzlane, Bouira",36.143072,3.695128,yalidine_site
+40,Agence Tamanrasset (Tahaggart) [Yalidine],11,Tamanrasset,Tamanrasset,"Tahaggart Charkia en Face Mosquée F.Zahraa, Tamanrasset",22.791772,5.519064,yalidine_site
+41,Agence de Tamanrasset (Gataâ El Oued) [Guepex],11,Tamanrasset,Tamanrasset,"Cité Gataâ El Oued N 742 743, Tamanrasset",22.784955,5.517134,yalidine_site
+42,Agence Cheria (Tébessa) [Guepex],12,Tébessa,Cheria,رقم 10مكرر التحصيص البلدي رقم 02,35.279056,7.757958,yalidine_site
+43,Agence de Tébessa [Yalidine],12,Tébessa,Tébessa,"Boulevard Houari Boumediene (En Face de La Pharmacie Hazourli), Tébessa",35.396637,8.109080,yalidine_site
+44,Centre de tri Skanska (Tébessa) [Yalidine],12,Tébessa,Tébessa,"Cité El Amel, Skanska, Tébessa",35.404982,8.100629,yalidine_site
+45,Agence Chetouane [Yalidine],13,Tlemcen,Chetouane,"Zone industrielle, Chetouane, Tlemcen",34.908939,-1.293047,yalidine_site
+46,Agence Remchi [Yalidine],13,Tlemcen,Remchi,"Rue Takia Ben Abdallah, GP 111, Section 62, en face de la Banque CPA Remchi et à côté de l'imprimerie Bensalah",35.064552,-1.431773,yalidine_site
+47,Agence Tlemcen (El Kiffane) [EasyAndSpeed],13,Tlemcen,Tlemcen,"Cité El Kiffane, Local 02, Section 116 llot.P:33, Tlemcen",34.888200,-1.327439,yalidine_site
+48,Agence de Maghnia [Yalidine],13,Tlemcen,Maghnia,"Tafna N°4 Cité Perri, Maghnia, Tlemcen",34.844893,-1.721599,yalidine_site
+49,Agence de Tlemcen (Bel-Air) [Guepex],13,Tlemcen,Tlemcen,"Quartier Mohammed 05, Bel-Air, Tlemcen",34.875513,-1.321159,yalidine_site
+50,Agence de Tlemcen (Mansourah) [Yalidine],13,Tlemcen,Tlemcen,"Boulevard Imama (En face la piscine Olympique), Mansourah, Tlemcen",34.881156,-1.332723,yalidine_site
+51,Agence de Tiaret (Cité Police Amar) [Yalidine],14,Tiaret,Tiaret,"Rue Police Amer, N°161, Tiaret",35.368174,1.332889,yalidine_site
+52,Agence Beni Douala [Yalidine],15,Tizi Ouzou,Beni Douala,"Beni Douala, Tizi Ouzou",36.619513,4.070628,yalidine_site
+53,Agence de Azazga [Yalidine],15,Tizi Ouzou,Azazga,"01 Rue Djurdjura, Immeuble Ait Amara (Dépôt), Azazga, Tizi Ouzou",36.743910,4.367374,yalidine_site
+54,Agence de Bekkar [Guepex],15,Tizi Ouzou,Tizi Ouzou,"Cité Bekkar Classe: 78 Propriété Groupe 137 (En Face la Placette), Bekkar, Tizi Ouzou",36.705176,4.058703,yalidine_site
+55,Agence de Boghni [Guepex],15,Tizi Ouzou,Boghni,"Local N°01 et 02, rez-de chaussée, Cité 50 logements promotionnels Bâtiment A. commune Boghni Tizi-Ouzou",36.544997,3.957443,yalidine_site
+56,Agence de Draâ Ben Khedda [Guepex],15,Tizi Ouzou,Draâ Ben Khedda,"Touares 01, Draâ Ben Khedda, Tizi Ouzou",36.728128,3.965986,yalidine_site
+57,Agence de Draâ El Mizan [Yalidine],15,Tizi Ouzou,Draâ El Mizan,"Rue Abane Ramdane, Draâ El Mizan, Tizi Ouzou",36.535417,3.827275,yalidine_site
+58,Agence de Freha [EasyAndSpeed],15,Tizi Ouzou,Freha,Freha Centre Ville Tizi Ouzou,36.756079,4.315956,yalidine_site
+59,Agence de Nouvelle Ville [Yalidine],15,Tizi Ouzou,Tizi Ouzou,"Nouvelle Ville, Tizi Ouzou",36.692987,4.051372,yalidine_site
+60,Agence de Tizi Gheniff [Guepex],15,Tizi Ouzou,Tizi Gheniff,"Rue Fatoum Amar, Rez-de-Chaussee Bt:17, N° 02, Tizi Gheniff, Tizi Ouzou",36.590319,3.774589,yalidine_site
+61,Agence Bab Ezzouar (Douzi) [Zimou Express],16,Alger,Bab Ezzouar,"58 Cité Douzi 2 Bab Ezzouar, Alger",36.729834,3.179931,yalidine_site
+62,Agence Bab Ezzouar (EPLF) [Yalidine],16,Alger,Bab Ezzouar,"EPLF, Bab Ezzouar, Alger",36.720456,3.184206,yalidine_site
+63,Agence Bir Mourad Rais [EasyAndSpeed],16,Alger,Bir Mourad Raïs,"14 Rue des Trois, Rue des Frères Bouadou, Bir Mourad Raïs, Alger",36.738515,3.053969,yalidine_site
+64,Agence Bordj El Bahri (Café Chergui) [Yalidine],16,Alger,Bordj El Bahri,"Groupe de Propriété N°3065, Section 02, RDC, Bordj El Bahri, Alger",36.780249,3.249505,yalidine_site
+65,Agence Dar Diaf [Yalidine],16,Alger,Cheraga,"Dar Diaf (à Côté De La Supérette Sedda), Cheraga, Alger",36.768251,2.964346,yalidine_site
+66,Agence El Hamiz [EasyAndSpeed],16,Alger,Dar El Beïda,"Cité les Orangers Groupe (A) Villa N°431, El Hamiz (En face le Stade), El Hamiz, Alger",36.724635,3.238675,yalidine_site
+67,Agence Les Eucalyptus [Zimou Express],16,Alger,Les Eucalyptus,"Rue Les Eucalyptus, N°56, Palais Rouge, Les Eucalyptus, Alger",36.667116,3.142731,yalidine_site
+68,Agence Mall Mohammadia (1er Étage) [Zimou Express],16,Alger,Mohammadia,"Centre Commercial - Mohammadia Mall, 1er étage, Les Bananiers, Alger",36.735098,3.175127,yalidine_site
+69,Agence Sacré-Cœur [Guepex],16,Alger,Alger Centre,"116 Didouche Mourad, Sacré Cœur, Alger",36.763583,3.047115,yalidine_site
+70,Agence de Amara [Guepex],16,Alger,Cheraga,"Zone d'Activités El Amara, Route de Ouled Fayet, Groupe N° 502, Section 4, Cheraga, Alger",36.751749,2.948776,yalidine_site
+71,Agence de Aïn Benian [Guepex],16,Alger,Aïn Benian,"19 Route Al-Jamilah, Division Kargon, Aïn Benian, Alger",36.800418,2.902576,yalidine_site
+72,Agence de Bab El Oued [Guepex],16,Alger,Bab El Oued,"107 Rue Colonel Lotfi, Bab El Oued, Alger",36.788921,3.048539,yalidine_site
+73,Agence de Baraki [Guepex],16,Alger,Baraki,"Route de Larbâa (à Coté de la Supérette Promo+), Baraki, Alger",36.665014,3.091837,yalidine_site
+74,Agence de Birkhadem [Yalidine],16,Alger,Birkhadem,"Cité Les Vergers Villa N°1, Birkhadem, Alger",36.728715,3.055324,yalidine_site
+75,Agence de Birtouta [Guepex],16,Alger,Birtouta,"06 Rue El Moudjahid Hamida Mouhamed (à Côté de Super Marquet Saadi), Birtouta, Alger",36.645369,3.004302,yalidine_site
+76,Agence de Bordj El Kiffan [Yalidine],16,Alger,Bordj El Kiffan,"Rue 1er Novembre 26 Cité Mimouni N:04, Bordj El Kiffan, Alger",36.748632,3.200529,yalidine_site
+77,Agence de DNC (Reghaïa) [Yalidine],16,Alger,Reghaïa,"Cité El Ouancharis, DNC, Route de Ain Taya (En face Société Générale), Reghaïa, Alger",36.747346,3.342359,yalidine_site
+78,Agence de Draria [Guepex],16,Alger,Draria,"Cité Darbush 145, Habitation 400, Bâtiment 2, Draria, Alger",36.721121,2.989931,yalidine_site
+79,Agence de Hussein Dey [Yalidine],16,Alger,Hussein Dey,"Route Tripoli N°152, El Magharia, Alger",36.735932,3.117009,yalidine_site
+80,Agence de Kouba [Yalidine],16,Alger,Kouba,"Lotissement 26 Tranche 56 Local:01, Ben Omar, Kouba, Alger",36.725330,3.090755,yalidine_site
+81,Agence de Ouled Fayet [Guepex],16,Alger,Ouled Fayet,"19 Route du Stade Communal, Ouled Fayet, Alger",36.731778,2.956922,yalidine_site
+82,Agence de Rouïba [Zimou Express],16,Alger,Rouïba,"Rue Hassiba Ben Bouali (Chemin Polyclinique), Rouïba, Alger",36.737553,3.280255,yalidine_site
+83,Agence de Sidi Abdellah [Zimou Express],16,Alger,Mahelma,"Cité 1400 local C6 Bt C6, Sidi Abdallah, Mahelma, Alger",36.689675,2.860836,yalidine_site
+84,Agence de Zeralda [Guepex],16,Alger,Zeralda,"Local Commercial RDC, Cité Yesswel Kouider N°01, Zeralda, Alger",36.712702,2.834316,yalidine_site
+85,Agence les Pins Maritime [Yalitec],16,Alger,Mohammadia,"Rue Les Pins Maritime, Mohammadia, Alger",36.733535,3.166237,yalidine_site
+86,HUB Cheraga (Plateau) [Yalidine],16,Alger,Cheraga,"10, Rue Aïn Benian Partie: 192 C2, Cheraga, Alger",36.774583,2.954508,yalidine_site
+87,Agence de Aïn Oussara [Yalidine],17,Djelfa,Aïn Oussara,"Cité Mohamed Boudiaf, (Rue en face la BNA, à Coté de Douche Rebhi), Ain Oussara, Djelfa",35.449996,2.904432,yalidine_site
+88,Agence de Djelfa [Yalidine],17,Djelfa,Djelfa,"Cité Boutrifis, Route de Boussaâda, Lotissement 137 N°06 Immeuble Djouaf Ameur, Djelfa",34.681044,3.277842,yalidine_site
+89,Agence Kaous (Jijel) [Yalidine],18,Jijel,Kaous,"Cité Amoura Messouad N°02, Kaous, Jijel",36.776315,5.811684,yalidine_site
+90,Agence de El Milia [Guepex],18,Jijel,El Milia,"Rue Boulakirba Zidane, El Milia, Jijel",36.748127,6.274406,yalidine_site
+91,Agence de Jijel (Bourmel) [EasyAndSpeed],18,Jijel,Jijel,"Lotissement Bourmel, Jijel",36.813864,5.742336,yalidine_site
+92,Agence de Jijel [Yalidine],18,Jijel,Jijel,"Village Mustapha RDC Route Soummam N°24, Jijel",36.821703,5.758994,yalidine_site
+93,Agence de Taher [Guepex],18,Jijel,Taher,"Immeuble des Bailleurs, Section 58, Groupement De Propriete N°111, Quartier Zemouch, Taher, Jijel",36.770149,5.894506,yalidine_site
+94,Agence Aïn Arnat [EasyAndSpeed],19,Sétif,Aïn Arnat,"400 Logements, Site N°01, Acte N°12, immeuble N°10, Aïn Arnat, Sétif",36.191472,5.329149,yalidine_site
+95,Agence Centre Ville (Cité 1014 Logts) [Yalidine,19,Sétif,Sétif,"373, Rue Merkach Abdelhamid, Ouled Braham (Coopérative Immobilière Malek Bennabi), Section 180, Copropriété N° 21, Sétif",36.195288,5.434248,yalidine_site
+96,Agence Centre Ville (La Gare) [Guepex],19,Sétif,Sétif,"Cité des Frères Mezouache, Section 240, Ilot 67, RDC, Sétif",36.188733,5.414653,yalidine_site
+97,Agence El Eulma (Cité Sonatrach Smara S) [EasyAndSpeed],19,Sétif,El Eulma,"Smara Sud, Section 14, Bloc N° 82+, Logement Participatif N° 06, El Eulma, Sétif",36.151500,5.667000,yalidine_site
+98,Agence El Hidhab [Guepex],19,Sétif,Sétif,"Cité El Hidhab, 110 Logements Participatifs, Bâtiment B, Classe 71, Sétif",36.210337,5.445401,yalidine_site
+99,Agence Maabouda [Yalidine],19,Sétif,Sétif,"Cité El Maabouda, Escalier 1 du Bâtiment (B), Section 203, Groupe 77, Parcelle 5, Sétif",36.189658,5.391858,yalidine_site
+100,Agence de Aïn Oulmene [Guepex],19,Sétif,Aïn Oulmene,"Subdivision 264, Zone Urbaine, Aïn Oulmene, Sétif",35.928534,5.296304,yalidine_site
+101,Agence de Bougaa [Guepex],19,Sétif,Bougaa,"Rue Mohamed Chinoune, Bougaa, Sétif",36.333326,5.091019,yalidine_site
+102,Agence de Tinar (Sétif) [Yalidine],19,Sétif,Sétif,"Cité 600 Logements, Tinar, Site 04, Bâtiment 19, Sétif",36.171109,5.499059,yalidine_site
+103,Desk El Eulma [Yalidine],19,Sétif,El Eulma,"Rue Abdelaziz Khaled, N°119 (à Côté du Hôtel El Bez), Eulma, Sétif",36.152251,5.695549,yalidine_site
+104,Agence de Saïda [Yalidine],20,Saïda,Saïda,"Cité Riadh (à côté de La Mosquée Riadh), Saïda",34.843302,0.156485,yalidine_site
+105,Agence Filfila [Yalidine],21,Skikda,Filfila,"Cité KHAZOUZ Tahar 32 N°16, RDC, Filfila , Skikda",36.900992,7.050328,yalidine_site
+106,Agence Tamalous [Yalidine],21,Skikda,Tamalous,"Raf Souk Villa 03 N°04, Tamalous, Skikda",36.837681,6.644939,yalidine_site
+107,Agence de Azzaba [Guepex],21,Skikda,Azzaba,"Enseigne Cité Za'Af Rabeh, Azzaba, Skikda",36.738208,7.103310,yalidine_site
+108,Agence de Collo [Guepex],21,Skikda,Collo,"Boulevard Ruwaibah Taher, Collo, Skikda",37.009471,6.565418,yalidine_site
+109,Agence de El Harrouch [Guepex],21,Skikda,El Harrouch,"Cité 24 Logements Sociaux Covalent Sonatiba, El Harrouch, Skikda",36.652697,6.842744,yalidine_site
+110,Agence de Faubourg (Skikda) [Guepex],21,Skikda,Skikda,"Rue Bachir BOUKADOUM BT: 06 local N°1, Faubroug, Skikda",36.869160,6.907465,yalidine_site
+111,Centre de tri et Agence Messiouen (Skikda) [Yalidine],21,Skikda,Skikda,"30 logement Bt 02, RDC, Skikda",36.858778,6.895958,yalidine_site
+112,Nouvelle Agence Skikda L'espérance [Yalidine],21,Skikda,Skikda,"Rue El Reboua El Djamila, Partie N°01 Rez-de-chaussée, Skikda",36.873355,6.904930,yalidine_site
+113,Agence Benhamouda (Sidi Bel Abbès) [Guepex],22,Sidi Bel Abbès,Sidi Bel Abbes,"Benhamouda, (Monté Sogral avant la mosquée El Safaa), Sidi Bel Abbès",35.222296,-0.625737,yalidine_site
+114,Agence Sidi Bel Abbès [Yalidine],22,Sidi Bel Abbès,Sidi Bel Abbes,"Rue Mascara, (à Coté de l'hôtel Beni Talla), Sidi Bel Abbès",35.184342,-0.614198,yalidine_site
+115,Agence El Hadjar [Yalidine],23,Annaba,El Hadjar,"Rue Larbi Ben M'Hidi, El Hadjar, Annaba",36.802987,7.739186,yalidine_site
+116,Agence de El Bouni [Guepex],23,Annaba,El Bouni,"Section N°47, Groupe de propriété N°135, Immeuble N°01, El Bouni, Annaba",36.855907,7.750210,yalidine_site
+117,Agence de Sidi Achour [GHANZOH Express By Yalidine],23,Annaba,Annaba,"Résidence Belle Vue, Rte de Sidi Achour, Annaba",36.885157,7.714915,yalidine_site
+118,Agence de Sidi Brahim [Guepex],23,Annaba,Annaba,"Champs de Mars Numéro N°3, Annaba",36.892621,7.752825,yalidine_site
+119,Agence de Valmascort [Yalidine],23,Annaba,Annaba,"Avenue Seddik Benyahia Résidence (Fadi el Djamal), Annaba",36.917001,7.752744,yalidine_site
+120,Agence les Allmands (Almaali) [Easy and Speed],23,Annaba,Annaba,"Cité des 600 Logements, Almaali Market Les Allmands",36.893127,7.722886,yalidine_site
+121,Agence de Guelma [Yalidine],24,Guelma,Guelma,"Route Aïn Larbi, local N°01, Guelma",36.455978,7.426380,yalidine_site
+122,Agence de Oued Zenati [Guepex],24,Guelma,Oued Zenati,"Magasin N°02 Oued Zenati, Guelma",36.307923,7.160464,yalidine_site
+123,Agence El Khroub [Guepex],25,Constantine,El Khroub,"Cité Bouhali Mohamed Said, El Khroub, Constantine",36.264497,6.689404,yalidine_site
+124,Agence Nouvelle Ville Ali Mendjeli [Yalidine],25,Constantine,El Khroub,"Zone d'Activité N°47 Nouvelle Ville Ali Mendjeli, El Khroub, Constantine",36.259922,6.593449,yalidine_site
+125,Agence de Belle Vue [Yalidine],25,Constantine,Constantine,"70 Rue Belle Vue, Les Combattants (Ancienne Ville), Constantine",36.353000,6.608104,yalidine_site
+126,Agence de Didouche Mourad [Yalidine],25,Constantine,Didouche Mourad,"El Riadh N°10, Didouche Mourad, Constantine",36.448332,6.630756,yalidine_site
+127,Agence de Sidi Mabrouk [Guepex],25,Constantine,Constantine,"09, Rue Lâraquib Ahmed, Sidi Mabrouk, Constantine",36.361170,6.636566,yalidine_site
+128,Agence de Zouaghi (Constantine) [Zimou Express],25,Constantine,Constantine,"Lot N°01, 212, Aïn el Bey, Zouaghi, Constantine",36.312335,6.625446,yalidine_site
+129,Agence Berrouaghia [Guepex],26,Médéa,Berrouaghia,"Lotissement Ali Ben Haoua Cité Mohammedi, Berrouaghia, Médéa",36.132400,2.911086,yalidine_site
+130,Agence Ksar Boukhari [Yalidine],26,Médéa,Ksar Boukhari,"Rue Zibouche Zebra, Ksar El Boukhari, Médéa",35.873566,2.760218,yalidine_site
+131,Agence de Beni Slimane [Yalidine],26,Médéa,Beni Slimane,"Ilot de Propriété N° 44, Section 44, Lotissement 55, Quote-part ,Beni Slimane, Médéa",36.228267,3.310825,yalidine_site
+132,Agence de Médéa (M’sallah) [Yalidine],26,Médéa,Médéa,"Rue M’sallah, Médéa",36.258969,2.761278,yalidine_site
+133,Agence de Médéa (Pole Urbain) [Guepex],26,Médéa,Médéa,"Cité 80 Logs LSP Pole Urbain (à Côté de la Station de Service Benhafri), Médéa",36.267664,2.790695,yalidine_site
+134,Agence de Tablat [Yalidine],26,Médéa,Tablat,"Rue Nationale N°08, Tablat, Médéa",36.406657,3.322472,yalidine_site
+135,Agence de Kharouba (Mostaganem) [Guepex],27,Mostaganem,Mostaganem,"Cité 600 Logement Kharouba, Mostaganem",35.975043,0.106769,yalidine_site
+136,Agence de Mostaganem (Salamandre) [Yalidine],27,Mostaganem,Mostaganem,"Salamandre (Rond Point de La Douane), Mostaganem",35.921355,0.073187,yalidine_site
+137,Agence M'Sila (Salem Shopping Mall) [Yalidine],28,M'Sila,M'Sila,"Centre Commercial Salem Shopping Mall, (En Face la Daïra), M'Sila",35.711826,4.533468,yalidine_site
+138,Agence Sidi Aïssa [Guepex],28,M'Sila,Sidi Aïssa,"Cité El Wiam El Madani, Ilot de Propriété 05, Section 46, Immeuble E03, Local 07, Sidi Aïssa, M'Sila",35.872334,3.783004,yalidine_site
+139,Agence de Berhoum [Guepex],28,M'Sila,Berhoum,"Local N°03, Groupe de Propriété 333, Section 02, Quartier Zigoud Youcef, Barhoum, M'Sila",35.657094,5.030349,yalidine_site
+140,Agence de Bou Saâda [Yalidine],28,M'Sila,Bou Saâda,"Cité 20 Août 636 N°05 A, Bou Saâda, M'Sila",35.220313,4.178352,yalidine_site
+141,Agence de Mascara [Yalidine],29,Mascara,Mascara,"Zone 08 à Côté de La Poste Emir Abdelkader, Mascara",35.401212,0.149398,yalidine_site
+142,Agence de Sig [Yalidine],29,Mascara,Sig,"Rue Zirout Youcef, Sig, Mascara",35.530661,-0.198535,yalidine_site
+143,Agence de Tighennif [Yalidine],29,Mascara,Tighennif,"Rue Bahloul Brahim, Tighennif, Mascara",35.415669,0.326133,yalidine_site
+144,Agence de Hassi Messaoud [Yalidine],30,Ouargla,Hassi Messaoud,"Derrière la CNAS, à côté de la Clinique Ibn Sina, Hassi Messaoud, Ouargla",31.688989,6.068569,yalidine_site
+145,Agence de Ouargla (Centre Ville) [Guepex],30,Ouargla,Ouargla,"Cité Herkat , Ouargla",31.962967,5.324183,yalidine_site
+146,Agence de Ouargla (Chetti el Wekal) [Yalidine],30,Ouargla,Ouargla,"Avenue 1er novembre 1954, El Mkhadma, (Arrêt de Tram Chetti el Wekal), Ouargla",31.942699,5.312771,yalidine_site
+147,Agence Belkaïd (Oran) [EasyAndSpeed],31,Oran,Bir El Djir,"Groupe 122 Logement - Résidence ILAF Belkaïd, Oran",35.743833,-0.543954,yalidine_site
+148,Agence Cité Djamel [Guepex],31,Oran,Oran,"Rond-Point Cité Djamel (En Allant vers Hai Sabah), Cité Djamel, Oran",35.696729,-0.602461,yalidine_site
+149,Agence El Morchid [Yalidine],31,Oran,Bir El Djir,"Coopérative Immobilière Dar El Amel N°68, El Morchid, Bir El Djir, Oran",35.710493,-0.586931,yalidine_site
+150,Agence Fernand Ville [Yalidine],31,Oran,Bir El Djir,"65, Rue 1er Novembre Hai Khemisti ,Part 4 (Mosquée El Kods), Fernand Ville, Bir El Djir, Oran",35.730398,-0.579044,yalidine_site
+151,Agence Maraval [Guepex],31,Oran,Oran,"Cité El Othmania, Rue Boubkeur Belkaid N°01, Local N°01, RDC, Oran",35.671703,-0.651147,yalidine_site
+152,Agence de Arzew [Guepex],31,Oran,Arzew,"17 Lotissement N°66 Plan Lot 167, Arzew, Oran",35.847337,-0.317847,yalidine_site
+153,Agence de Gambetta [Zimou Express],31,Oran,Oran,"54, Avenue d'Arcole, Bouguerri Khelifa, Gambetta, Oran",35.705842,-0.611641,yalidine_site
+154,Agence de El Bayadh [Yalidine],32,El Bayadh,El Bayadh,"Rue Mohamed Touil (à Coté Auberge Hanna), El Bayadh",33.676397,1.030986,yalidine_site
+155,Agence de Illizi [Guepex],33,Illizi,Illizi,"Chemin Aïn El Kours Cité Salam, Illizi",26.506170,8.489622,yalidine_site
+156,Agence de In Amenas [Guepex],33,Illizi,In Amenas,"Section 12, Groupe de Propriété 56, 342 Logements, In Amenas, Illizi",28.050180,9.578836,yalidine_site
+157,Agence BBA (Nouveau Lycée) [Guepex],34,Bordj Bou Arréridj,Bordj Bou Arreridj,محلات تجارية الطيب خيرة قسم 118 مم 66 بورج بوعريريج,36.067639,4.751931,yalidine_site
+158,Agence Bordj Bou Arreridj [Yalidine],34,Bordj Bou Arréridj,Bordj Bou Arreridj,"Cité 17 Octobre Rue Ameur Tahar N°5, Bordj Bou Arreridj",36.066453,4.769204,yalidine_site
+159,Agence de Ras El Oued [Guepex],34,Bordj Bou Arréridj,Ras El Oued,"Lotissement de 399 Lots – Section 38, Groupe de Propriété N°123, Ras El Oued, Bordj Bou Arreridj",35.953356,5.034864,yalidine_site
+160,Agence Boudouaou [Guepex],35,Boumerdès,Boudouaou,مشروع 36 مسكن ترقوي اجتماعي عمارة ا حصة 13 طابق ارضي بن عجال بودواو ولاية بومرداس,36.726787,3.400132,yalidine_site
+161,Agence Ouled Moussa [Yalidine],35,Boumerdès,Ouled Moussa,"Quartier Baroudi, Section 12 Groupe de Propriété N°137, Ouled Moussa, Boumerdès",36.682171,3.369391,yalidine_site
+162,Agence de Bordj Menaiel [Guepex],35,Boumerdès,Bordj Menaiel,"Rue Bouira Boualem, Section 02 Magasin 02, Bordj Menaiel, Boumerdès",36.738152,3.722018,yalidine_site
+163,Agence de Boumerdès [Yalidine],35,Boumerdès,Boumerdes,"Cité Foés bâtiment B local N°04, Boumerdès",36.751004,3.457472,yalidine_site
+164,Agence Dréan (El Tarf) [Yalidine],36,El Tarf,Dréan,"Rue lmzaouda Al-Arbi el Dréan, El Tarf",36.684014,7.748789,yalidine_site
+165,Agence de El Tarf [Yalidine],36,El Tarf,El Tarf,"Rue N°44 Cité Les Vergers, El Tarf",36.767088,8.308140,yalidine_site
+166,Agence de Tindouf [Yalidine],37,Tindouf,Tindouf,"Cites Moussani (à Coté de La Radio), Tindouf",27.668618,-8.142958,yalidine_site
+167,Agence de Ammari [Yalidine],38,Tissemsilt,Ammari,"Ammari, Tissemsilt",35.609418,1.809868,yalidine_site
+168,Agence de Tissemsilt [Yalidine],38,Tissemsilt,Tissemsilt,"Rue Bouis Ali N°33 B Section 067 Groupe de Propriété 048, Tissemsilt",35.608883,1.802144,yalidine_site
+169,Agence de El Oued [Yalidine],39,El Oued,El Oued,"Cité El Moudjahidine (En Face Pharmacie Daghoum), El Oued",33.352774,6.847477,yalidine_site
+170,Agence Route de Meskiana [Yalidine],40,Khenchela,Khenchela,"Route de Meskiana N°30 Lot 66, Khenchela",35.431541,7.150444,yalidine_site
+171,Agence Sedrata [Yalidine],41,Souk Ahras,Sedrata,"Rue 20 août 1956, Sedrata, Souk Ahras",36.132841,7.533730,yalidine_site
+172,Agence de Souk Ahras [Yalidine],41,Souk Ahras,Souk Ahras,"Cité El Louz Lot 64 (les Amandiers), Souk Ahras",36.274006,7.954880,yalidine_site
+173,Agence Bou Ismaïl [Yalidine],42,Tipaza,Bou Ismaïl,"Lotissement Polyclinique, Bou Ismaïl, Tipaza",36.646787,2.689631,yalidine_site
+174,Agence Cherchell [Guepex],42,Tipaza,Cherchell,"N°05 Rue MELHANI Abderrahmane, Cherchell, Tipaza",36.605856,2.190668,yalidine_site
+175,Agence Hadjout (Rue de stade) [EasyAndSpeed],42,Tipaza,Hadjout,"Rue de stade RDC, Hadjout, Tipaza",36.516211,2.409987,yalidine_site
+176,Agence Koléa [Guepex],42,Tipaza,Koléa,"Lotissement Amara N°1 Route de Fouka (En Face CEM Noureddine Bouguera), Koléa, Tipaza",36.645818,2.760052,yalidine_site
+177,Agence Tipaza [Yalidine],42,Tipaza,Tipaza,"24 Cité M'hamed Bougara (El Garari), Tipaza",36.587893,2.439693,yalidine_site
+178,Agence de Chelghoum Laid [Yalidine],43,Mila,Chelghoum Laid,"Rue 01 Novembre, A Côté d'Hôtel El Rhumel, Chelghoum Laid, Mila",36.159007,6.160283,yalidine_site
+179,Agence de Ferdjioua [Guepex],43,Mila,Ferdjioua,"Local 01, Lot 04, Numéro 04, Lotissement de la Coopérative Immobilière El Wifaq, Ferdjioua, Mila",36.412609,5.940197,yalidine_site
+180,Agence de Mila [Yalidine],43,Mila,Mila,"RDC, Rue Benkara Nouar, Mila",36.453507,6.261648,yalidine_site
+181,Centre de tri Mila [Yalidine],43,Mila,Mila,"Rue de Zerghia (à Côté du Point de Vente IRIS et Gam Assurance), Mila",36.452966,6.256460,yalidine_site
+182,Agence Centre Ville (Aïn Defla) [Yalidine],44,Aïn Defla,Aïn Defla,"Rue Tberbi Tayeb, local N:04 et 05, Centre Ville, Aïn Defla",36.263918,1.967369,yalidine_site
+183,Agence El Attaf [Yalidine],44,Aïn Defla,El Attaf,"Rue Mohamed Khemisti, Local A02 et A03, El Attaf , Aïn Defla",36.225828,1.677793,yalidine_site
+184,Agence de Aïn Defla [Guepex],44,Aïn Defla,Aïn Defla,"Cite Khyat Mohammed (L’Arrêt De La Zone Industrielle En Face La Pompe d'essence), Aïn Defla",36.251408,1.941504,yalidine_site
+185,Agence de Khemis Miliana [Guepex],44,Aïn Defla,Khemis Miliana,Rue ben maiza khemis miliana,36.261422,2.211292,yalidine_site
+186,Agence de Mecheria [Guepex],45,Naâma,Mecheria,"Rue Ben Mustapha El Tahar, section 12, groupe de propriétés n° 263, commune Mécheria- Naâma",33.547018,-0.279761,yalidine_site
+187,Agence de Aïn Témouchent [Yalidine],46,Aïn Témouchent,Aïn Témouchent,"Sonne N:5/ N:605/ D:228 Logements, Hai Zitoun (à coté de la nouvelle agence de transport), Aïn Témouchent",35.311608,-1.146841,yalidine_site
+188,Agence de Beni Saf [Guepex],46,Aïn Témouchent,Beni Saf,"Cité Sohbi, Zone Urbaine (En Face de la pompe d'essence), Beni Saf. Aïn Témouchent",35.305735,-1.352466,yalidine_site
+189,Agence de Bouhraoua (Ghardaïa) [Yalidine],47,Ghardaïa,Ghardaïa,"Bouhraoua (En face Centre d'Exposition), Ghardaïa",32.518557,3.669624,yalidine_site
+190,Agence de Hadj Messaoud [Yalidine],47,Ghardaïa,Ghardaïa,"DIST: 019 IL: 459 Cité Hadj Messaoud, Ghardaïa",32.494651,3.683576,yalidine_site
+191,Agence de Thenia (Ghardaïa) [Guepex],47,Ghardaïa,Ghardaïa,"Thenia à Coté de Lycée Moufdi Zakaria, Ghardaïa",32.514224,3.680929,yalidine_site
+192,Agence de Relizane [Yalidine],48,Relizane,Relizane,"Boulevard 69, Zaghloul (En Face La Banque d'Algérie), Relizane",35.742563,0.554692,yalidine_site
+193,Agence de Timimoun [Yalidine],49,Timimoun,Timimoun,"Rue Mohamed El Hashemi, Timimoun",29.259280,0.230956,yalidine_site
+194,Agence de Ouled Djellal [Yalidine],51,Ouled Djellal,Ouled Djellal,"Rue Gasmi Ibrahim (En Face Ecole Mazen School), Ouled Djellal",34.436926,5.069069,yalidine_site
+195,Agence de In Salah [Yalidine],53,In Salah,In Salah,"Centre ville (à Côté de la Poste et la Maison de Jeune), In Salah",27.197749,2.478836,yalidine_site
+196,Agence de Touggourt [Yalidine],55,Touggourt,Touggourt,"Cité Rimal 01 (à Coté de La Pharmacie Harkati Route Nationale N°03), Touggourt",33.100261,6.052442,yalidine_site
+197,Agence de Djanet [Guepex],56,Djanet,Djanet,"Tin Khatma, Djanet",24.559862,9.481857,yalidine_site
+198,Agence de Djamaa [Guepex],57,El M'Ghair,Djamaa,"Cité Essalam (à Côté Du Clinique Douaa), Djamaa, El M'Ghair",33.533843,5.983140,yalidine_site
+199,Agence de El M'Ghair [Yalidine],57,El M'Ghair,El M'Ghair,"Lotissement 360 Logements Nouvelle Zone Urbaine, El M'Ghair",33.955759,5.908903,yalidine_site
+200,Agence de El Menia [Yalidine],58,El Menia,El Menia,"Route Unite Africaine, El Menia",30.578858,2.880253,yalidine_site

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yalidine Tour • Algeria ATSP Simulation</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/leaflet/leaflet.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Transport Controls -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo">Y</div>
+        <div>
+          <h1>Yalidine Tour</h1>
+          <p class="subtitle">201 agencies • 55 wilayas • one courier • one stolen mosaic</p>
+        </div>
+      </div>
+
+      <div class="run-controls">
+        <label class="field-inline">
+          <span>Run</span>
+          <select id="runSelect" title="Select algorithm run from results/runs/"></select>
+        </label>
+        <button id="btnLab" class="btn btn-accent" title="Pick any trained model, change parameters and train live">
+          🧪 Lab
+        </button>
+        <button id="btnCompare" class="btn btn-accent" title="Compare two runs: routes, edges, cost, gaps, convergence">
+          ⚖ Compare
+        </button>
+        <button id="btnCustomModal" class="btn btn-secondary" title="Load any custom permutation or JSON run">
+          + Load Path
+        </button>
+        <button id="btnExportVideo" class="btn btn-secondary" title="Generate and download a side-by-side 720p MP4 video">
+          🎬 Export MP4
+        </button>
+        <button id="btnStory" class="btn btn-secondary" title="Mission briefing: why are we doing this tour?">📖 Story</button>
+        <a id="linkLearn" class="btn btn-secondary btn-link" href="http://127.0.0.1:8770/" target="_blank" rel="noopener" title="Open the interactive learning site (start it with scripts/serve_all.py)">📘 Learn</a>
+      </div>
+
+      <div class="transport-bar">
+        <button id="btnReset" class="btn btn-icon" title="Reset to start">↺</button>
+        <button id="btnStepBack" class="btn btn-icon" title="Step backward">◀</button>
+        <button id="btnPlayPause" class="btn btn-primary">▶ Play</button>
+        <button id="btnStepFwd" class="btn btn-icon" title="Step forward">▶</button>
+
+        <label class="field-inline">
+          <span>Speed</span>
+          <select id="speedSelect">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="5">5×</option>
+            <option value="15">15×</option>
+            <option value="40">40×</option>
+          </select>
+        </label>
+
+        <div class="scrubber-wrap">
+          <input id="stepScrubber" type="range" min="0" max="202" value="0" />
+          <span id="scrubberLabel" class="mono">Stop 0 / 201</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Run quality strip: where does this run sit between the lower bound and the reference? -->
+    <div id="qualityStrip" class="quality-strip"></div>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left: Interactive Algeria Map -->
+      <section class="panel map-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="dot-live"></span>
+            <h2>Algeria Tour Map</h2>
+            <span id="activeLegBadge" class="pill pill-muted">Ready at Depot</span>
+          </div>
+          <div class="map-actions">
+            <select id="mapStyleSelect" title="Select map layer (no API key required)">
+              <option value="esri-dark" selected>Dark Map (No Key)</option>
+              <option value="osm">OpenStreetMap (No Key)</option>
+              <option value="esri-sat">Satellite (No Key)</option>
+              <option value="vector">Vector Algeria (Offline)</option>
+            </select>
+            <div class="segmented" id="cameraModeToggle" title="Camera tracking mode">
+              <button data-cam="fixed" class="seg-btn active">Fixed View</button>
+              <button data-cam="auto-zoom" class="seg-btn">Auto-Zoom</button>
+            </div>
+            <button id="btnFitMap" class="btn btn-chip" title="Reset to Fixed View of all Algeria">
+              Fit All
+            </button>
+          </div>
+        </div>
+
+        <div class="map-viewport">
+          <div id="leafletMap"></div>
+          <canvas id="vectorMap"></canvas>
+          <div id="mapTooltip" class="floating-tooltip" hidden></div>
+
+          <!-- Floating Current Stop HUD -->
+          <div class="map-hud" id="mapHud">
+            <div class="hud-row">
+              <span class="hud-label">CURRENT / NEXT</span>
+              <span id="hudLegStats" class="mono hud-stat">0.0 km</span>
+            </div>
+            <div id="hudRouteText" class="hud-route">Press Play to start collecting puzzle pieces</div>
+            <div id="hudSubText" class="hud-sub">Starting depot awaiting departure</div>
+          </div>
+
+          <!-- Floating Pickup Toast -->
+          <div id="pickupToast" class="pickup-toast" hidden></div>
+        </div>
+      </section>
+
+      <!-- Right: 14x14 Puzzle Assembly + Live Telemetry -->
+      <section class="right-column">
+        <!-- Puzzle Panel -->
+        <div class="panel puzzle-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <h2>14×14 Puzzle Assembly</h2>
+              <span id="puzzleStatePill" class="pill pill-sky">0 / 196 pcs</span>
+            </div>
+            <div class="puzzle-toolbar">
+              <select id="themeSelect" title="Puzzle artwork theme">
+                <option value="algeria">Algeria Panorama</option>
+                <option value="mosaic">Yalidine Mosaic</option>
+                <option value="blueprint">Network Blueprint</option>
+              </select>
+              <label class="seed-box" title="Random drop distribution seed">
+                <span>Seed</span>
+                <input id="puzzleSeedInput" type="number" value="42" min="1" max="99999" />
+              </label>
+              <button id="btnReshuffle" class="btn btn-chip" title="Randomize piece locations across the 201 agencies">
+                Shuffle
+              </button>
+            </div>
+          </div>
+
+          <div class="puzzle-body">
+            <div class="board-wrap">
+              <canvas id="puzzleBoardCanvas"></canvas>
+              <div id="completeBanner" class="complete-banner" hidden>
+                <strong>PUZZLE COMPLETE!</strong>
+                <span>196/196 pieces chained • 201/201 agencies visited</span>
+              </div>
+            </div>
+
+            <div class="puzzle-side">
+              <div class="subpanel">
+                <div class="subpanel-head">
+                  <span>Loose Unchained Pieces</span>
+                  <span id="looseCountBadge" class="mono badge-warn">0 waiting</span>
+                </div>
+                <div id="looseTray" class="loose-tray"></div>
+              </div>
+
+              <div class="subpanel">
+                <div class="subpanel-head">
+                  <span>Special Agency Drops (5)</span>
+                  <span id="specialCountBadge" class="mono badge-gold">0 / 5</span>
+                </div>
+                <div id="specialSlots" class="special-slots"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrics Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Distance Traveled</div>
+            <div class="kpi-value mono" id="kpiDist">0.0 km</div>
+            <div class="kpi-sub mono" id="kpiDistTotal">of 15,567.5 km (0.0%)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">OSRM / Calibrated ETA</div>
+            <div class="kpi-value mono" id="kpiDur">0.0 h</div>
+            <div class="kpi-sub mono" id="kpiEta">ETA: 0.0 h / 263.0 h</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Puzzle Chains</div>
+            <div class="kpi-value mono" id="kpiChains">0 active</div>
+            <div class="kpi-sub mono" id="kpiLargestChain">Largest chain: 0 pcs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Agencies & Wilayas</div>
+            <div class="kpi-value mono" id="kpiAgencies">0 / 201</div>
+            <div class="kpi-sub mono" id="kpiWilayas">0 / 55 wilayas covered</div>
+          </div>
+        </div>
+
+        <!-- Bottom Diagnostics Tabs -->
+        <div class="panel tabs-panel">
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="feed">Live Event Feed</button>
+            <button class="tab-btn" data-tab="ga">GA Convergence & Metrics</button>
+            <button class="tab-btn" data-tab="analytics">Tour Breakdown & Stops</button>
+          </div>
+
+          <div class="tab-content active" id="tab-feed">
+            <div id="eventFeed" class="event-feed"></div>
+          </div>
+
+          <div class="tab-content" id="tab-ga">
+            <div class="ga-meta-grid" id="gaMetaGrid"></div>
+            <div class="chart-wrap">
+              <canvas id="convergenceCanvas"></canvas>
+              <div id="chartTooltip" class="floating-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-analytics">
+            <div id="analyticsSummary" class="analytics-summary"></div>
+            <div class="stops-table-wrap">
+              <table class="stops-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Agency</th>
+                    <th>Wilaya</th>
+                    <th>Drop</th>
+                    <th>Leg km</th>
+                    <th>Total km</th>
+                  </tr>
+                </thead>
+                <tbody id="stopsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lab drawer: model library, live training, bounds -->
+  <aside id="labDrawer" class="drawer" hidden aria-label="Lab">
+    <div class="drawer-head">
+      <h2>🧪 Lab</h2>
+      <div class="drawer-tabs" id="labTabs">
+        <button class="lab-tab active" data-labtab="library">Model library</button>
+        <button class="lab-tab" data-labtab="train">Train live</button>
+        <button class="lab-tab" data-labtab="bounds">LB &amp; REF</button>
+      </div>
+      <button id="btnCloseLab" class="btn btn-icon" aria-label="Close lab">✕</button>
+    </div>
+    <div class="drawer-body">
+      <section id="labLibrary" class="lab-pane active"></section>
+      <section id="labTrain" class="lab-pane"></section>
+      <section id="labBounds" class="lab-pane"></section>
+    </div>
+  </aside>
+
+  <!-- Compare overlay -->
+  <div id="compareOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Compare two runs">
+    <div class="overlay-card">
+      <div class="overlay-head">
+        <h2>⚖ Compare two runs</h2>
+        <div class="cmp-pickers">
+          <label class="cmp-pick a">A <select id="cmpSelectA"></select></label>
+          <button id="cmpSwap" class="btn btn-icon" title="Swap A and B">⇄</button>
+          <label class="cmp-pick b">B <select id="cmpSelectB"></select></label>
+        </div>
+        <div class="cmp-actions">
+          <button id="cmpVideo" class="btn btn-secondary" title="Render a side-by-side comparison MP4 of these two runs">🎬 Comparison MP4</button>
+          <button id="cmpClose" class="btn btn-icon" aria-label="Close compare">✕</button>
+        </div>
+      </div>
+      <div id="cmpBody" class="overlay-body"></div>
+    </div>
+  </div>
+
+  <!-- Story / mission briefing -->
+  <div id="storyModal" class="modal-backdrop" hidden>
+    <div class="modal-card story-card">
+      <div class="modal-header">
+        <h3>📖 Mission briefing: the Mosaic of the 201 agencies</h3>
+        <button id="btnCloseStory" class="btn btn-icon">✕</button>
+      </div>
+      <div id="storyBody" class="story-body"></div>
+    </div>
+  </div>
+
+  <!-- Custom Path Loader Modal -->
+  <div id="customModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Load Custom Algorithm Path</h3>
+        <button id="btnCloseModal" class="btn btn-icon">✕</button>
+      </div>
+      <p class="modal-desc">
+        Upload a run <code>.json</code> file or paste either a full run object (<code>{"perm": [...]}</code>)
+        or a permutation array (<code>[12, 13, ...]</code> of 201 agency IDs).
+      </p>
+      <div class="modal-upload">
+        <input id="customFileInput" type="file" accept=".json,application/json" />
+      </div>
+      <textarea id="customJsonInput" rows="7" placeholder='{"name": "2opt_run", "perm": [0, 1, 2, ...]}'></textarea>
+      <div id="customError" class="modal-error" hidden></div>
+      <div class="modal-actions">
+        <button id="btnCancelModal" class="btn btn-secondary">Cancel</button>
+        <button id="btnApplyCustom" class="btn btn-primary">Simulate Path</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

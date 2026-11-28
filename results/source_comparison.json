@@ -1,0 +1,103 @@
+{
+  "sample_counts": {
+    "google_sample_rows": 8250,
+    "skipped_diagonal": 45,
+    "skipped_failed_or_nan": 0,
+    "valid_compared_pairs": 8205
+  },
+  "distance_osrm_vs_google": {
+    "count": 8205,
+    "mape_pct": 3.6197562681071354,
+    "median_ratio": 0.9906531965759237,
+    "pearson_r": 0.9976729819635507,
+    "mae_km": 19.951796185252896
+  },
+  "duration_osrm_vs_google": {
+    "count": 8205,
+    "mape_pct": 9.643654911001553,
+    "median_ratio": 1.0430103995621236,
+    "pearson_r": 0.9953283936677435,
+    "mae_s": 2881.1832419256552,
+    "mae_min": 48.01972069876092,
+    "median_ratio_by_distance_band_km": {
+      "<50": {
+        "count": 326,
+        "median_ratio": 0.760899226764029
+      },
+      "50-200": {
+        "count": 1139,
+        "median_ratio": 0.9381746677515596
+      },
+      "200-500": {
+        "count": 2796,
+        "median_ratio": 1.0205295452348981
+      },
+      "500-1000": {
+        "count": 2269,
+        "median_ratio": 1.067191487312822
+      },
+      ">1000": {
+        "count": 1675,
+        "median_ratio": 1.1110949852118173
+      }
+    },
+    "median_ratio_by_stratum_pair": {
+      "north->north": {
+        "count": 4680,
+        "median_ratio": 1.003775359215425
+      },
+      "north->highlands": {
+        "count": 611,
+        "median_ratio": 1.0463997269935161
+      },
+      "north->south": {
+        "count": 927,
+        "median_ratio": 1.0993945682395132
+      },
+      "highlands->north": {
+        "count": 539,
+        "median_ratio": 1.0382887467287003
+      },
+      "highlands->highlands": {
+        "count": 58,
+        "median_ratio": 1.167823210694353
+      },
+      "highlands->south": {
+        "count": 99,
+        "median_ratio": 1.1383315193730952
+      },
+      "south->north": {
+        "count": 989,
+        "median_ratio": 1.117769391268656
+      },
+      "south->highlands": {
+        "count": 122,
+        "median_ratio": 1.169389955103525
+      },
+      "south->south": {
+        "count": 180,
+        "median_ratio": 1.0974572227183752
+      }
+    }
+  },
+  "osrm_full_matrix": {
+    "n_agencies": 201,
+    "valid_off_diagonal_pairs": 40200,
+    "missing_off_diagonal_pairs": 0,
+    "pearson_r_distance_duration": 0.991406252707776,
+    "distance_asymmetry": {
+      "count": 40200,
+      "mean": 0.00908314842418075,
+      "median": 0.002030733985898428,
+      "p95": 0.045099918950837134,
+      "max": 1.101585985280398
+    },
+    "duration_asymmetry": {
+      "count": 40200,
+      "mean": 0.010885792003214316,
+      "median": 0.0056751374457351105,
+      "p95": 0.0366291499549548,
+      "max": 1.3850630455868091
+    }
+  }
+}

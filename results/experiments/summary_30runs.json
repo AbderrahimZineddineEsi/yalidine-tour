@@ -1,0 +1,44 @@
+{
+  "n_seeds": 30,
+  "budgets": [
+    200000.0,
+    2000000.0
+  ],
+  "methods": [
+    "memetic_nsga2"
+  ],
+  "source": "eta",
+  "wall_clock_s": 66.07608641200204,
+  "summary": [
+    {
+      "budget": 200000.0,
+      "method": "memetic_nsga2",
+      "n_runs": 30,
+      "best_km": 12252.526300000005,
+      "mean_km": 12313.712593333337,
+      "median_km": 12306.731550000006,
+      "std_km": 34.847740250696596,
+      "worst_km": 12384.842100000005,
+      "mean_runtime_s": 1.495360810500036,
+      "total_cpu_s": 44.86082431500108,
+      "mean_hv_norm": 0.7761204078049537,
+      "std_hv_norm": 0.00036296846146215454,
+      "mean_front_size": 8.866666666666667
+    },
+    {
+      "budget": 2000000.0,
+      "method": "memetic_nsga2",
+      "n_runs": 30,
+      "best_km": 12237.528,
+      "mean_km": 12250.504663333333,
+      "median_km": 12239.371399999998,
+      "std_km": 25.681203516197396,
+      "worst_km": 12340.692599999998,
+      "mean_runtime_s": 14.923654185067425,
+      "total_cpu_s": 447.70962555202277,
+      "mean_hv_norm": 0.7770919167775965,
+      "std_hv_norm": 0.0002724999673509305,
+      "mean_front_size": 26.333333333333332
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# secrets
+.env
+*.key
+
+# python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# private working folder (moved-aside files, kept until deleted by the owner)
+archive/
+
+# big / regenerable data
+results/raw/
+results/learn_live/
+results/runs/live_*.json
+results/videos/exports/
+data/cache/*
+!data/cache/osrm_roads.json
+
+# external solver binaries / files
+LKH
+LKH3/
+LKH-3*/
+*.atsp
+*.par
+*.tour

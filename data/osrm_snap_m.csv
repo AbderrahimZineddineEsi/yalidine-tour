@@ -1,0 +1,202 @@
+id,name,wilaya_code,wilaya_name,lat,lon,snap_distance_m
+0,Agence Aoulef [EasyAndSpeed],1,Adrar,26.971047,1.083332,6.76
+1,Agence Centre Ville (Adrar) [EasyAndSpeed],1,Adrar,27.877111,-0.293092,2.22
+2,Agence de Adrar [Yalidine],1,Adrar,27.875696,-0.284886,8.13
+3,Agence de Reggane [Yalidine],1,Adrar,26.722592,0.167566,7.68
+4,Agence de Boukadir [Guepex],2,Chlef,36.062829,1.120955,1.51
+5,Agence de Chlef [Guepex],2,Chlef,36.160735,1.330725,8.09
+6,Agence de Chlef [Yalidine],2,Chlef,36.170713,1.334965,34.68
+7,Agence de Chlef à coté de l'hôtel Castellum [Zimou Express],2,Chlef,36.169223,1.336439,6.46
+8,Agence de Ténès [Guepex],2,Chlef,36.504732,1.286762,12.72
+9,Agence Laghouat (Cité Oasis) [EasyAndSpeed],3,Laghouat,33.811562,2.859734,1.00
+10,Agence de Aflou [Yalidine],3,Laghouat,34.111142,2.096117,7.27
+11,Agence Aïn Beïda [Yalidine],4,Oum El Bouaghi,35.798339,7.392546,6.97
+12,Agence de Aïn M'lila [Yalidine],4,Oum El Bouaghi,36.046721,6.568679,11.29
+13,Agence de Oum el Bouaghi [Yalidine],4,Oum El Bouaghi,35.871999,7.107743,13.83
+14,Agence de Barika [Guepex],5,Batna,35.379844,5.378197,7.49
+15,Agence de Merouana [Guepex],5,Batna,35.626566,5.913590,16.79
+16,Agence des 500 Logements [Yalidine],5,Batna,35.550625,6.154747,13.46
+17,Agence du CHU Route de Tazoult [Guepex],5,Batna,35.531111,6.191823,13.80
+18,Agence de Akbou [Yalidine],6,Béjaïa,36.459418,4.536392,22.49
+19,Agence de Béjaïa (Cité Tobal) [Guepex],6,Béjaïa,36.749449,5.071126,10.39
+20,Agence de Béjaïa (Edimco) [Yalidine],6,Béjaïa,36.745008,5.056511,28.45
+21,Agence de El Kseur [Guepex],6,Béjaïa,36.680971,4.849057,9.15
+22,Agence El Kantara [Yalidine],7,Biskra,35.218028,5.710245,4.75
+23,Agence Guepex Biskra Centre Ville [Guepex],7,Biskra,34.837225,5.717538,17.30
+24,Agence de Biskra (Centre Ville) [EasyAndSpeed],7,Biskra,34.864103,5.715920,5.08
+25,Agence de Tolga [Guepex],7,Biskra,34.727839,5.378846,6.44
+26,Agence Béchar (Jet d'eau) [EasyAndSpeed],8,Béchar,31.617950,-2.214671,6.28
+27,Agence de Béchar (Centre Ville) [Yalidine],8,Béchar,31.605982,-2.232913,4.19
+28,Agence Ouled Yaïch [Yalidine],9,Blida,36.495599,2.860403,33.07
+29,Agence de Bab Dzair [Guepex],9,Blida,36.472777,2.831326,60.58
+30,Agence de Blida [Yalidine],9,Blida,36.491968,2.842485,26.87
+31,Agence de Boufarik [Guepex],9,Blida,36.574093,2.914074,8.69
+32,Agence de Bouinan [Yalidine],9,Blida,36.532554,2.989151,27.71
+33,Agence de Larbaa [Yalidine],9,Blida,36.566613,3.146472,5.60
+34,Agence de Larbaa [Zimou Express],9,Blida,36.566627,3.154398,5.24
+35,Agence de Mouzaia [Guepex],9,Blida,36.466840,2.686859,6.48
+36,Agence Aïn Bessem [Guepex],10,Bouira,36.293843,3.675648,2.22
+37,Agence de Bouira [Yalidine],10,Bouira,36.370420,3.875849,0.58
+38,Agence de Lakhdaria [Yalidine],10,Bouira,36.563973,3.599314,2.51
+39,Agence de Sour El Ghouzlane [Guepex],10,Bouira,36.143072,3.695128,5.12
+40,Agence Tamanrasset (Tahaggart) [Yalidine],11,Tamanrasset,22.791772,5.519064,0.10
+41,Agence de Tamanrasset (Gataâ El Oued) [Guepex],11,Tamanrasset,22.784955,5.517134,1.71
+42,Agence Cheria (Tébessa) [Guepex],12,Tébessa,35.279056,7.757958,9.09
+43,Agence de Tébessa [Yalidine],12,Tébessa,35.396637,8.109080,12.38
+44,Centre de tri Skanska (Tébessa) [Yalidine],12,Tébessa,35.404982,8.100629,7.96
+45,Agence Chetouane [Yalidine],13,Tlemcen,34.908939,-1.293047,23.91
+46,Agence Remchi [Yalidine],13,Tlemcen,35.064552,-1.431773,3.16
+47,Agence Tlemcen (El Kiffane) [EasyAndSpeed],13,Tlemcen,34.888200,-1.327439,7.65
+48,Agence de Maghnia [Yalidine],13,Tlemcen,34.844893,-1.721599,19.63
+49,Agence de Tlemcen (Bel-Air) [Guepex],13,Tlemcen,34.875513,-1.321159,11.32
+50,Agence de Tlemcen (Mansourah) [Yalidine],13,Tlemcen,34.881156,-1.332723,0.56
+51,Agence de Tiaret (Cité Police Amar) [Yalidine],14,Tiaret,35.368174,1.332889,12.32
+52,Agence Beni Douala [Yalidine],15,Tizi Ouzou,36.619513,4.070628,33.12
+53,Agence de Azazga [Yalidine],15,Tizi Ouzou,36.743910,4.367374,13.25
+54,Agence de Bekkar [Guepex],15,Tizi Ouzou,36.705176,4.058703,9.29
+55,Agence de Boghni [Guepex],15,Tizi Ouzou,36.544997,3.957443,5.08
+56,Agence de Draâ Ben Khedda [Guepex],15,Tizi Ouzou,36.728128,3.965986,4.24
+57,Agence de Draâ El Mizan [Yalidine],15,Tizi Ouzou,36.535417,3.827275,1.08
+58,Agence de Freha [EasyAndSpeed],15,Tizi Ouzou,36.756079,4.315956,13.51
+59,Agence de Nouvelle Ville [Yalidine],15,Tizi Ouzou,36.692987,4.051372,6.02
+60,Agence de Tizi Gheniff [Guepex],15,Tizi Ouzou,36.590319,3.774589,16.60
+61,Agence Bab Ezzouar (Douzi) [Zimou Express],16,Alger,36.729834,3.179931,8.18
+62,Agence Bab Ezzouar (EPLF) [Yalidine],16,Alger,36.720456,3.184206,13.93
+63,Agence Bir Mourad Rais [EasyAndSpeed],16,Alger,36.738515,3.053969,2.17
+64,Agence Bordj El Bahri (Café Chergui) [Yalidine],16,Alger,36.780249,3.249505,24.46
+65,Agence Dar Diaf [Yalidine],16,Alger,36.768251,2.964346,1.12
+66,Agence El Hamiz [EasyAndSpeed],16,Alger,36.724635,3.238675,17.63
+67,Agence Les Eucalyptus [Zimou Express],16,Alger,36.667116,3.142731,5.56
+68,Agence Mall Mohammadia (1er Étage) [Zimou Express],16,Alger,36.735098,3.175127,37.44
+69,Agence Sacré-Cœur [Guepex],16,Alger,36.763583,3.047115,0.69
+70,Agence de Amara [Guepex],16,Alger,36.751749,2.948776,4.84
+71,Agence de Aïn Benian [Guepex],16,Alger,36.800418,2.902576,3.79
+72,Agence de Bab El Oued [Guepex],16,Alger,36.788921,3.048539,1.61
+73,Agence de Baraki [Guepex],16,Alger,36.665014,3.091837,2.30
+74,Agence de Birkhadem [Yalidine],16,Alger,36.728715,3.055324,5.37
+75,Agence de Birtouta [Guepex],16,Alger,36.645369,3.004302,2.16
+76,Agence de Bordj El Kiffan [Yalidine],16,Alger,36.748632,3.200529,0.22
+77,Agence de DNC (Reghaïa) [Yalidine],16,Alger,36.747346,3.342359,4.56
+78,Agence de Draria [Guepex],16,Alger,36.721121,2.989931,7.74
+79,Agence de Hussein Dey [Yalidine],16,Alger,36.735932,3.117009,7.35
+80,Agence de Kouba [Yalidine],16,Alger,36.725330,3.090755,0.49
+81,Agence de Ouled Fayet [Guepex],16,Alger,36.731778,2.956922,5.33
+82,Agence de Rouïba [Zimou Express],16,Alger,36.737553,3.280255,2.92
+83,Agence de Sidi Abdellah [Zimou Express],16,Alger,36.689675,2.860836,10.37
+84,Agence de Zeralda [Guepex],16,Alger,36.712702,2.834316,8.99
+85,Agence les Pins Maritime [Yalitec],16,Alger,36.733535,3.166237,1.24
+86,HUB Cheraga (Plateau) [Yalidine],16,Alger,36.774583,2.954508,6.56
+87,Agence de Aïn Oussara [Yalidine],17,Djelfa,35.449996,2.904432,7.55
+88,Agence de Djelfa [Yalidine],17,Djelfa,34.681044,3.277842,5.03
+89,Agence Kaous (Jijel) [Yalidine],18,Jijel,36.776315,5.811684,25.25
+90,Agence de El Milia [Guepex],18,Jijel,36.748127,6.274406,9.24
+91,Agence de Jijel (Bourmel) [EasyAndSpeed],18,Jijel,36.813864,5.742336,3.67
+92,Agence de Jijel [Yalidine],18,Jijel,36.821703,5.758994,4.05
+93,Agence de Taher [Guepex],18,Jijel,36.770149,5.894506,4.88
+94,Agence Aïn Arnat [EasyAndSpeed],19,Sétif,36.191472,5.329149,10.01
+95,Agence Centre Ville (Cité 1014 Logts) [Yalidine,19,Sétif,36.195288,5.434248,2.33
+96,Agence Centre Ville (La Gare) [Guepex],19,Sétif,36.188733,5.414653,12.91
+97,Agence El Eulma (Cité Sonatrach Smara S) [EasyAndSpeed],19,Sétif,36.151500,5.667000,9.93
+98,Agence El Hidhab [Guepex],19,Sétif,36.210337,5.445401,12.66
+99,Agence Maabouda [Yalidine],19,Sétif,36.189658,5.391858,6.35
+100,Agence de Aïn Oulmene [Guepex],19,Sétif,35.928534,5.296304,13.10
+101,Agence de Bougaa [Guepex],19,Sétif,36.333326,5.091019,0.84
+102,Agence de Tinar (Sétif) [Yalidine],19,Sétif,36.171109,5.499059,6.80
+103,Desk El Eulma [Yalidine],19,Sétif,36.152251,5.695549,12.01
+104,Agence de Saïda [Yalidine],20,Saïda,34.843302,0.156485,37.15
+105,Agence Filfila [Yalidine],21,Skikda,36.900992,7.050328,2.78
+106,Agence Tamalous [Yalidine],21,Skikda,36.837681,6.644939,5.22
+107,Agence de Azzaba [Guepex],21,Skikda,36.738208,7.103310,5.09
+108,Agence de Collo [Guepex],21,Skikda,37.009471,6.565418,1.74
+109,Agence de El Harrouch [Guepex],21,Skikda,36.652697,6.842744,0.66
+110,Agence de Faubourg (Skikda) [Guepex],21,Skikda,36.869160,6.907465,14.13
+111,Centre de tri et Agence Messiouen (Skikda) [Yalidine],21,Skikda,36.858778,6.895958,37.79
+112,Nouvelle Agence Skikda L'espérance [Yalidine],21,Skikda,36.873355,6.904930,6.76
+113,Agence Benhamouda (Sidi Bel Abbès) [Guepex],22,Sidi Bel Abbès,35.222296,-0.625737,9.93
+114,Agence Sidi Bel Abbès [Yalidine],22,Sidi Bel Abbès,35.184342,-0.614198,32.78
+115,Agence El Hadjar [Yalidine],23,Annaba,36.802987,7.739186,10.51
+116,Agence de El Bouni [Guepex],23,Annaba,36.855907,7.750210,21.93
+117,Agence de Sidi Achour [GHANZOH Express By Yalidine],23,Annaba,36.885157,7.714915,15.17
+118,Agence de Sidi Brahim [Guepex],23,Annaba,36.892621,7.752825,13.93
+119,Agence de Valmascort [Yalidine],23,Annaba,36.917001,7.752744,3.38
+120,Agence les Allmands (Almaali) [Easy and Speed],23,Annaba,36.893127,7.722886,5.91
+121,Agence de Guelma [Yalidine],24,Guelma,36.455978,7.426380,3.72
+122,Agence de Oued Zenati [Guepex],24,Guelma,36.307923,7.160464,4.96
+123,Agence El Khroub [Guepex],25,Constantine,36.264497,6.689404,23.06
+124,Agence Nouvelle Ville Ali Mendjeli [Yalidine],25,Constantine,36.259922,6.593449,50.96
+125,Agence de Belle Vue [Yalidine],25,Constantine,36.353000,6.608104,9.96
+126,Agence de Didouche Mourad [Yalidine],25,Constantine,36.448332,6.630756,0.58
+127,Agence de Sidi Mabrouk [Guepex],25,Constantine,36.361170,6.636566,7.43
+128,Agence de Zouaghi (Constantine) [Zimou Express],25,Constantine,36.312335,6.625446,16.85
+129,Agence Berrouaghia [Guepex],26,Médéa,36.132400,2.911086,9.83
+130,Agence Ksar Boukhari [Yalidine],26,Médéa,35.873566,2.760218,13.38
+131,Agence de Beni Slimane [Yalidine],26,Médéa,36.228267,3.310825,9.85
+132,Agence de Médéa (M’sallah) [Yalidine],26,Médéa,36.258969,2.761278,9.04
+133,Agence de Médéa (Pole Urbain) [Guepex],26,Médéa,36.267664,2.790695,12.41
+134,Agence de Tablat [Yalidine],26,Médéa,36.406657,3.322472,8.28
+135,Agence de Kharouba (Mostaganem) [Guepex],27,Mostaganem,35.975043,0.106769,8.58
+136,Agence de Mostaganem (Salamandre) [Yalidine],27,Mostaganem,35.921355,0.073187,1.22
+137,Agence M'Sila (Salem Shopping Mall) [Yalidine],28,M'Sila,35.711826,4.533468,20.26
+138,Agence Sidi Aïssa [Guepex],28,M'Sila,35.872334,3.783004,0.35
+139,Agence de Berhoum [Guepex],28,M'Sila,35.657094,5.030349,4.10
+140,Agence de Bou Saâda [Yalidine],28,M'Sila,35.220313,4.178352,4.15
+141,Agence de Mascara [Yalidine],29,Mascara,35.401212,0.149398,15.42
+142,Agence de Sig [Yalidine],29,Mascara,35.530661,-0.198535,4.72
+143,Agence de Tighennif [Yalidine],29,Mascara,35.415669,0.326133,14.70
+144,Agence de Hassi Messaoud [Yalidine],30,Ouargla,31.688989,6.068569,11.69
+145,Agence de Ouargla (Centre Ville) [Guepex],30,Ouargla,31.962967,5.324183,25.31
+146,Agence de Ouargla (Chetti el Wekal) [Yalidine],30,Ouargla,31.942699,5.312771,2.39
+147,Agence Belkaïd (Oran) [EasyAndSpeed],31,Oran,35.743833,-0.543954,3.49
+148,Agence Cité Djamel [Guepex],31,Oran,35.696729,-0.602461,5.00
+149,Agence El Morchid [Yalidine],31,Oran,35.710493,-0.586931,2.26
+150,Agence Fernand Ville [Yalidine],31,Oran,35.730398,-0.579044,9.89
+151,Agence Maraval [Guepex],31,Oran,35.671703,-0.651147,4.08
+152,Agence de Arzew [Guepex],31,Oran,35.847337,-0.317847,1.68
+153,Agence de Gambetta [Zimou Express],31,Oran,35.705842,-0.611641,1.99
+154,Agence de El Bayadh [Yalidine],32,El Bayadh,33.676397,1.030986,0.65
+155,Agence de Illizi [Guepex],33,Illizi,26.506170,8.489622,2.68
+156,Agence de In Amenas [Guepex],33,Illizi,28.050180,9.578836,5.60
+157,Agence BBA (Nouveau Lycée) [Guepex],34,Bordj Bou Arréridj,36.067639,4.751931,3.12
+158,Agence Bordj Bou Arreridj [Yalidine],34,Bordj Bou Arréridj,36.066453,4.769204,5.93
+159,Agence de Ras El Oued [Guepex],34,Bordj Bou Arréridj,35.953356,5.034864,0.09
+160,Agence Boudouaou [Guepex],35,Boumerdès,36.726787,3.400132,19.31
+161,Agence Ouled Moussa [Yalidine],35,Boumerdès,36.682171,3.369391,2.51
+162,Agence de Bordj Menaiel [Guepex],35,Boumerdès,36.738152,3.722018,6.49
+163,Agence de Boumerdès [Yalidine],35,Boumerdès,36.751004,3.457472,2.31
+164,Agence Dréan (El Tarf) [Yalidine],36,El Tarf,36.684014,7.748789,21.20
+165,Agence de El Tarf [Yalidine],36,El Tarf,36.767088,8.308140,1.33
+166,Agence de Tindouf [Yalidine],37,Tindouf,27.668618,-8.142958,11.95
+167,Agence de Ammari [Yalidine],38,Tissemsilt,35.609418,1.809868,7.94
+168,Agence de Tissemsilt [Yalidine],38,Tissemsilt,35.608883,1.802144,11.78
+169,Agence de El Oued [Yalidine],39,El Oued,33.352774,6.847477,3.42
+170,Agence Route de Meskiana [Yalidine],40,Khenchela,35.431541,7.150444,19.60
+171,Agence Sedrata [Yalidine],41,Souk Ahras,36.132841,7.533730,13.23
+172,Agence de Souk Ahras [Yalidine],41,Souk Ahras,36.274006,7.954880,18.87
+173,Agence Bou Ismaïl [Yalidine],42,Tipaza,36.646787,2.689631,4.46
+174,Agence Cherchell [Guepex],42,Tipaza,36.605856,2.190668,14.39
+175,Agence Hadjout (Rue de stade) [EasyAndSpeed],42,Tipaza,36.516211,2.409987,18.76
+176,Agence Koléa [Guepex],42,Tipaza,36.645818,2.760052,6.34
+177,Agence Tipaza [Yalidine],42,Tipaza,36.587893,2.439693,2.44
+178,Agence de Chelghoum Laid [Yalidine],43,Mila,36.159007,6.160283,6.25
+179,Agence de Ferdjioua [Guepex],43,Mila,36.412609,5.940197,11.74
+180,Agence de Mila [Yalidine],43,Mila,36.453507,6.261648,37.06
+181,Centre de tri Mila [Yalidine],43,Mila,36.452966,6.256460,0.49
+182,Agence Centre Ville (Aïn Defla) [Yalidine],44,Aïn Defla,36.263918,1.967369,10.13
+183,Agence El Attaf [Yalidine],44,Aïn Defla,36.225828,1.677793,12.68
+184,Agence de Aïn Defla [Guepex],44,Aïn Defla,36.251408,1.941504,0.00
+185,Agence de Khemis Miliana [Guepex],44,Aïn Defla,36.261422,2.211292,8.76
+186,Agence de Mecheria [Guepex],45,Naâma,33.547018,-0.279761,23.70
+187,Agence de Aïn Témouchent [Yalidine],46,Aïn Témouchent,35.311608,-1.146841,116.40
+188,Agence de Beni Saf [Guepex],46,Aïn Témouchent,35.305735,-1.352466,3.61
+189,Agence de Bouhraoua (Ghardaïa) [Yalidine],47,Ghardaïa,32.518557,3.669624,0.72
+190,Agence de Hadj Messaoud [Yalidine],47,Ghardaïa,32.494651,3.683576,8.01
+191,Agence de Thenia (Ghardaïa) [Guepex],47,Ghardaïa,32.514224,3.680929,1.65
+192,Agence de Relizane [Yalidine],48,Relizane,35.742563,0.554692,13.60
+193,Agence de Timimoun [Yalidine],49,Timimoun,29.259280,0.230956,5.22
+194,Agence de Ouled Djellal [Yalidine],51,Ouled Djellal,34.436926,5.069069,3.00
+195,Agence de In Salah [Yalidine],53,In Salah,27.197749,2.478836,4.28
+196,Agence de Touggourt [Yalidine],55,Touggourt,33.100261,6.052442,5.61
+197,Agence de Djanet [Guepex],56,Djanet,24.559862,9.481857,24.74
+198,Agence de Djamaa [Guepex],57,El M'Ghair,33.533843,5.983140,2.69
+199,Agence de El M'Ghair [Yalidine],57,El M'Ghair,33.955759,5.908903,10.82
+200,Agence de El Menia [Yalidine],58,El Menia,30.578858,2.880253,2.18
