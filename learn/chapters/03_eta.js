@@ -51,8 +51,12 @@ export function renderChapter3(root, ctx) {
     </div>
 
     <p>
-      In raw seconds, a 5% error on a 30-hour leg is <strong>5,400 s</strong>, whereas a 50% error on a 5-minute leg is only <strong>150 s</strong>—so raw-second MSE completely ignores short urban trips!
-      Predicting the multiplicative log-ratio $y = \\log(\\text{google\\_dur} / \\text{osrm\\_dur})$ balances <em>relative</em> percentage error across all trip lengths, and clipping $\\exp(\\hat{y})$ to $[0.5, 2.0]$ prevents wild extrapolation on unseen pairs.
+      Each direct trip from one agency to the next (<code>A → B</code>) is one <strong>leg</strong> of a tour.
+      On raw seconds, a tiny 5% error on a 30-hour Saharan leg is <strong>5,400 s</strong>, whereas a huge 50% error on a 5-minute city leg is only <strong>150 s</strong>—so predicting raw seconds directly causes a model to ignore short urban trips!
+    </p>
+    <p>
+      Instead, the ML model predicts a <strong>correction factor</strong> via the log-ratio $y = \\log(\\text{google\\_dur} / \\text{osrm\\_dur})$ (balancing relative percentage error across all distances) and multiplies OSRM's baseline time by that factor.
+      <strong>Clipping</strong> (clamping) $\\exp(\\hat{y})$ to <code>[0.5, 2.0]</code> guarantees the calibrated ETA can never be less than <strong>half</strong> or more than <strong>double</strong> OSRM's original estimate, preventing wild extrapolation on unseen pairs.
     </p>
 
     <div class="formula-box">
@@ -73,7 +77,7 @@ export function renderChapter3(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "Suppose a model predicts log-ratio ŷ = +0.90 on an unusual leg where OSRM duration is 1,000 s. What calibrated ETA does predict_durations return? (Hint: e^0.90 ≈ 2.46)",
+        prompt: "Suppose a model predicts log-ratio ŷ = +0.90 on an unusual leg where OSRM duration is 1,000 s. What calibrated ETA do we return? (Hint: e^0.90 ≈ 2.46)",
         options: [
           "2,460 s",
           "2,000 s",
@@ -81,7 +85,7 @@ export function renderChapter3(root, ctx) {
           "900 s",
         ],
         answer: 1,
-        explanation: "exp(0.90) ≈ 2.46 exceeds CORRECTION_MAX = 2.0, so clip_correction_factors clamps the multiplier to 2.0, giving 1,000 × 2.0 = 2,000 s.",
+        explanation: "exp(0.90) ≈ 2.46 exceeds our upper clip bound 2.0, so clipping clamps the multiplier to 2.0, giving 1,000 × 2.0 = 2,000 s.",
       },
       {
         prompt: "If you trained a linear regression directly on raw seconds (google_dur_s − osrm_dur_s) instead of log-ratio, which errors would dominate the loss?",
@@ -113,8 +117,7 @@ export function renderChapter3(root, ctx) {
     </div>
 
     <p>
-      <code>src/tsp/eta.py::pair_features</code> builds 18 features purely from OSRM + agency coordinates:
-      log distance/duration, average OSRM speed, Haversine straight-line km, <code>detour_ratio</code> (<code>osrm_dist / haversine</code>—high on winding city streets!), origin/dest coordinates &amp; ${termLink("stratum", "strata")}, <code>same_wilaya</code>, and OSRM snap distances.
+      We build <strong>18 features</strong> purely from OSRM + agency coordinates—including OSRM's original duration (<code>log_osrm_dur</code>, both as an input feature and as the baseline we multiply), road distance (<code>log_osrm_dist</code>), implied speed (<code>osrm_speed_kmh</code>), <code>haversine_km</code> (straight-line "as the crow flies" km over Earth's curve), <code>detour_ratio</code> (<code>osrm_dist / haversine_km</code>—high on winding city streets), coordinates &amp; ${termLink("stratum", "strata")}, <code>same_wilaya</code>, and OSRM snap distances.
     </p>
 
     <div class="step-label">Play With It: Compute Real 18-Feature Vector via <code>/api/pair_features</code></div>
@@ -234,10 +237,18 @@ export function renderChapter3(root, ctx) {
     </div>
 
     <p>
-      We compare four models: <code>identity</code> (raw OSRM, $\\hat{y}=0$), <code>global_scale</code> (one median multiplier), <code>linear</code> (<code>StandardScaler</code> + Ridge with L2 penalty $\\alpha=1.0$ shrinking weights), and <code>gbm</code> (decision trees added sequentially, each fitting the previous trees' <strong>residuals</strong> scaled by <code>learning_rate = 0.05</code>).
+      We compare four models on a ladder from simplest to smartest:<br />
+      • <code>identity</code> ("do nothing"): always predicts $\\hat{y} = 0$ (multiplier $1.0$), leaving raw OSRM unchanged.<br />
+      • <code>global_scale</code> ("one multiplier for all"): scales every trip by a single constant (median <code>google / osrm</code>), so it can't fix cities up and Sahara down.<br />
+      • <code>linear</code> (<code>StandardScaler</code> + Ridge): scales all 18 features and fits one straight-line weighted sum with an L2 penalty ($\\alpha=1.0$) keeping weights small to prevent overfitting.<br />
+      • <code>gbm</code> (<code>HistGradientBoostingRegressor</code>): builds decision trees sequentially—each new tree fits the <strong>leftover errors (residuals)</strong> of earlier trees scaled by <code>learning_rate = 0.05</code>. Because trees use if/else splits, they capture non-linear curves (and scikit-learn's built-in histogram GBM mirrors LightGBM without extra library dependencies).
     </p>
 
-    <div class="step-label">Play With It: Add Decision Trees One by One &amp; Watch Residuals Shrink (Real JS)</div>
+    <div class="step-label">Play With It: 1-D Toy Simulation — Add Stump Trees &amp; Watch Residuals Shrink</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin:4px 0 8px">
+      Below is a <strong>12-point toy simulation</strong> mimicking OSRM's bias across distance (short city trips on the left, long Saharan crossings on the right).
+      At <strong>0 trees</strong>, boosting starts with a constant baseline—the mean of all targets—so the green prediction starts as a <strong>flat horizontal line</strong>. Each stump you add bends it toward the blue dots to shrink the amber error bars (residuals).
+    </p>
     <div class="widget-box">
       <div class="widget-toolbar">
         <div class="widget-controls">
@@ -437,7 +448,7 @@ export function renderChapter3(root, ctx) {
       <strong>GroupKFold</strong> holds out entire origin (or destination) cities together, testing true generalization to unseen agencies!
     </p>
 
-    <div class="step-label">Play With It: Train the Real <code>src/tsp/eta.py</code> Models Live Under Both Splits</div>
+    <div class="step-label">Play With It: Train the Real Python Models Live Under Both Splits</div>
     <div class="widget-box">
       <div class="predict-box">
         <strong>Predict first, then run:</strong> Try <strong>Random K-Fold (leaks!)</strong> vs <strong>Origin-Grouped K-Fold</strong> on the real <code>gbm</code> model. Which MAPE looks lower—and which one tells the truth?
@@ -559,19 +570,19 @@ export function renderChapter3(root, ctx) {
     </div>
 
     <p>
-      <strong>Permutation importance</strong> shuffles one feature column at a time on a held-out CV fold and measures how much validation MAPE worsens (in percentage points).
-      Once fitted on all 8,205 pairs to produce <code>data/eta_duration_s.npy</code>:
+      <strong>Permutation importance</strong> shuffles one feature column at a time on a held-out fold and measures how much validation MAPE worsens (in percentage points).
+      Once fitted on all 8,205 Google pairs, the GBM predicts a correction factor across <strong>all 40,200</strong> off-diagonal pairs (and multiplies OSRM's time by it) so the entire <code>201 × 201</code> ETA matrix comes from one consistent estimator with no artificial mismatches between Google-sampled and unsampled legs:
     </p>
     <div class="stat-grid">
       <div class="stat-card"><div class="stat-label">Origin-CV MAPE</div><div class="stat-val">${etaMet?.cv_summary?.origin?.identity?.mape_pct_mean?.toFixed(2) ?? "9.64"}% → ${etaMet?.cv_summary?.origin?.gbm?.mape_pct_mean?.toFixed(2) ?? "3.91"}%</div><div class="stat-sub">MAE 48.0 → 13.5 min</div></div>
-      <div class="stat-card"><div class="stat-label">Baseline Tour (ga_seed0)</div><div class="stat-val">242.42 h → 262.99 h</div><div class="stat-sub">+20.57 h (+8.5% urban hops)</div></div>
+      <div class="stat-card"><div class="stat-label">Baseline GA Tour (seed 0)</div><div class="stat-val">242.42 h → 262.99 h</div><div class="stat-sub">+20.57 h (+8.5% urban hops)</div></div>
       <div class="stat-card"><div class="stat-label">ETA Asymmetry</div><div class="stat-val">${diag?.osrm_asymmetry?.mean ? (diag.osrm_asymmetry.mean * 100).toFixed(2) : "1.09"}% → ${diag?.eta_asymmetry?.mean ? (diag.eta_asymmetry.mean * 100).toFixed(2) : "3.16"}%</div><div class="stat-sub">Directional urban effects</div></div>
       <div class="stat-card"><div class="stat-label">Dist–Dur Correlation</div><div class="stat-val">${diag?.pearson_r_dist_vs_eta_dur?.toFixed(4) ?? "0.9890"}</div><div class="stat-sub">Down slightly from ${diag?.pearson_r_dist_vs_osrm_dur?.toFixed(4) ?? "0.9914"}</div></div>
     </div>
 
     <div class="widget-box">
       <div class="widget-toolbar">
-        <span style="font-size:13px;color:var(--text-secondary)">Top GBM Features by Permutation Importance (computed via <code>compute_gbm_permutation_importance</code>)</span>
+        <span style="font-size:13px;color:var(--text-secondary)">Top GBM Features by Permutation Importance (live on held-out origin fold 0)</span>
         <button type="button" class="btn btn-chip" id="c3ImpBtn">Compute Live Permutation Importance</button>
       </div>
       <canvas id="c3ImpCanvas" class="chart-canvas" style="height:260px"></canvas>

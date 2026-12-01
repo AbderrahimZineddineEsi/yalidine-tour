@@ -123,7 +123,7 @@ export function renderChapter9(root, ctx) {
       expData = d;
       renderExpPlots();
       sec1.querySelector("#c9PlotBadge").appendChild(
-        makeBadge({ kind: "recorded", text: "results/experiments/*/{200k,2m}/seed_*.json", detail: "30 seeds per method/budget" })
+        makeBadge({ kind: "recorded", text: "Saved 30-run experiment archive", detail: "30 seeds per method/budget" })
       );
       runSelectedStats();
     });
@@ -167,11 +167,12 @@ export function renderChapter9(root, ctx) {
     </div>
 
     <p>
-      Tour costs near the lower bound are skewed and bounded below (not Gaussian), so we use rank-based non-parametric tests:<br />
+      Tour costs near the lower bound are skewed and bounded below (not a symmetric bell curve), so a standard $t$-test can mislead—instead we use rank-based non-parametric tests:<br />
       • <strong>Null hypothesis $H_0$:</strong> the two methods have the same cost distribution (no systematic difference).<br />
       • <strong>$p$-value:</strong> probability of seeing a rank difference at least this extreme <em>if $H_0$ were actually true</em> (NOT "probability that $H_0$ is true").<br />
-      • <strong>Wilcoxon signed-rank (paired):</strong> computes $d_i = A_i - B_i$, ranks $|d_i|$, sums positive ranks $W^+$ and negative ranks $W^-$, and tests $W = \\min(W^+, W^-)$. If all 30 runs of A beat B ($W^+ = 0$), $p = 2 / 2^{30} = \\mathbf{1.863 \\times 10^{-9}}$!<br />
-      • <strong>Cliff's $\\delta$ (effect size):</strong> fraction of all $30 \\times 30 = 900$ pairs where $A &gt; B$ minus $A &lt; B$. Significance ($p$) asks "is it real?"; effect size ($\\delta$) asks "how big is it?". $\\delta = -1.000$ means 100% of A's runs beat 100% of B's runs.
+      • <strong>Wilcoxon signed-rank (paired):</strong> pairs run $s$ of Method A with run $s$ of Method B ($d_i = A_i - B_i$), ranks $|d_i|$, and sums positive ranks $W^+$ vs negative ranks $W^-$. If all 30 runs of A beat B ($W^+ = 0$), $p = 2 / 2^{30} = \\mathbf{1.863 \\times 10^{-9}}$!<br />
+      • <strong>Mann–Whitney U (unpaired):</strong> pools all 30 runs of A and 30 runs of B without pairing by seed and checks whether A's ranks consistently sit lower than B's.<br />
+      • <strong>Cliff's $\\delta$ (effect size):</strong> across all $30 \\times 30 = 900$ pairs, fraction where $A &gt; B$ minus $A &lt; B$. Significance ($p$) asks "is the gap real?"; effect size ($\\delta$) asks "how big is it?". $\\delta = -1.000$ means 100% of A's runs beat 100% of B's runs.
     </p>
 
     <div class="step-label">Play With It: Inspect All 30 Paired Differences &amp; Ranks Live via <code>/api/stats</code></div>

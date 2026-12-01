@@ -70,20 +70,21 @@ export function renderChapter4(root, ctx) {
     </div>
 
     <p>
-      Unlike a neural network, a GA has no dataset and learns no weights: every run starts from random ${termLink("permutation", "permutations")} and searches iteratively until its ${termLink("evaluation_budget", "evaluation budget")} runs out.
-      Counting evaluations via <code>Evaluator</code> (<code>src/tsp/evaluate.py</code>) makes comparisons hardware-independent and fair—raising a <code>RuntimeError</code> if any code tries to exceed the budget.
+      Unlike a neural network, a GA has no training dataset and learns no weights: it starts from a <strong>100% random initial population</strong> of ${termLink("permutation", "permutations")} (e.g. <code>pop_size = 100</code> complete tours held at once) and searches iteratively until its ${termLink("evaluation_budget", "evaluation budget")} (e.g. 200,000 or 2,000,000 tour scorings across the whole run) runs out.
+      Counting evaluations—where <strong>1 evaluation = scoring 1 full tour</strong> (summing all 201 legs in km for our single-objective runs, or seconds if optimizing time)—makes algorithm comparisons hardware-independent and fair.
     </p>
 
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead><tr><th>Evolution Concept</th><th>Our TSP Implementation</th><th>Code Location</th></tr></thead>
+        <thead><tr><th>Evolution Concept</th><th>Our TSP Implementation</th><th>Plain Meaning</th></tr></thead>
         <tbody>
-          <tr><td>Individual / Chromosome</td><td>Permutation array of 201 agency IDs <code>0..200</code></td><td><code>src/tsp/ga.py</code></td></tr>
-          <tr><td>Fitness (minimize)</td><td>Closed tour cost <code>tour_cost(perm, M)</code></td><td><code>src/tsp/evaluate.py</code></td></tr>
-          <tr><td>Selection</td><td>Tournament of size <code>k</code> (default <code>k=3</code>)</td><td><code>src/tsp/operators.py</code></td></tr>
-          <tr><td>Crossover</td><td>Order Crossover (OX1, <code>pc = 0.9</code>)</td><td><code>src/tsp/operators.py</code></td></tr>
-          <tr><td>Mutation</td><td>Segment inversion (<code>pm = 0.3</code>)</td><td><code>src/tsp/operators.py</code></td></tr>
-          <tr><td>Reproducibility</td><td>Fixed <code>rng_seed</code> → deterministic run</td><td><code>tests/test_tsp.py</code></td></tr>
+          <tr><td>Individual / Chromosome</td><td>Permutation of 201 agency IDs <code>0..200</code></td><td>One complete candidate route</td></tr>
+          <tr><td>Population (<code>pop_size = 100</code>)</td><td>100 tours kept per generation</td><td>Pool of candidate routes evolving together</td></tr>
+          <tr><td>Fitness (minimize)</td><td>Closed tour cost <code>cost(π)</code></td><td>Sum of all 201 road legs (km or s)</td></tr>
+          <tr><td>Selection</td><td>Tournament of size <code>k</code> (default <code>k=3</code>)</td><td>Pick 3 random tours, keep cheapest parent</td></tr>
+          <tr><td>Crossover</td><td>Order Crossover (OX1, <code>pc = 0.9</code>)</td><td>Copy slice from Parent 1, fill order from Parent 2</td></tr>
+          <tr><td>Mutation</td><td>Segment inversion (<code>pm = 0.3</code>)</td><td>Reverse one random slice <code>[i..j]</code></td></tr>
+          <tr><td>Reproducibility</td><td>Fixed seed → deterministic run</td><td>Exact same sequence every time you re-run</td></tr>
         </tbody>
       </table>
     </div>
@@ -102,14 +103,14 @@ export function renderChapter4(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "In src/tsp/ga.py, why does run_ga derive an integer seed with default_rng(rng_seed) and call seed_rng(derived_seed) instead of using Python's random module?",
+        prompt: "Our GA inner loops are compiled to machine code via Numba @njit for speed. Why does the solver explicitly seed the compiled Numba RNG state instead of using Python's built-in random module?",
         options: [
-          "Numba @njit functions use an internal PRNG state separate from stdlib random and numpy.",
+          "Numba @njit functions use an internal compiled PRNG state separate from Python's stdlib random.",
           "Python's stdlib random module cannot sample integers uniformly above 201 indices.",
-          "Calling seed_rng resets Evaluator.n_evals back to zero at each generation boundary.",
+          "Seeding Numba resets the evaluation budget counter back to zero at each generation.",
         ],
         answer: 0,
-        explanation: "@njit loops execute compiled C-level Numba code that uses Numba's internal np.random state; seeding it explicitly guarantees bit-identical reproducibility.",
+        explanation: "@njit loops execute compiled C-level machine code that uses Numba's own internal random state; seeding it explicitly guarantees bit-identical reproducibility.",
       },
     ],
   });
@@ -131,9 +132,9 @@ export function renderChapter4(root, ctx) {
     </div>
 
     <p>
-      To pick one parent from a population of $N=100$ sorted tours (rank <code>0</code> = best, <code>99</code> = worst),
-      <code>tournament_selection(costs, k)</code> samples $k$ indices uniformly at random and returns the lowest-cost one.
-      Only cost <em>comparisons</em> matter—so switching from km to seconds never changes selection pressure.
+      To pick one parent from a population of $N=100$ tours, <strong>tournament selection</strong> picks $k$ tours uniformly at random (repeats allowed) and returns the cheapest one.
+      <strong>Why Tournament instead of Roulette selection?</strong> Roulette gives every tour a spinning-wheel slice sized by its numerical fitness (e.g. <code>1 / cost</code>), which changes whenever you rescale units (km vs seconds) or shift costs by a constant.
+      Tournament only compares <em>who is smaller</em> (<code>A &lt; B</code>), needs no fitness conversion for minimization, and gives one clean knob <code>k</code> to tune selection pressure!
     </p>
 
     <div class="step-label">Play With It: Run 1,000 Tournaments on a Sorted 100-Tour Population</div>
@@ -416,9 +417,10 @@ export function renderChapter4(root, ctx) {
     </div>
 
     <p>
-      In a TSP tour, mutating means breaking existing edges and rewiring new ones.
-      <strong>Inversion</strong> reverses a segment, changing only <strong>2 boundary edges</strong> (plus reversing the inner segment's direction).
-      <strong>Insertion</strong> moves one city, changing <strong>3 edges</strong>. <strong>Swap</strong> exchanges two cities, breaking up to <strong>4 edges</strong>!
+      In a TSP tour, mutating means breaking existing edges and rewiring new ones. Consider <code>A → B → C → D → E → F → G → (A)</code>:
+      <br />• <strong>Inversion</strong> (reverse slice <code>C..E</code> → <code>A → B → <u>E → D → C</u> → F → G</code>): changes only <strong>2 boundary links</strong> (<code>B→C, E→F</code>), keeping internal connections chained together.
+      <br />• <strong>Insertion</strong> (move <code>C</code> after <code>E</code> → <code>A → B → D → E → <u>C</u> → F → G</code>): breaks <strong>3 links</strong>.
+      <br />• <strong>Swap</strong> (trade <code>B</code> and <code>E</code> → <code>A → <u>E</u> → C → D → <u>B</u> → F → G</code>): breaks up to <strong>4 links</strong>—destroying twice as many good road legs!
     </p>
 
     <div class="step-label">Play With It: Compare Broken Road Links on Blida's 8 Agencies</div>
@@ -566,8 +568,10 @@ export function renderChapter4(root, ctx) {
     </div>
 
     <p>
-      Our GA is <strong>generational</strong> with <strong>elitism = 2</strong>: the 2 best tours survive verbatim into the next generation, so best cost can never worsen.
-      The remaining <code>pop_size - 2</code> slots are filled by tournament selection + OX1 + inversion.
+      Our GA is <strong>generational</strong> with <strong>elitism = 2</strong>: the 2 best tours survive verbatim into the next generation, so best cost can never get worse.
+      The remaining <code>pop_size − 2</code> slots (<strong>98 children</strong> when <code>pop=100</code>) are bred via tournament selection + OX1 + inversion.
+      <strong>Wait—if crossover and mutation are random, why does the GA still improve?</strong>
+      Crossover and mutation only propose random <em>experiments</em> around already-good parents; <strong>tournament selection + elitism</strong> act as a one-way filter that multiplies lucky improvements and discards worse tours generation after generation!
     </p>
 
     <div class="step-label">Play With It: Step Through One Real Generation on Blida-8 (pop=6, elite=1)</div>
@@ -795,24 +799,24 @@ export function renderChapter4(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "With pc = 0.9 and pm = 0.3, skipping crossover AND mutation accounts for 0.1 × 0.7 = 7% clones. What is the THIRD source of free-skipped clones in _breed_offspring_tracked?",
+        prompt: "With pc = 0.9 and pm = 0.3, skipping crossover AND mutation accounts for 0.1 × 0.7 = 7% clones. What is the THIRD source of free-skipped clones during breeding?",
         options: [
           "Tournament selection draws p2 == p1 during crossover and mutation does not fire.",
           "OX1 picks cut points that copy parent 2 in exact reverse order onto the child.",
           "Two elites share identical tour costs and collapse into one chromosome.",
         ],
         answer: 0,
-        explanation: "In _breed_offspring_tracked, same_parent = (p2 == p1): crossing a tour with itself returns the exact same permutation, so if mutation doesn't run, is_clone = 1.",
+        explanation: "When tournament picks the same parent twice (p2 == p1), crossing a tour with itself returns the exact same permutation—so if mutation doesn't fire, the child is an exact clone.",
       },
       {
-        prompt: "Look at Report 6: at 2M evals on seed 0, why did Plain GA with skip_clones=True take 9.43 s warm vs 7.62 s for skip_clones=False, even though both evaluated 2,000,000 tours?",
+        prompt: "In a 2M-evaluation benchmark on seed 0, Plain GA with skip_clones=True took 9.43 s warm vs 7.62 s for skip_clones=False, even though both evaluated 2,000,000 tours. Why?",
         options: [
           "Skipping clones runs ~10% more breeding/sorting generations to spend saved evals.",
-          "Enabling skip_clones disables Numba @njit compilation inside _breed_offspring_tracked.",
+          "Enabling skip_clones disables Numba @njit compilation inside the breeding loop.",
           "Clone tracking recomputes the full 201×201 cost matrix at every generation.",
         ],
         answer: 0,
-        explanation: "Every skipped clone buys another breeding/selection cycle, so total generations (and Python/NumPy generation overhead) increase by ~8–10% to reach the same 2M evaluations.",
+        explanation: "Every skipped clone costs 0 evals and buys another breeding/selection cycle, so total generations (and Python/NumPy generation overhead) increase by ~8–10% to reach the same 2M evaluations.",
       },
     ],
   });
@@ -897,7 +901,7 @@ export function renderChapter4(root, ctx) {
       });
       sec7.querySelector("#c4LabBadges").innerHTML = "";
       sec7.querySelector("#c4LabBadges").appendChild(
-        makeBadge({ kind: "recorded", text: "results/runs/ga_seed0.json", detail: "15,567.49 km at 200k" })
+        makeBadge({ kind: "recorded", text: "Saved 200k baseline (seed 0)", detail: "15,567.49 km at 200k" })
       );
     });
 
@@ -946,7 +950,7 @@ export function renderChapter4(root, ctx) {
       const bRow = sec7.querySelector("#c4LabBadges");
       bRow.innerHTML = "";
       bRow.appendChild(makeBadge({ kind: "live", text: data.method, detail: `seed ${seed}, ${data.runtime_s} s` }));
-      bRow.appendChild(makeBadge({ kind: "recorded", text: "results/runs/ga_seed0.json", detail: "15,567.49 km baseline" }));
+      bRow.appendChild(makeBadge({ kind: "recorded", text: "Saved 200k baseline (seed 0)", detail: "15,567.49 km baseline" }));
       markDone("ch4-lab");
     } finally {
       btn.disabled = false;

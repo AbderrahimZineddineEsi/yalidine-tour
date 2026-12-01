@@ -139,7 +139,8 @@ export function renderChapter1(root, ctx) {
     <div class="step-label">What happened in our project</div>
     <p>
       Three Saharan wilayas (Bordj Badji Mokhtar, Béni Abbès, In Guezzam) have no Yalidine agency, leaving <strong>55 active wilayas</strong>.
-      Each agency's CSV row <code>id</code> (<code>0..200</code>) is also its row and column index in the <code>201 × 201</code> road matrices.
+      Each agency is assigned an integer ID (<code>0..200</code>) that acts as its row and column index in every <code>201 × 201</code> road matrix.
+      In this <strong>Level 1</strong> formulation, we optimize total route distance or pure driving time around the loop—without multi-day schedules, closing hours, or overnight stops yet.
     </p>
 
     <div data-quiz-slot></div>
@@ -151,7 +152,7 @@ export function renderChapter1(root, ctx) {
   root.appendChild(sec1);
 
   const s1BadgeRow = sec1.querySelector("#s1BadgeRow");
-  s1BadgeRow.appendChild(makeBadge({ kind: "live", text: "data/agencies.csv via /api/instance", detail: `${agencies.length} agencies loaded` }));
+  s1BadgeRow.appendChild(makeBadge({ kind: "live", text: "Live 201-agency dataset", detail: `${agencies.length} agencies loaded` }));
 
   const s1Map = new AlgeriaMapWidget(sec1.querySelector("#s1MapStage"), {
     initialMode: "vector",
@@ -193,14 +194,14 @@ export function renderChapter1(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "If you re-sorted data/agencies.csv alphabetically by commune without regenerating osrm_distance_km.npy, what would break silently?",
+        prompt: "Suppose someone re-sorted the 201-agency list alphabetically by commune without updating the 201 × 201 distance matrix. What would break silently?",
         options: [
-          "tour_cost would crash with a shape mismatch because CSV rows no longer align with 201.",
-          "Matrix lookups M[i, j] would read wrong road legs because agency id 0..200 is the index.",
-          "Nothing would break because load_instance matches agency names against .npy row headers.",
+          "The cost function would crash with a shape mismatch because the count changed from 201.",
+          "Matrix lookups M[i, j] would read wrong road legs because agency ID 0..200 is the sole index.",
+          "Nothing would break because the distance matrix matches agencies by text name at runtime.",
         ],
         answer: 1,
-        explanation: "The .npy matrices are raw 201×201 float arrays with no name headers; agency id 0..200 is the sole link between agencies.csv and matrix rows/columns.",
+        explanation: "The 201×201 road matrices are plain numerical grids with no name headers; agency ID 0..200 is the only link between an agency and its matrix row/column.",
       },
       {
         prompt: "Which statement accurately describes the spatial skew of our 201-agency dataset?",
@@ -264,7 +265,7 @@ export function renderChapter1(root, ctx) {
       </div>
 
       <p style="font-size:13px;color:var(--text-muted);margin:0 0 8px">
-        Click agencies on the map or below in the order you want to visit them. Once all agencies in the subset are picked, the server calls <code>src/tsp/evaluate.py::tour_cost</code> live!
+        Click agencies on the map or below in the order you want to visit them. Once all agencies in the subset are picked, the live solver computes the exact closed tour cost!
       </p>
 
       <div id="s2ChipList" class="chip-list"></div>
@@ -300,8 +301,9 @@ export function renderChapter1(root, ctx) {
     <div class="formula-box">
       <div data-tex="\\text{cost}(\\pi) = \\sum_{k=0}^{n-2} M[\\pi_k, \\pi_{k+1}] \\;+\\; M[\\pi_{n-1}, \\pi_0]" data-display="true"></div>
       <p style="margin:6px 0 0;font-size:13.5px;color:var(--text-secondary)">
-        Notice the closing term $M[\\pi_{n-1}, \\pi_0]$: forgetting the return leg turns a TSP cycle into an open Hamiltonian path.
-        In <code>src/tsp/evaluate.py</code>, <code>tour_cost(perm, M)</code> is compiled with <code>@njit(cache=True)</code> so evaluating a 201-node tour runs in ~1 microsecond.
+        Notice the closing term $M[\\pi_{n-1}, \\pi_0]$: forgetting the return leg turns a TSP cycle into an open path.
+        Each entry $M[a, b]$ holds the road distance (km) or travel time (seconds) from agency $a$ to $b$; if a road pair were ever unroutable (<code>NaN</code> or infinite), our matrix sanitizer replaces it with a massive penalty ($10\\times$ the largest finite cost) so invalid legs are avoided without crashing.
+        Compiled with Numba JIT, evaluating a full 201-node tour runs in ~1 microsecond.
       </p>
     </div>
 
@@ -475,7 +477,7 @@ export function renderChapter1(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "Suppose a bug in tour_cost omitted the final M[perm[n−1], perm[0]] term. Why would an optimizer exploit that bug heavily on our Algeria map?",
+        prompt: "Suppose a bug in the tour-cost formula omitted the final M[perm[n−1], perm[0]] term. Why would an optimizer exploit that bug heavily on our Algeria map?",
         options: [
           "It turns the closed cycle into an open path, letting tours end in Tamanrasset without paying the return leg.",
           "It double-counts the distance between the first two agencies at indices 0 and 1 in the permutation.",
@@ -485,14 +487,14 @@ export function renderChapter1(root, ctx) {
         explanation: "Without the closing edge, the optimizer can start in the North and finish in an isolated southern city like Tamanrasset or Djanet for free.",
       },
       {
-        prompt: "How does load_instance handle a hypothetical NaN entry in osrm_distance_km.npy (tested in test_tsp.py)?",
+        prompt: "Suppose a matrix accidentally contained a missing/unroutable entry (NaN or ∞). How does our loader keep the solver safe without dropping the agency?",
         options: [
           "It deletes both the origin and destination agency IDs from every permutation.",
           "It replaces non-finite entries with 0.0 so unroutable legs contribute zero cost.",
           "It replaces non-finite entries with 10× the max finite value and emits a warning.",
         ],
         answer: 2,
-        explanation: "_sanitize_matrix replaces non-finite entries with 10× max_finite so any unroutable leg acts as a prohibitive penalty while keeping tour_cost finite.",
+        explanation: "Replacing non-finite entries with 10× max_finite turns any unroutable leg into a prohibitive penalty while keeping tour costs finite.",
       },
     ],
   });

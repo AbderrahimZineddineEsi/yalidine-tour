@@ -26,3 +26,7 @@ LKH-3*/
 *.atsp
 *.par
 *.tour
+
+# presentation export and AI-written summary (kept local)
+Yalidine Tour*.pdf
+yalidine_tour_ai_summary.md

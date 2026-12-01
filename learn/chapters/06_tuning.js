@@ -48,8 +48,16 @@ export function renderChapter6(root, ctx) {
 
     <p>
       If you hand-tune one method and leave its rival on default parameters, any win might come from tuning effort rather than the algorithm!
-      We tested the exact same <strong>13 GA configurations</strong> across seeds <code>0, 1, 2</code> at 200k evaluations on both Plain GA and GA+2-opt (plus 3 memetic variants), then verified top candidates at 2M evaluations—123 runs total in <code>${tuning?.total_wall_s ? tuning.total_wall_s.toFixed(1) : "74.4"} s</code>.
+      Starting from the baseline (<code>pop=100, k=3, pc=0.9, pm=0.3, inversion, elitism=2, skip_clones=True</code>), we tested the exact same <strong>13 GA configurations</strong> across seeds <code>0, 1, 2</code> at 200k evaluations on both Plain GA (39 runs) and GA+2-opt, <strong>plus 3 extra memetic-only local-search configs</strong> on GA+2-opt (13 + 3 = 16 configs = 48 runs, <em>not</em> 13 × 3). Then we verified top candidates at 2M evaluations—123 runs total in <code>${tuning?.total_wall_s ? tuning.total_wall_s.toFixed(1) : "74.4"} s</code>.
     </p>
+
+    <details class="deeper-box">
+      <summary>See all 13 shared GA configs + 3 memetic-only variants</summary>
+      <div class="deeper-body">
+        <strong>13 shared GA configs</strong> (each changes one knob from baseline): <code>default</code>, <code>pop30</code>, <code>pop50</code>, <code>pop200</code>, <code>pc0.7</code>, <code>pc1.0</code>, <code>pm0.1</code>, <code>pm0.5</code>, <code>pm0.8</code>, <code>mut_swap</code>, <code>mut_ins</code>, <code>k2</code>, <code>k5</code>.<br />
+        <strong>+3 memetic-only configs</strong> (only apply to <code>GA + 2-opt</code> since Plain GA has no local search): <code>ls_topk20</code> (polish only top 20 children), <code>ls_prob0.5</code> (polish 50% of children), <code>oropt_L1</code> (add 1-city Or-opt alongside 2-opt).
+      </div>
+    </details>
 
     <div data-quiz-slot></div>
     <div class="section-nav">
@@ -160,7 +168,7 @@ export function renderChapter6(root, ctx) {
 
     const b = sec2.querySelector("#c6BadgeRow");
     b.innerHTML = "";
-    b.appendChild(makeBadge({ kind: "recorded", text: "results/tuning_summary.json", detail: `${rows.length} configs shown` }));
+    b.appendChild(makeBadge({ kind: "recorded", text: "Saved 123-run pilot tuning benchmark", detail: `${rows.length} configs shown` }));
   }
 
   sec2.querySelector("#c6AlgoSel").addEventListener("change", renderTuningChart);
@@ -214,7 +222,7 @@ export function renderChapter6(root, ctx) {
         options: [
           "Low pressure or huge pop_size left Plain GA stranded in random zig-zags at 200k.",
           "Both triggered clone-skipping stalls that froze the population after generation 10.",
-          "pop=200 and k=2 automatically switched mutation from inversion to swap in run_ga.",
+          "pop=200 and k=2 automatically switched mutation from inversion to swap.",
         ],
         answer: 0,
         explanation: "With pop=200 you get half as many generations (~1,000), and with k=2 selection pressure is too weak to climb down from 98,000 km in 2,000 generations.",

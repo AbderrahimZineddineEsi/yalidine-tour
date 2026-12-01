@@ -36,14 +36,14 @@ export function renderProjectMapAndCh0(root, ctx) {
     <span class="hero-kicker">Interactive Project Defense Guide</span>
     <h1>Optimizing a 201-Agency Tour Across Algeria</h1>
     <p class="hero-lead">
-      Every concept in this AI mini-project is taught visually first and backed by the real Python code in
-      <code>src/tsp/</code> and the real 201-agency Yalidine dataset. Click any stage in the pipeline to jump straight to it.
+      Every concept in this AI mini-project is taught visually and interactively right here, backed by the real solver and the real 201-agency Yalidine dataset.
+      Our scope here is <strong>Level 1</strong> (pure routing: finding the shortest or fastest loop visiting all 201 stops with no opening-hour or overnight-stay rules yet). Click any stage in the pipeline to jump straight to it.
     </p>
     <div id="pipelineDiagramWrap" class="pipeline-wrap"></div>
     <div class="badge-row" style="margin-top:12px">
       ${badgeHTML({
         kind: "recorded",
-        text: "Pipeline metrics loaded from results/*.json",
+        text: "Saved 30-run benchmark metrics",
         detail: `Best-known ${refKm ? refKm.toFixed(2) : "—"} km · LP LB ${lbKm ? lbKm.toFixed(2) : "—"} km`,
       })}
     </div>
@@ -94,26 +94,26 @@ export function renderProjectMapAndCh0(root, ctx) {
     <div class="badge-row">
       ${badgeHTML({
         kind: "live",
-        text: "computed just now by src/tsp/...",
+        text: "Computed live on demand",
         detail: `Numba JIT warmed in ${health?.jit_warmup_s ?? "—"} s`,
       })}
       ${badgeHTML({
         kind: "recorded",
-        text: "from results/analysis_30runs.json",
+        text: "Saved 30-run benchmark",
         detail: "180 runs · 30 seeds × 2 budgets",
       })}
     </div>
     <p>
-      <strong>LIVE</strong> means the local Python server (<code>scripts/serve_learn.py</code>) or an exact JS port just executed the code on your inputs.
-      <strong>RECORDED</strong> means the result was read straight from <code>results/*.json</code> for experiments too slow to re-run in the browser (like the 180-run 30-seed suite or 10-minute OR-Tools runs).
+      <strong>LIVE</strong> means the local Python solver (or an exact in-browser port) just executed on your inputs right now.
+      <strong>RECORDED</strong> means the result was loaded from our pre-computed experiment archive for runs too slow to re-run in the browser (like the 180-run 30-seed suite or 10-minute external solver runs).
     </p>
 
     <details class="deeper-box">
       <summary>Go deeper: Why did the server warm up Numba JIT at startup?</summary>
       <div class="deeper-body">
-        Our hot loops in <code>src/tsp/evaluate.py</code> and <code>src/tsp/local_search.py</code> use ${termLink("jit", "Numba JIT")} (<code>@njit</code>).
-        The very first call compiles Python to machine code—in Report 3, a cold-JIT 2M GA run appeared to take <strong>25.47 s</strong> instead of <strong>7.62 s</strong> warm!
-        <code>serve_learn.py</code> runs a tiny dummy warmup on startup (taking <code>${health?.jit_warmup_s ?? "—"} s</code>) so your live runs measure true compute speed.
+        Our hot loops (evaluating tour costs and checking 2-opt moves) use ${termLink("jit", "Numba JIT")} (<code>@njit</code>).
+        The very first call compiles Python to machine code—in one benchmark, a cold first-run 2M GA appeared to take <strong>25.47 s</strong> instead of <strong>7.62 s</strong> once compiled!
+        The site server runs a tiny warmup on startup (taking <code>${health?.jit_warmup_s ?? "—"} s</code>) so your live runs measure true compute speed.
       </div>
     </details>
 
@@ -147,10 +147,9 @@ export function renderProjectMapAndCh0(root, ctx) {
     </div>
 
     <details class="deeper-box">
-      <summary>How to launch &amp; keyboard shortcuts</summary>
+      <summary>Progress tracking &amp; glossary shortcuts</summary>
       <div class="deeper-body">
-        Launch anytime with: <code>uv run python scripts/serve_learn.py --port 8770</code>.<br />
-        Your progress checkmarks (✓) and light/dark theme preference are saved locally in <code>localStorage</code>.
+        Your progress checkmarks (✓) and light/dark theme preference are saved locally in your browser.
         Hover or focus any <dfn class="term" tabindex="0" data-term="atsp">dotted term</dfn> to see its glossary definition, or press <strong>Glossary</strong> in the top bar.
       </div>
     </details>
@@ -182,17 +181,17 @@ export function renderProjectMapAndCh0(root, ctx) {
           "Run A hit Evaluator's budget exception and re-executed from generation zero.",
         ],
         answer: 1,
-        explanation: "Both runs execute identical work; the ~18 s difference came from cold Numba JIT compilation on the very first run, which is why serve_learn.py warms up @njit functions at startup.",
+        explanation: "Both runs execute identical work; the ~18 s difference came from cold Numba JIT compilation on the very first run, which is why the site warms up @njit functions at startup.",
       },
       {
         prompt: "Why does the site display RECORDED badges for the 30-run tables instead of running all 180 runs live when you click a button?",
         options: [
-          "Running 180 runs across 200k and 2M budgets takes ~10 minutes, so results/*.json keeps the UI fast.",
-          "The browser limits /api/run to one call per session, so multi-seed curves must be pre-cached.",
-          "The 30-run JSONs came from Google's cloud solver and cannot be reproduced locally offline.",
+          "Running 180 runs across 200k and 2M budgets takes ~10 minutes, so saved experiment archives keep the UI fast.",
+          "The browser limits live runs to one call per session, so multi-seed curves must be pre-cached.",
+          "The 30-run numbers came from Google's cloud solver and cannot be reproduced locally offline.",
         ],
         answer: 0,
-        explanation: "Heavy multi-seed experiments (~10 minutes on 8 cores) are loaded from results/*.json and explicitly badged RECORDED, whereas single runs and small samples execute LIVE.",
+        explanation: "Heavy multi-seed experiments (~10 minutes on 8 cores) are loaded from saved experiment archives and badged RECORDED, whereas single runs and small samples execute LIVE.",
       },
     ],
   });

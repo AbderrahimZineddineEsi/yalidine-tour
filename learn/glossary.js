@@ -22,14 +22,14 @@ export const GLOSSARY = [
     term: "Tour cost",
     aliases: ["tour cost", "cost(π)"],
     short: "Sum of matrix weights along all n directed legs of a closed tour.",
-    detail: "Computed by src/tsp/evaluate.py::tour_cost(perm, M): ∑ M[πₖ, πₖ₊₁] + M[πₙ₋₁, π₀]. Objective can be OSRM km, OSRM seconds, or calibrated ETA seconds.",
+    detail: "Computed as ∑ M[πₖ, πₖ₊₁] + M[πₙ₋₁, π₀]. Objective can be OSRM km, raw OSRM seconds, or calibrated ETA seconds.",
   },
   {
     id: "evaluation_budget",
     term: "Evaluation budget",
     aliases: ["evaluation budget", "evaluator", "budget"],
-    short: "Fixed allowance of tour evaluations (e.g. 200k or 2M) enforced by Evaluator.",
-    detail: "Counting evaluations instead of wall-clock seconds makes comparisons hardware-independent and fair across Plain GA, GA + 2-opt (1/n per move check), and NSGA-II.",
+    short: "Fixed allowance of tour evaluations (e.g. 200k or 2M) enforced across a run.",
+    detail: "Counting evaluations (1.0 per full tour, 1/n per O(1) move check) instead of wall-clock seconds makes comparisons hardware-independent and fair across Plain GA, GA + 2-opt, and NSGA-II.",
   },
   {
     id: "wilaya",
@@ -113,7 +113,7 @@ export const GLOSSARY = [
     term: "VND (Variable Neighbourhood Descent)",
     aliases: ["vnd", "or-opt", "2-opt"],
     short: "Alternating between multiple local-search neighbourhoods (e.g. 2-opt + Or-opt) until no move in any neighbourhood improves.",
-    detail: "Used in our 30s Multi-Start ILS reference solver (vnd_2opt_or_opt). Inside a fixed-eval GA, Or-opt L=1..3 took ~600 evals/child and starved generations.",
+    detail: "Used in our 30s Multi-Start ILS reference solver. Inside a fixed-eval GA, Or-opt L=1..3 took ~600 evals/child and starved generations.",
   },
 ];
 

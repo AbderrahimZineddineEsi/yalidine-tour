@@ -105,12 +105,17 @@ export function renderChapter8(root, ctx) {
     </div>
 
     <p>
-      Let $x_{ij} \\in \\{0, 1\\}$ be 1 if the tour travels directly $i \\to j$. Requiring every node to have out-degree 1 and in-degree 1 is the classic <strong>Assignment Problem</strong>.
-      It solves in milliseconds—but cheats by forming disconnected local loops (<strong>subtours</strong>: e.g. one loop in Oran, another in Alger, another in Tamanrasset)!
+      For every pair $i \\to j$, create a variable $x_{ij}$ (<code>1</code> = drive road $i \\to j$, <code>0</code> = skip it), relaxed to $0 \\le x_{ij} \\le 1$ so a Linear Program (LP) solves in milliseconds.
+      Requiring every node to have <strong>1 road out</strong> and <strong>1 road in</strong> is the classic <strong>Assignment Problem</strong>—but it cheats!
+      It skips long cross-country highways (like Oran ↔ Alger) by teleporting between disconnected local mini-loops (<strong>subtours</strong>: one loop in Oran, another in Alger, another in Tamanrasset).
+      Still, a solver allowed to cheat can never score worse than an honest single-truck tour, giving us our first (loose) lower bound.
     </p>
 
     <div class="formula-box">
       <div data-tex="\\min \\sum_{i \\neq j} c_{ij} x_{ij} \\quad\\text{s.t.}\\quad \\sum_{j \\neq i} x_{ij} = 1,\\;\\; \\sum_{i \\neq j} x_{ij} = 1,\\;\\; 0 \\le x_{ij} \\le 1" data-display="true"></div>
+      <p style="margin:6px 0 0;font-size:13.5px;color:var(--text-secondary)">
+        <strong>Why iteration 1 has no fractions:</strong> An LP solver always lands on a sharp corner of its constraint shape. Because these two degree rules have a special symmetry called <strong>total unimodularity</strong>, every corner sits strictly on exact <code>0</code>s and <code>1</code>s—fractional <code>0.5</code> edges only appear once 8.3 starts adding subtour cuts!
+      </p>
     </div>
 
     <div class="step-label">Play With It: Solve the Assignment Relaxation Live &amp; See the Subtours</div>
@@ -210,23 +215,23 @@ export function renderChapter8(root, ctx) {
     </div>
 
     <div class="question-box">
-      <strong>Question:</strong> There are $2^{201}$ possible subsets $S$—how can <code>compute_dfj_lower_bound</code> enforce subtour elimination in just ~20 seconds?
+      <strong>Question:</strong> There are $2^{201}$ possible subsets $S$—how can our cutting-plane LP enforce subtour elimination in ~20 seconds, and why is its final answer a proven floor without being a real tour?
     </div>
 
     <p>
-      A <strong>Dantzig–Fulkerson–Johnson (DFJ) cut</strong> forbids any proper subset $S$ ($2 \\le |S| \\le n-2$) from trapping all its edges inside $S$:
-      $\\sum_{i,j \\in S} x_{ij} \\le |S| - 1$.
-      Instead of adding all $2^{201}$ inequalities upfront, we use <strong>cutting planes</strong>:
-      1) Solve the LP relaxation with HiGHS (simplex);
-      2) Find violated sets $S$ via connected components (when integral) or <strong>$s\\text{–}t$ max-flow / min-cut</strong> (when edges are fractional like $x_{ij} = 0.5$: if max-flow from 0 to sink $&lt; 1$, the min-cut side $S$ has capacity $&lt; 1$ crossing out of $S$, which violates DFJ!);
-      3) Add only those cuts and re-solve.
+      To stop a group of cities $S$ (e.g., 3 agencies in Oran) from looping among themselves, a <strong>Dantzig–Fulkerson–Johnson (DFJ) cut</strong> forces <strong>at least 1 road to leave $S$</strong> (equivalently, at most $|S|-1$ roads inside $S$: $\\sum_{i,j \\in S} x_{ij} \\le |S| - 1$).
+      Because $2^{201}$ is more than the atoms in the universe, we play <strong>Whac-A-Mole ("cutting planes")</strong>:<br />
+      1) Solve the fast LP as-is;<br />
+      2) Catch any cheating group $S$ where total flow escaping $S$ is <code>&lt; 1.0</code>—using connected loops when edges are <code>0/1</code>, or <strong>$s\\text{–}t$ max-flow / min-cut</strong> when edges are fractional (<code>0.5</code>);<br />
+      3) Add cuts <em>only</em> for those cheating groups and re-solve (~279 cuts total).<br />
+      Once no group cheats, the LP reaches <strong>12,112.55 km</strong>—it isn't a real single drivable tour (it still uses cheap fractional <code>0.5</code> edges), yet <strong>no real tour can ever beat it</strong>!
     </p>
 
     <div class="formula-box">
       <div data-tex="\\sum_{i \\in S} \\sum_{j \\in S,\\, j \\neq i} x_{ij} \\le |S| - 1 \\quad\\Longleftrightarrow\\quad \\sum_{i \\in S} \\sum_{j \\notin S} x_{ij} \\ge 1" data-display="true"></div>
     </div>
 
-    <div class="step-label">Play With It: Run <code>compute_dfj_lower_bound</code> Live &amp; Step Through Each Cutting-Plane Iteration</div>
+    <div class="step-label">Play With It: Run the DFJ Cutting-Plane Solver Live &amp; Step Through Each Iteration</div>
     <div class="widget-box">
       <div class="widget-toolbar">
         <div class="widget-controls">
@@ -357,7 +362,7 @@ export function renderChapter8(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "When compute_dfj_lower_bound stops with zero violated cuts (no subtour cut violated), why is the resulting LP bound (12,112.55 km) STILL slightly below 12,237.53 km?",
+        prompt: "When the DFJ cutting-plane solver stops with zero violated cuts, why is the resulting LP bound (12,112.55 km) STILL slightly below the best real tour (12,237.53 km)?",
         options: [
           "Fractional vertices (e.g. x_ij = 0.5) satisfy all DFJ cuts yet remain below integer tours.",
           "max_iters = 35 halted early before checking connected components on the last step.",
@@ -392,13 +397,14 @@ export function renderChapter8(root, ctx) {
     </div>
 
     <div class="question-box">
-      <strong>Question:</strong> Without any external binary, how did our pure Python + Numba solver (<code>solve_atsp_ils</code>) match LKH-3 down to <code>12,237.528 km</code>?
+      <strong>Question:</strong> What is this non-GA benchmark solver, and how did pure Python + Numba match LKH-3 down to <code>12,237.528 km</code>?
     </div>
 
     <p>
-      <code>solve_atsp_ils</code> starts from 26 Nearest-Neighbour + 20 random tours polished with full VND (<code>2-opt + Or-opt L=1..3</code>), keeps the top 5 basins, and alternates two kicks:
-      1) <strong>Double-bridge kick</strong> (4 non-adjacent cuts rewired without reversing segments—something 2-opt can never do in one step);
-      2) <strong>Ruin-and-recreate</strong> (remove 6–15 cities and reinsert each at its minimum-delta slot), followed by VND polishing.
+      <strong>ILS is NOT a Genetic Algorithm</strong> (no population or crossover)—it is our own pure-Python <strong>benchmark ("reference") solver</strong> used as a yardstick alongside LKH-3.
+      It scouts <strong>46 starting tours</strong> (26 Nearest-Neighbour + 20 random), polishes all 46 with full VND (<code>2-opt + Or-opt L=1..3</code>—which thrives here since ILS spends 30 s focusing on just the top 5 valleys rather than a tight per-child GA eval budget), keeps the top 5, and repeatedly shakes them to escape local optima using two kicks:
+      1) <strong>Double-bridge kick</strong> (slice the tour into 4 chunks and rewire them out of order without reversing any segment—something 2-opt can never do in one move);
+      2) <strong>Ruin-and-recreate</strong> (rip 6–15 cities out and reinsert each at its cheapest slot), followed by VND polishing.
     </p>
 
     <div class="widget-box">
@@ -482,8 +488,8 @@ export function renderChapter8(root, ctx) {
     </div>
 
     <p>
-      • <strong>LKH-3</strong> (<code>scripts/run_lkh3.py</code>): uses variable-depth $k$-opt (Lin–Kernighan) guided by $\\alpha$-nearness candidate sets from minimum 1-trees, and converts our $n=201$ ATSP into a symmetric $2n=402$-node TSP by splitting each city $i$ into $(i_{\\text{in}}, i_{\\text{out}})$ with cost $-M$ between them. It hit <strong>12,237.528 km</strong> (9.47 s) and <strong>205.569 h</strong> (9.27 s)—exact tie with our ILS and <code>GA + 2-opt</code> seed 3!<br />
-      • <strong>OR-Tools Guided Local Search (GLS)</strong>: penalizes "bad" long edges when stuck in a local optimum. With default <code>PATH_CHEAPEST_ARC</code> + <code>1,000</code> scaling, it scored <code>12,513.45 km</code> (30s) and <code>12,374.82 km</code> (10 min); tuning first-solution to <code>CHRISTOFIDES</code> + <code>10,000</code> scaling improved it to <strong>12,280.76 km</strong> (stalling at 14.7 s). Be fair: OR-Tools is a general vehicle-routing toolkit (time windows, capacities), not a specialized ATSP solver.
+      • <strong>LKH-3:</strong> uses variable-depth $k$-opt (Lin–Kernighan) guided by $\\alpha$-nearness candidate sets from minimum 1-trees, and converts our $n=201$ ATSP into a symmetric $2n=402$-node TSP by splitting each city $i$ into $(i_{\\text{in}}, i_{\\text{out}})$ with a large negative cost $-M$ between them. It hit <strong>12,237.528 km</strong> (9.47 s) and <strong>205.569 h</strong> (9.27 s)—meaning <strong>three completely unrelated methods</strong> (LKH-3, our ILS, and <code>GA + 2-opt</code> seed 3) all landed on the exact same tour!<br />
+      • <strong>OR-Tools Guided Local Search (GLS):</strong> penalizes "bad" long edges when stuck in a local optimum. With default <code>PATH_CHEAPEST_ARC</code> + <code>1,000</code> scaling, it scored <code>12,513.45 km</code> (30s) and <code>12,374.82 km</code> (10 min); tuning first-solution to <code>CHRISTOFIDES</code> + <code>10,000</code> scaling improved it to <strong>12,280.76 km</strong> (stalling at 14.7 s). Be fair: OR-Tools is a general vehicle-routing toolkit (time windows, capacities), not a specialized ATSP solver.
     </p>
 
     <div class="widget-box">
@@ -521,7 +527,7 @@ export function renderChapter8(root, ctx) {
   requestAnimationFrame(renderLadder);
   window.addEventListener("themechange", renderLadder);
   sec5.querySelector("#c8LadderBadge").appendChild(
-    makeBadge({ kind: "recorded", text: "results/reference_comparison.json & analysis_30runs.json", detail: "LKH-3, ILS, OR-Tools, 30-run means" })
+    makeBadge({ kind: "recorded", text: "Saved reference & 30-run benchmark ladder", detail: "LKH-3, ILS, OR-Tools, 30-run means" })
   );
 
   mountQuiz({
@@ -547,7 +553,7 @@ export function renderChapter8(root, ctx) {
           "CHRISTOFIDES runs 2M memetic GA evaluations before handing off to Guided Local Search.",
         ],
         answer: 0,
-        explanation: "OR-Tools requires integer arc costs; 10,000 scaling preserves all 4 decimal places of osrm_distance_km.npy with zero rounding loss.",
+        explanation: "OR-Tools requires integer arc costs; 10,000 scaling preserves all 4 decimal places of our OSRM km matrix with zero rounding loss.",
       },
     ],
   });

@@ -60,7 +60,7 @@ export function renderChapter7(root, ctx) {
     <div class="widget-box">
       <div class="widget-toolbar">
         <div class="widget-controls">
-          <button type="button" class="btn btn-chip" id="c7DomResetBtn">Reset (Report 5 A/B/C/D + extra)</button>
+          <button type="button" class="btn btn-chip" id="c7DomResetBtn">Reset (A/B/C/D + E example)</button>
           <button type="button" class="btn btn-chip" id="c7DomClearBtn">Clear extra points</button>
         </div>
         <span style="font-size:12.5px;color:var(--text-muted)">Drag any dot or click empty space to add a point</span>
@@ -218,7 +218,7 @@ export function renderChapter7(root, ctx) {
           "Only if X precedes Y inside the population array during sorting.",
         ],
         answer: 1,
-        explanation: "Pareto dominance requires (p₀ ≤ q₀ and p₁ ≤ q₁) AND (p₀ < q₀ or p₁ < q₁). Equal points do not dominate each other; deduplicate_front removes exact duplicates at the end.",
+        explanation: "Pareto dominance requires (p₀ ≤ q₀ and p₁ ≤ q₁) AND (p₀ < q₀ or p₁ < q₁). Equal points do not dominate each other; duplicate points are removed at the end.",
       },
       {
         prompt: "In the A=(1,5), B=(2,3), C=(4,1), D=(2,5) example, what happens to the fronts if we shift D to (2, 2.5)?",
@@ -250,8 +250,13 @@ export function renderChapter7(root, ctx) {
     </div>
 
     <p>
-      <code>crowding_distance</code> assigns $\\infty$ to the two extreme endpoints (so we never lose shortest distance or fastest ETA) and gives interior points the normalized perimeter of their neighbours' box.
-      Then <strong>crowded binary tournament</strong> prefers lower rank first, breaking ties by <em>larger</em> crowding distance, and $(\\mu+\\lambda)$ survival merges parents + offspring so elite non-dominated tours are never lost.
+      <strong>1. Crowding Distance ("breathing room"):</strong> Line up tours in one front from shortest distance to fastest time. The two extreme endpoints get <code>CD = ∞</code> (so we never drop the shortest or fastest tour), and each middle tour gets the normalized gap between its left and right neighbours. Big CD = isolated spot on the curve (keep it for spread!); small CD = crowded cluster.
+    </p>
+    <p>
+      <strong>2. One NSGA-II generation (how all three pieces fit together):</strong><br />
+      ① <strong>Breed 100 children</strong> using <strong>Crowded Binary Tournament</strong> (pick 2 random parents: lower Pareto rank <em>always</em> wins first; larger CD only breaks ties within the same rank).<br />
+      ② <strong>Merge parents + children</strong> (<code>100 + 100 = 200</code> tours — that's $(\\mu + \\lambda)$ survival so good parents are never lost).<br />
+      ③ <strong>Fill 100 slots front by front:</strong> Keep whole top fronts (<code>F₀</code>, <code>F₁</code>…) untouched until the next front overflows 100—and use <strong>Crowding Distance only on that one cutoff front</strong> to pick which survivors fit!
     </p>
 
     <div class="widget-box" id="c7CrowdBox"></div>
@@ -268,7 +273,7 @@ export function renderChapter7(root, ctx) {
   const cdVals = crowdingDistance(abcdObjs, [0, 1, 2]);
   sec2.querySelector("#c7CrowdBox").innerHTML = `
     <p style="margin:0 0 8px;font-size:13.5px">
-      <strong>Report 5 Worked Example ($F_0 = \\{A(1,5), B(2,3), C(4,1)\\}$):</strong>
+      <strong>Worked Example ($F_0 = \\{A(1,5), B(2,3), C(4,1)\\}$):</strong>
       $A$ and $C$ are endpoints → $\\infty$. For $B$: span in $f_1$ is $4-1=3$, span in $f_2$ is $5-1=4$, so
       $\\text{CD}(B) = \\frac{4-1}{3} + \\frac{5-1}{4} = 1 + 1 = \\mathbf{${cdVals[1].toFixed(1)}}$.
     </p>
@@ -299,7 +304,7 @@ export function renderChapter7(root, ctx) {
           "They tie and pick uniformly at random with 50% probability each.",
         ],
         answer: 1,
-        explanation: "In _crowded_tournament, lower Pareto rank always wins first; crowding distance only breaks ties within the same rank.",
+        explanation: "Lower Pareto rank always wins first in crowded tournament; crowding distance only breaks ties within the same rank.",
       },
     ],
   });
@@ -321,9 +326,14 @@ export function renderChapter7(root, ctx) {
     </div>
 
     <p>
-      <strong>Hypervolume (HV)</strong> is the area dominated by the Pareto front up to a reference point $R = (1, 1)$ in normalized $[0, 1]^2$ space (larger is better, max $= 1.0$).
-      If each method picked its own reference point from its worst tour, a weaker algorithm with a worse reference point would artificially get a <em>larger</em> box!
-      In our project, every run shares the fixed LKH-3 ideal $(12{,}237.53\\text{ km},\\, 205.57\\text{ h})$ and pooled worst $+2\\%$ nadir $(14{,}588.51\\text{ km},\\, 243.39\\text{ h})$.
+      To score an entire curve of trade-off tours with <strong>one single number</strong>, place a "worst-case" corner $R = (1, 1)$ at the top-right of normalized $[0, 1]^2$ space.
+      Each tour on the front draws a rectangle up to $R$, and <strong>Hypervolume (HV)</strong> is the total shaded area covered (larger is better, max $= 1.0$)—rewarding fronts that are both closer to $(0, 0)$ and wider across the curve.
+    </p>
+    <p>
+      <strong>Where do $(0, 0)$ Ideal and $(1, 1)$ Nadir come from—and why must $R$ stay fixed?</strong><br />
+      • <strong>Ideal $(0, 0)$:</strong> Best-known distance and best-known ETA found by running a specialized reference solver (LKH-3, covered in Ch 8) separately on each goal: <code>12,237.53 km</code> and <code>205.57 h</code>.<br />
+      • <strong>Nadir $(1, 1)$:</strong> The worst distance and worst ETA across <em>all</em> algorithms' pooled fronts plus a +2% margin (<code>14,588.51 km</code>, <code>243.39 h</code>).<br />
+      • <strong>Why one shared ruler matters:</strong> If a weaker method set $R$ from its own awful worst tour, pushing the top-right wall farther out would give it a giant shaded box—faking a higher HV! Fixing one shared $R$ lets us compare Plain vs. Memetic NSGA-II fairly.
     </p>
 
     <div class="step-label">Play With It: Toggle Points &amp; Watch Dominated Hypervolume Area Update (JS Port)</div>
@@ -430,14 +440,14 @@ export function renderChapter7(root, ctx) {
         explanation: "Hypervolume measures the box between the point and the reference corner (1, 1): width (1 − 0.20) = 0.80 times height (1 − 0.30) = 0.70 = 0.56.",
       },
       {
-        prompt: "What happens to hypervolume_2d(points, (1, 1)) if a tour has normalized distance 1.05 (worse than the nadir)?",
+        prompt: "What happens to the 2D hypervolume score relative to R = (1, 1) if a tour has normalized distance 1.05 (worse than the nadir)?",
         options: [
-          "It is excluded by x < 1 and y < 1 filtering, contributing 0 area.",
+          "It is excluded because x ≥ 1 lies outside the reference corner, contributing 0 area.",
           "It adds a negative box −0.05 × (1 − y), shrinking the front's hypervolume.",
-          "hypervolume_2d raises a ValueError unless all normalized points lie in [0, 1]^2.",
+          "It crashes with a ValueError unless every normalized point lies inside [0, 1]^2.",
         ],
         answer: 0,
-        explanation: "hypervolume_2d filters mask = (points[:, 0] < rx) & (points[:, 1] < ry), so points beyond the reference corner contribute 0.",
+        explanation: "Only points strictly dominating R (x < 1 and y < 1) contribute area; points beyond the reference corner contribute 0.",
       },
     ],
   });
@@ -455,8 +465,15 @@ export function renderChapter7(root, ctx) {
     </div>
 
     <div class="question-box">
-      <strong>Question:</strong> At 200,000 evaluations, how much of the distance-vs-ETA Pareto front does Memetic NSGA-II recover compared to Plain NSGA-II?
+      <strong>Question:</strong> At 200,000 evaluations, how much of the distance-vs-ETA Pareto front does Memetic NSGA-II recover compared to Plain NSGA-II—and how does 2-opt work with <em>two</em> objectives?
     </div>
+
+    <p>
+      Regular 2-opt only checks one number (<code>Δ &lt; 0</code>), whereas NSGA-II has two matrices (km and ~60× larger seconds).
+      <strong>How Memetic NSGA-II bridges them:</strong>
+      First, divide Distance by <code>D_ideal</code> and Time by <code>T_ideal</code> so both sit on ~<code>1.0</code> scale, then pre-build <strong>11 blended matrices</strong> $W_w = w \\cdot D_{\\text{norm}} + (1 - w) \\cdot T_{\\text{norm}}$ for $w \\in \\{0.0, 0.1, \\dots, 1.0\\}$.
+      Each newborn child picks one random $w$—some children optimize pure distance ($w=1$), some pure time ($w=0$), and some balanced compromises ($w=0.5$)—runs 2-opt on $W_w$, and then evaluates its real <code>(km, ETA)</code> for Pareto sorting and Crowding Distance!
+    </p>
 
     <div class="widget-box">
       <div class="widget-toolbar">
@@ -583,13 +600,13 @@ export function renderChapter7(root, ctx) {
     </div>
 
     <div class="question-box">
-      <strong>Question:</strong> Why do shortest-distance and fastest-ETA tours only differ by 294 km / 2.40 h here—and what would Level 2 change?
+      <strong>Question:</strong> Why do shortest-distance and fastest-ETA tours only differ by 294 km / 2.40 h here—and what would a future multi-day schedule ("Level 2") change?
     </div>
 
     <p>
-      Because road distance and calibrated ETA duration have Pearson correlation $r = 0.9890$, avoiding highways or cutting urban shortcuts rarely changes total route structure dramatically in Level 1.
-      Still, LKH-3 extremes span <strong>294.4 km vs 2.40 h</strong> (<code>12,237.53 km / 207.97 h</code> to <code>12,531.88 km / 205.57 h</code>).
-      Plain NSGA-II without 2-opt got stuck ~560 km behind (aggregated HV <code>0.9041</code>, 100% dominated by Memetic NSGA-II), while <strong>Memetic NSGA-II</strong> (scalarized 2-opt across 11 weights) achieved aggregated <strong>HV = 0.9977</strong> across 77 non-dominated tours!
+      Because road distance and calibrated ETA duration have Pearson correlation $r = 0.9890$ (when a road is shorter, it is almost always faster too), avoiding city congestion or taking highways rarely reshapes the whole tour in our pure-routing model (<strong>Level 1</strong>).
+      Still, the two extremes span <strong>294.4 km vs 2.40 h</strong> (<code>12,237.53 km / 207.97 h</code> to <code>12,531.88 km / 205.57 h</code>).
+      Plain NSGA-II without 2-opt got stuck ~560 km behind (30-run combined HV <code>0.9041</code>; 100% of its 62 front tours are beaten on both metrics by Memetic NSGA-II), while <strong>Memetic NSGA-II</strong> (11-weight scalarized 2-opt) achieved combined <strong>HV = 0.9977</strong> across 77 non-dominated tours!
     </p>
 
     <div class="widget-box">
@@ -654,7 +671,7 @@ export function renderChapter7(root, ctx) {
       });
       showCompromise("knee_compromise");
       sec5.querySelector("#c7AggBadge").appendChild(
-        makeBadge({ kind: "recorded", text: "results/experiments/*_2m + analysis_30runs.json", detail: `Memetic |F|=${data.memetic_agg.length}, Plain |F|=${data.plain_agg.length}` })
+        makeBadge({ kind: "recorded", text: "Saved 30-run 2M combined fronts", detail: `Memetic |F|=${data.memetic_agg.length}, Plain |F|=${data.plain_agg.length}` })
       );
     });
 
@@ -678,14 +695,14 @@ export function renderChapter7(root, ctx) {
         explanation: "Without scale normalization, seconds (~740,000) would swamp kilometers (~12,200) unless w > 0.98. Dividing by ideal tour costs puts both objectives on ~1.0 scale.",
       },
       {
-        prompt: "Across the 30 runs at 2M evals in analysis_30runs.json, how many of Plain NSGA-II's 62 aggregated front points were dominated by Memetic NSGA-II's 77-point front?",
+        prompt: "Across the 30 runs at 2M evals, how many of Plain NSGA-II's 62 combined front points were dominated by Memetic NSGA-II's 77-point front?",
         options: [
           "27 out of 62 (43.5%)",
           "62 out of 62 (100%)",
           "0 out of 62 (they are mutually non-dominated)",
         ],
         answer: 1,
-        explanation: "In analysis_30runs.json (dominance_2m), plain_agg_dominated_by_memetic = 62 out of 62, while memetic_agg_dominated_by_plain = 0!",
+        explanation: "Every single one of Plain NSGA-II's 62 front tours is beaten on both distance and ETA by Memetic NSGA-II (62/62 dominated), while 0 of Memetic NSGA-II's 77 tours are dominated by Plain NSGA-II!",
       },
     ],
   });

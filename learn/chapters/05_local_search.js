@@ -60,11 +60,14 @@ export function renderChapter5(root, ctx) {
     </div>
 
     <p>
-      A <strong>neighbourhood</strong> $N(\\pi)$ is the set of tours reachable from $\\pi$ by one small edit (like reversing a segment).
-      A tour is a ${termLink("local_optimum", "local optimum")} if no single move in $N(\\pi)$ improves it—even though a better <strong>global optimum</strong> lies in another valley.
+      A <strong>neighbourhood</strong> $N(\\pi)$ is simply all the tours reachable from your current tour $\\pi$ in <strong>one small edit</strong> (here, reversing one slice <code>[i..j]</code>; for 201 cities, $\\frac{201 \\times 200}{2} - 1 = \\mathbf{20,099}$ slices).
+      A tour is a ${termLink("local_optimum", "local optimum")} when no single move in $N(\\pi)$ makes it shorter—sitting at the bottom of one valley, even if a deeper <strong>global optimum</strong> lies in another valley.
     </p>
     <p>
-      Plain GA tries random inversions blindly. Local search systematically checks the entire neighbourhood until every crossing is untangled, then hands off to OX1 crossover to jump between valleys!
+      <strong>How does 2-opt "untangle" crossings without looking at a map?</strong>
+      Picture 4 cities forming a square: driving the crossed diagonals of an <code>X</code> (<code>A→D</code> + <code>C→B</code>) is always longer than driving the parallel sides (<code>A→B</code> + <code>C→D</code>).
+      So 2-opt doesn't check geometry—it just asks <em>"is the reversed slice shorter ($\Delta &lt; 0$)?"</em> Whenever two roads cross, uncrossing them lowers cost automatically.
+      Plain GA waits for random inversions to get lucky; <strong>2-opt</strong> sweeps systematically until every crossing is untangled, then OX1 crossover jumps into new valleys!
     </p>
 
     <div data-quiz-slot></div>
@@ -113,6 +116,7 @@ export function renderChapter5(root, ctx) {
     <p>
       In a symmetric TSP, reversing $\\pi[i..j]$ changes only the two boundary edges.
       In an <strong>asymmetric TSP</strong>, every edge inside $\\pi[i..j]$ also flips direction ($u \\to v$ becomes $v \\to u$)!
+      <br /><strong>Why skip $(i=0, j=n-1)$?</strong> On a closed loop <code>[A, B, C, D]</code>, reversing <code>[1..3]</code> gives <code>A→D→C→B→A</code>—the exact same reversed roads as <code>[0..3]</code>! Meanwhile, <code>(0, n−1)</code> makes <code>prev = j</code> and <code>next = i</code> collide in the boundary formula, so skipping it loses nothing and prevents self-loop bugs.
     </p>
 
     <div class="step-label">Play With It: Test Any $(i, j)$ Reversal on Blida-8 (Formula Delta vs Full Recomputation)</div>
@@ -220,7 +224,7 @@ export function renderChapter5(root, ctx) {
   sec3.className = "lesson-section";
   sec3.innerHTML = `
     <div class="section-head">
-      <h3>5.3 O(1) Delta With Prefix Sums: Report 3's Worked Example ($\\Delta = -5$, not $-9$)</h3>
+      <h3>5.3 O(1) Delta With Prefix Sums: Worked 8-City Example ($\\Delta = -5$, not $-9$)</h3>
       <span class="section-done-pill" data-done-pill="ch5-prefix">In progress</span>
     </div>
 
@@ -229,8 +233,9 @@ export function renderChapter5(root, ctx) {
     </div>
 
     <p>
-      <code>build_prefix_costs(perm, M)</code> precomputes two arrays once per tour:
-      <code>fwd[k]</code> (forward cost from $\\pi_0$ to $\\pi_k$) and <code>bwd[k]</code> (reverse cost from $\\pi_k$ back to $\\pi_0$).
+      Instead of recounting every mile marker between mile 40 and mile 120, you subtract odometer readings (<code>120 − 40 = 80</code>).
+      We precompute two arrays once per tour:
+      <code>fwd[k]</code> (<strong>forward</strong> cumulative cost from $\\pi_0$ up to $\\pi_k$) and <code>bwd[k]</code> (<strong>backward</strong> cumulative cost from $\\pi_k$ back to $\\pi_0$).
       Then the inner asymmetry change for any $(i, j)$ is just two subtractions: <code>(bwd[j] - bwd[i]) - (fwd[j] - fwd[i])</code>!
     </p>
 
@@ -238,7 +243,7 @@ export function renderChapter5(root, ctx) {
       <div data-tex="\\Delta(i,j) = \\bigl(M[\\pi_{\\text{prev}}, \\pi_j] + M[\\pi_i, \\pi_{\\text{nxt}}] - M[\\pi_{\\text{prev}}, \\pi_i] - M[\\pi_j, \\pi_{\\text{nxt}}]\\bigr) + \\bigl(\\text{bwd}[j] - \\text{bwd}[i]\\bigr) - \\bigl(\\text{fwd}[j] - \\text{fwd}[i]\\bigr)" data-display="true"></div>
     </div>
 
-    <div class="step-label">Worked 8-City Example From Report 3 (Verified by JS Port)</div>
+    <div class="step-label">Worked 8-City Asymmetric Example (Verified Live in JS)</div>
     <div class="widget-box" id="c5WorkedBox"></div>
 
     <div data-quiz-slot></div>
@@ -276,7 +281,7 @@ export function renderChapter5(root, ctx) {
         </tbody>
       </table>
     </div>
-    <div class="badge-row">${makeBadge({ kind: "live", text: "JS port buildPrefixCosts + twoOptDelta", detail: `Report 3 worked example Δ = ${r3Bd.totalDelta}` }).outerHTML}</div>
+    <div class="badge-row">${makeBadge({ kind: "live", text: "JS port buildPrefixCosts + twoOptDelta", detail: `Worked example Δ = ${r3Bd.totalDelta}` }).outerHTML}</div>
   `;
 
   mountQuiz({
@@ -285,7 +290,7 @@ export function renderChapter5(root, ctx) {
     onComplete: (sid) => markDone(sid),
     questions: [
       {
-        prompt: "Suppose Report 3's inner edges [2→3→4] have forward costs 8 + 9 = 17 and reverse costs 11 + 10 = 21, while boundary edges give −9. What happens if we ALSO have fwd[2] = 15 and bwd[2] = 20?",
+        prompt: "In the worked example above, inner edges [2→3→4] have forward costs 8 + 9 = 17 and reverse costs 11 + 10 = 21, while boundary edges give −9. What happens if we ALSO have fwd[2] = 15 and bwd[2] = 20?",
         options: [
           "Inner delta remains +4 because prefixes before index 2 cancel out, giving Δ = −5.",
           "Inner delta shifts by bwd[2] − fwd[2] = +5, changing the total delta from −5 to 0.",
@@ -324,11 +329,16 @@ export function renderChapter5(root, ctx) {
     </div>
 
     <p>
-      <strong>Or-opt</strong> relocates a contiguous block of $L \\in \\{1, 2, 3\\}$ cities after another city <em>without</em> reversing it (3 edges removed, 3 added, also $O(1)$ via <code>or_opt_delta</code>).
-      ${termLink("vnd", "VND")} (<code>vnd_2opt_or_opt</code>) alternates circular first-improvement 2-opt and Or-opt until neither improves.
+      <strong>First-improvement (circular) vs. Best-improvement:</strong> Instead of scanning all 20,099 moves to pick the single best, our 2-opt accepts the <strong>very first</strong> move with $\\Delta &lt; 0$, resets its "clean checks" counter to <code>0</code>, and keeps walking forward around the clock—stopping only when <strong>20,099 consecutive checks</strong> find zero improvements.
     </p>
     <p>
-      <strong>The budget surprise:</strong> sweeping Or-opt for $L=1..3$ costs ~120,000 checks (~600 evaluations) per child, leaving only <strong>~18 GA generations</strong> in 2M evaluations versus <strong>~75</strong> for 2-opt alone! That is why Or-opt shines in 30-second ILS reference runs, yet loses inside a fixed-eval GA.
+      <strong>Or-opt ($L \\in \\{1, 2, 3\\}$) &amp; VND:</strong> Here $L$ is the <strong>block length</strong>—how many consecutive cities Or-opt grabs (1, 2, or 3 cities) and slides after another city <em>without</em> reversing them (3 edges removed, 3 added, naturally $O(1)$ without prefix sums).
+      ${termLink("vnd", "VND (Variable Neighbourhood Descent)")} isn't a separate algorithm—it just alternates <code>2-opt → Or-opt → 2-opt</code> until neither improves (we also use it in Chapter 8's benchmark solver).
+    </p>
+    <p>
+      <strong>Why Or-opt burns ~600 evals/child:</strong> Like 2-opt, Or-opt applies the first improving move it sees, but to verify a child has <em>no</em> improvements left it must sweep every <code>(block_start, L, drop_spot)</code>:
+      <code>L=1</code> has <code>201 × 199</code> checks, <code>L=2</code> has <code>200 × 198</code>, and <code>L=3</code> has <code>199 × 197</code> = <strong>~118,800 checks</strong> ($\\div 201 \\approx \\mathbf{591\\text{ evals}}$ minimum per child, vs ~100 for 2-opt). That leaves only <strong>~18 GA generations</strong> in 2M evals vs <strong>~75</strong> for 2-opt alone!
+      Meanwhile, <strong>polishing</strong> just means running 2-opt on a newborn OX1 child—and polishing only the top 20 of 98 children (<code>ls_topk20</code>) leaves 78 messy unpolished tours in the pool, dragging down future crossovers.
     </p>
 
     <div class="formula-box">
@@ -355,7 +365,7 @@ export function renderChapter5(root, ctx) {
   `;
   root.appendChild(sec4);
   sec4.querySelector("#c5OrBadge").appendChild(
-    makeBadge({ kind: "recorded", text: "results/reference_comparison.json & tuning_summary.json", detail: `orOptDelta JS port parity: ${orOptDelta(r3Perm, r3Mat, 1, 2, 5)}` })
+    makeBadge({ kind: "recorded", text: "Saved reference & tuning benchmark", detail: `orOptDelta JS port parity: ${orOptDelta(r3Perm, r3Mat, 1, 2, 5)}` })
   );
 
   mountQuiz({
@@ -403,9 +413,9 @@ export function renderChapter5(root, ctx) {
     </div>
 
     <p>
-      A full tour evaluation adds $n = 201$ edges and costs <code>1.0</code> evaluation.
-      An $O(1)$ 2-opt or Or-opt delta check inspects a constant handful of edges (~1/201 of a tour scan), so <code>run_ga_2opt</code> charges exactly <strong><code>1 / n</code></strong> (<code>1 / 201</code>) per move check through <code>Evaluator.add_evals(n_checks / n)</code>.
-      When remaining budget hits 0, local search halts mid-pass so the budget is never exceeded.
+      A full tour evaluation loops over all $n = 201$ edges and costs <code>1.0</code> evaluation.
+      An $O(1)$ 2-opt or Or-opt move check does constant work regardless of tour length—reading only 4–6 edges (and 4 prefix sums for 2-opt), roughly <code>1/201</code>th of a full tour scan—so our memetic GA charges <strong><code>1 / n</code></strong> (<code>1 / 201</code>) evals per move check (equivalently, 201 checks = 1 full eval).
+      When the remaining budget hits 0, local search halts mid-pass so the budget cap is never exceeded.
     </p>
 
     <div data-quiz-slot></div>
@@ -433,11 +443,11 @@ export function renderChapter5(root, ctx) {
         explanation: "Every move check—whether accepted or rejected—costs 1/201 evaluations, so a full 20,099-check confirmation pass costs 20,099 / 201 ≈ 100 evaluations.",
       },
       {
-        prompt: "In run_ga_2opt, why does skip_clones=True save ~100× more budget per skipped clone than in Plain GA?",
+        prompt: "In GA + 2-opt, why does skip_clones=True save ~100× more budget per skipped clone than in Plain GA?",
         options: [
-          "Skipped clones inherit is_ls_opt=True, skipping both tour eval and ~100-eval 2-opt.",
+          "Skipped clones inherit their parent's local-optimum flag, skipping both tour eval and ~100-eval 2-opt.",
           "GA+2-opt uses pc = 0.0 and pm = 0.0, turning 100% of offspring into exact clones.",
-          "Skipped clones in GA+2-opt refund 1.0 evaluation credit back to Evaluator.remaining.",
+          "Skipped clones in GA+2-opt refund 1.0 evaluation credit back to the budget.",
         ],
         answer: 0,
         explanation: "Re-running 2-opt on an already locally-optimal clone would burn ~100 evaluations (20,099 checks / 201) just to verify no move improves it.",

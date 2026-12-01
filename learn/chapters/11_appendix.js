@@ -11,7 +11,7 @@ export const APPENDIX_META = {
   sections: [
     { id: "app-glossary", title: "A.1 Full glossary" },
     { id: "app-formulas", title: "A.2 Formula cheat sheet" },
-    { id: "app-filemap", title: "A.3 Code & report file map" },
+    { id: "app-filemap", title: "A.3 Repository source map (optional)" },
   ],
 };
 
@@ -23,8 +23,8 @@ export function renderAppendix(root, ctx) {
   chHead.className = "chapter-header";
   chHead.innerHTML = `
     <span class="chapter-tag">Appendix</span>
-    <h2>Glossary, Formula Cheat Sheet &amp; Repository File Map</h2>
-    <p>Quick reference for oral defense, every formula in KaTeX, and exact commands to reproduce every number.</p>
+    <h2>Glossary, Formula Cheat Sheet &amp; Optional Repository Map</h2>
+    <p>Quick reference for oral defense, every formula in KaTeX, and an optional code map if you explore the repository files.</p>
   `;
   root.appendChild(chHead);
 
