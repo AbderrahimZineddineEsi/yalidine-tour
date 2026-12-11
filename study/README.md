@@ -22,7 +22,7 @@ A one-week, self-paced study plan covering the state of the art in metaheuristic
 | `site/` | the built study site (single HTML file) |
 | `pdf/` | built PDFs: reading guide, every summary, glossary, all-in-one |
 | `papers/` | original paper PDFs, **kept local only** (copyright). [`papers/SOURCES.md`](papers/SOURCES.md) has a link for each one |
-| `_build/` | build script, styles, and the writer's style guide |
+| `_build/` | build script and styles |
 
 ## Rebuild after editing
 From this folder:
