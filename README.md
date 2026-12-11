@@ -96,24 +96,9 @@ Reference solvers: **LKH-3** 12,237.53 km, **ILS-VND** (ours) 12,237.53 km, **OR
 
 The **learning site** (`scripts/serve_learn.py`, or `serve_all.py`) teaches every idea of the project, visual first, with 49 sections: the ATSP, the data, the ETA model, the GA, 2-opt and Or-opt, tuning, NSGA-II, lower bounds and reference solvers, statistics, and an oral-defence chapter. Every widget runs the project's real code on the real data and marks results **LIVE** (computed now) or **RECORDED** (from `results/`).
 
-## Level 2 study pack
+## Currently working on: Level 2
 
-Level 2 (a multi-day tour with opening hours, hotels, driving limits and 3 objectives) starts with a one-week study plan: **26 short, personalized paper summaries with diagrams, a quiz with spaced review, and a searchable glossary**.
-
-| What | Where |
-|---|---|
-| Interactive study site (offline, one file) | [`study/site/index.html`](study/site/index.html). Download it and open it in any browser. Or clone the repo and open it locally, so the PDF buttons work too. |
-| Reading guide (start here) | [`study/READING_GUIDE.md`](study/READING_GUIDE.md) |
-| Summary PDFs for tablet notes | [`study/pdf/`](study/pdf/), with `ALL_IN_READING_ORDER.pdf` as one file |
-| Summaries (Markdown) and diagrams | [`study/summaries/`](study/summaries/), [`study/figures/`](study/figures/) |
-| Papers still to get (paywalled or blocked) | "Papers still to get" section of the reading guide |
-| Original paper PDFs | local only (not in the repo); links in [`study/papers/SOURCES.md`](study/papers/SOURCES.md) |
-| Level 2 plan and decisions | [`docs/LEVEL2_PLAN.md`](docs/LEVEL2_PLAN.md) (local) |
-
-Rebuild the site and PDFs after editing a summary:
-`uv run --offline --with markdown --with weasyprint python study/_build/build.py`
-
-Quiz progress is saved in the browser (localStorage), so it stays on the device you study with.
+The next step is a **realistic multi-day version** of the tour. It adds agency opening hours and weekly closures, overnight stops chosen among nearby hotels, daily driving limits that depend on crew size, and three objectives: time, distance and cost. Before writing code, I'm studying the state of the art: see the **[study pack](study/)**, which has its own README.
 
 ## Repository map
 
@@ -124,7 +109,7 @@ src/tsp/            the algorithms: instance, evaluate, operators, ga, local_sea
 scripts/            data collection, experiments, serve_ui / serve_learn / serve_all, render_video
 web/                the Yalidine Tour dashboard (Lab, Compare, Story)
 learn/              the interactive learning site
-study/              Level 2 study pack: summaries, figures, quiz/glossary data, site, PDFs
+study/              Level 2 study pack (self-contained, see study/README.md)
 data/               agencies, OSRM matrices, Google sample, calibrated ETA matrix
 results/            runs, 30-seed experiments, figures, maps, videos, analysis JSON
 tests/              pytest suite (algorithms, server, JS/Python parity, Lab)
