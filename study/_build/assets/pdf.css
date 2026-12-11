@@ -1,0 +1,10 @@
+@page{size:A4;margin:20mm 17mm 20mm;@top-center{content:string(doctitle);font:9pt "DejaVu Sans",sans-serif;color:#6b7280}
+@bottom-center{content:counter(page) " / " counter(pages);font:9pt "DejaVu Sans",sans-serif;color:#6b7280}}
+body{font:10.5pt/1.55 "Noto Sans","DejaVu Sans",Arial,sans-serif;color:#1f2933}
+h1{font-size:19pt;line-height:1.2;string-set:doctitle content();margin:0 0 .3em;break-after:avoid}
+.doc{break-before:page}.doc:first-child{break-before:auto}
+.meta{color:#5b6672;font-size:9pt;margin-bottom:1em;border-bottom:1px solid #dfe3e8;padding-bottom:.6em}
+h2,h3{break-after:avoid}h2{font-size:14pt}
+.prose figure,.prose img,.prose table,.prose pre{break-inside:avoid}.prose img{max-height:150mm}
+.gentry{margin:0 0 .8em;break-inside:avoid}.gentry b{font-size:11pt}.gentry .src{color:#6b7280;font-size:8.5pt}
+a{color:#1d4ed8;text-decoration:none}

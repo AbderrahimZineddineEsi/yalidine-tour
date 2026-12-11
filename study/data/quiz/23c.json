@@ -1,0 +1,36 @@
+[
+ {
+  "id": "23c-01",
+  "paper": "23c",
+  "concepts": [
+   "bi-objective hotel problem"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "In Ataei et al., how do hotels enter the objectives?",
+  "options": [
+   "Hotel price only",
+   "As a quality score derived from reviews, alongside sightseeing utility",
+   "Not at all",
+   "As a time window"
+  ],
+  "answer": 1,
+  "explain": "The second objective is a weighted hotel score from text mining."
+ },
+ {
+  "id": "23c-02",
+  "paper": "23c",
+  "concepts": [
+   "MO-VRP survey"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "True or False: the Jozefowiez et al. survey describes current best practice with \u03b5-constraint and HGS.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It dates from 2008, before this approach was shown to work."
+ }
+]

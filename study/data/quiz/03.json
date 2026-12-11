@@ -1,0 +1,119 @@
+[
+ {
+  "id": "03-01",
+  "paper": "03",
+  "concepts": [
+   "linear Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "When does the classic Split become a bottleneck?",
+  "options": [
+   "When routes have very few customers",
+   "When routes have many customers and Split is called very often",
+   "When there is only one route",
+   "When distances are asymmetric"
+  ],
+  "answer": 1,
+  "explain": "Its work grows with the number of arcs per node, which grows with route length."
+ },
+ {
+  "id": "03-02",
+  "paper": "03",
+  "concepts": [
+   "dominance"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "When is a previous cut point 'dominated'?",
+  "options": [
+   "When it is far from the depot",
+   "When another cut costs no more and can reach at least as far",
+   "When it has the largest load",
+   "When it is first in the tour"
+  ],
+  "answer": 1,
+  "explain": "Then it can never beat the other, so it is deleted for good."
+ },
+ {
+  "id": "03-03",
+  "paper": "03",
+  "concepts": [
+   "linear Split"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why is linear Split O(n)?",
+  "options": [
+   "It sorts the customers",
+   "Each node enters and leaves the queue at most once",
+   "It ignores capacity",
+   "It uses a heuristic"
+  ],
+  "answer": 1,
+  "explain": "The queue operations are constant time and each node is pushed and popped at most once."
+ },
+ {
+  "id": "03-04",
+  "paper": "03",
+  "concepts": [
+   "Split with penalties (soft constraints)"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does 'Split with penalties' allow?",
+  "options": [
+   "Using fewer customers",
+   "Routes that exceed the limit, at a cost per unit of excess",
+   "Changing the order",
+   "Skipping Split"
+  ],
+  "answer": 1,
+  "explain": "The limit becomes soft: infeasible routes can appear in the shortest path if their penalty is small."
+ },
+ {
+  "id": "03-05",
+  "paper": "03",
+  "concepts": [
+   "linear Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why would the linear trick likely fail on your calendar-based problem?",
+  "options": [
+   "Too many customers",
+   "Arc cost depends on when the day starts, so it is no longer a simple prefix-sum formula",
+   "Asymmetric roads only",
+   "It needs a GA"
+  ],
+  "answer": 1,
+  "explain": "The method needs arc costs from prefix sums. Time windows break that."
+ },
+ {
+  "id": "03-06",
+  "paper": "03",
+  "concepts": [
+   "dominance"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "Dominance reappears later in labeling algorithms.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "The same idea (discard labels that are no better in every resource) is central to labeling (→ 13)."
+ },
+ {
+  "id": "03-07",
+  "paper": "03",
+  "concepts": [
+   "Split with penalties (soft constraints)"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Why might a soft penalty be useful in your decoder?",
+  "model_answer": "It lets the GA keep slightly infeasible orders, for example a day that overruns a little, and guides the search with a cost instead of rejecting them. It can ease crossing between feasible regions."
+ }
+]

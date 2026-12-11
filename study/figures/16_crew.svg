@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" font-family="system-ui, sans-serif" font-size="13">
+<text x="360" y="20" text-anchor="middle" font-weight="bold" font-size="14">Same truck, same 18 hours: single driver vs team</text>
+<text x="20" y="52" font-weight="bold">Single</text>
+<g stroke-width="1.5">
+<rect x="20" y="60" width="150" height="30" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="170" y="60" width="20" height="30" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/>
+<rect x="190" y="60" width="150" height="30" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="340" y="60" width="150" height="30" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed"/>
+<rect x="490" y="60" width="200" height="30" fill="#6b7280" fill-opacity=".12" stroke="#6b7280" stroke-dasharray="4 3"/>
+</g>
+<g font-size="12" text-anchor="middle"><text x="95" y="80">drive 4.5</text><text x="265" y="80">drive 4.5</text><text x="415" y="80">rest 11 h</text><text x="590" y="80">truck waits (parked)</text></g>
+<text x="20" y="130" font-weight="bold">Team of 2</text>
+<g stroke-width="1.5">
+<rect x="20" y="138" width="150" height="26" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="170" y="138" width="150" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/>
+<rect x="320" y="138" width="150" height="26" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="470" y="138" width="150" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/>
+<rect x="20" y="166" width="150" height="20" fill="#6b7280" fill-opacity=".15" stroke="#6b7280"/>
+<rect x="170" y="166" width="150" height="20" fill="#6b7280" fill-opacity=".15" stroke="#6b7280"/>
+</g>
+<g font-size="12" text-anchor="middle"><text x="95" y="156">driver 1</text><text x="245" y="156">driver 2</text><text x="395" y="156">driver 1</text><text x="545" y="156">driver 2</text><text x="95" y="180">2 rests</text><text x="245" y="180">1 rests</text></g>
+<text x="20" y="215" font-size="13">Team: the truck keeps moving 18 h, then both rest 9 h together. Single: 9 h of driving per day.</text>
+<text x="20" y="237" fill="#6b7280" font-size="13">Cost: the team pays a second driver but needs fewer days, and fewer truck-days.</text>
+</svg>

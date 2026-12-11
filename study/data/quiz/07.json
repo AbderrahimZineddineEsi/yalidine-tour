@@ -1,0 +1,102 @@
+[
+ {
+  "id": "07-01",
+  "paper": "07",
+  "concepts": [
+   "timing subproblem"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does the timing subproblem decide?",
+  "options": [
+   "The order of visits",
+   "The time of each visit for a fixed order",
+   "Which vehicle serves which customer",
+   "Which hotel to book"
+  ],
+  "answer": 1,
+  "explain": "Order is the search's job; timing starts after the order is fixed."
+ },
+ {
+  "id": "07-02",
+  "paper": "07",
+  "concepts": [
+   "duration minimization"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why can starting later reduce total route duration?",
+  "options": [
+   "Roads are emptier",
+   "It removes waiting caused by arriving before windows open",
+   "It shortens the distance",
+   "It relaxes capacity"
+  ],
+  "answer": 1,
+  "explain": "Duration is first start to last end, so shifting the start removes early waiting."
+ },
+ {
+  "id": "07-03",
+  "paper": "07",
+  "concepts": [
+   "forward time slack"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "Shifting the start later is limited by how far you can delay without breaking a window.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "That limit is the forward time slack."
+ },
+ {
+  "id": "07-04",
+  "paper": "07",
+  "concepts": [
+   "route evaluation vs route search"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why does timing speed matter so much for a solver?",
+  "options": [
+   "It is called for huge numbers of candidate routes",
+   "It sets the population size",
+   "It fixes the objective",
+   "It is only used once at the end"
+  ],
+  "answer": 0,
+  "explain": "Every local-search move triggers timing; slow timing slows everything."
+ },
+ {
+  "id": "07-05",
+  "paper": "07",
+  "concepts": [
+   "FIFO"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What does FIFO mean for time-dependent travel?",
+  "options": [
+   "Customers are served first-come first-served",
+   "Leaving later never makes you arrive earlier",
+   "Travel is symmetric",
+   "Waiting is free"
+  ],
+  "answer": 1,
+  "explain": "FIFO is about arrival order vs departure order, not customer service order."
+ },
+ {
+  "id": "07-06",
+  "paper": "07",
+  "concepts": [
+   "multiple time windows",
+   "duration minimization"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Your agency has open hours each day and is closed Friday. Why is minimizing elapsed time harder than with one window?",
+  "model_answer": "Besides choosing a start time, the decoder must choose which window to use for each agency. Choosing a later window can shorten waiting later in the tour, so the choices interact."
+ }
+]

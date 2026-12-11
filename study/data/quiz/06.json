@@ -1,0 +1,120 @@
+[
+ {
+  "id": "06-01",
+  "paper": "06",
+  "concepts": [
+   "SREX"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does SREX do?",
+  "options": [
+   "Cuts a giant tour at random",
+   "Replaces some routes of one parent by similar routes of the other",
+   "Swaps two customers",
+   "Adds penalty"
+  ],
+  "answer": 1,
+  "explain": "It works on whole routes, not on giant tours."
+ },
+ {
+  "id": "06-02",
+  "paper": "06",
+  "concepts": [
+   "SREX"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why is SREX better suited to time windows than OX + Split?",
+  "options": [
+   "It is faster",
+   "Split ignores time windows and can destroy good timing, SREX keeps routes whole",
+   "It uses less memory",
+   "It needs no local search"
+  ],
+  "answer": 1,
+  "explain": "The tempting answer 'faster' is not the paper's reason."
+ },
+ {
+  "id": "06-03",
+  "paper": "06",
+  "concepts": [
+   "penalty booster"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why a booster rather than a large starting penalty?",
+  "options": [
+   "Boosting is simpler to code",
+   "A large start converges too fast to a poor area",
+   "The penalty is capped",
+   "Time warp is free"
+  ],
+  "answer": 1,
+  "explain": "They found that starting big hurts the final result."
+ },
+ {
+  "id": "06-04",
+  "paper": "06",
+  "concepts": [
+   "SREX"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "SREX can be used directly on a single-vehicle tour with no change.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It needs several routes. Only works if each day is a route."
+ },
+ {
+  "id": "06-05",
+  "paper": "06",
+  "concepts": [
+   "TW-aware SWAP*"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why is the top-3 trick only heuristic with time windows?",
+  "options": [
+   "Routes are longer",
+   "Removing a customer can change timing, so the best position may be outside the top 3",
+   "Distances are asymmetric",
+   "Capacity is ignored"
+  ],
+  "answer": 1,
+  "explain": "The timing effect breaks the exactness proof of the CVRP case."
+ },
+ {
+  "id": "06-06",
+  "paper": "06",
+  "concepts": [
+   "DIMACS challenge"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What did the challenge do?",
+  "options": [
+   "Let teams use their own instances",
+   "Ran all solvers on the same instances and ranked them",
+   "Only checked code style",
+   "Gave prizes for papers"
+  ],
+  "answer": 1,
+  "explain": "Common instances make results comparable."
+ },
+ {
+  "id": "06-07",
+  "paper": "06",
+  "concepts": [
+   "SREX",
+   "SWAP*"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "If each day of your tour is a route, which two ideas of this paper could you adapt and what would you worry about?",
+  "model_answer": "SREX could swap whole days between parents, and SWAP* could move stops between days. Worry about feasibility of each day (opening hours, driving limit, hotel) and that days are ordered, not parallel routes."
+ }
+]

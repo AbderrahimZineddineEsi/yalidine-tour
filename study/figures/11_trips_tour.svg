@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="22" text-anchor="middle" font-size="16" font-weight="bold">One tour = connected trips, one per day</text>
+<line x1="40" y1="120" x2="680" y2="120" stroke="#6b7280" stroke-width="2"/>
+<g fill="#16a34a" fill-opacity="0.9"><rect x="30" y="104" width="22" height="32"/><rect x="233" y="104" width="22" height="32"/><rect x="446" y="104" width="22" height="32"/><rect x="658" y="104" width="22" height="32"/></g>
+<text x="41" y="155" text-anchor="middle">H0</text><text x="244" y="155" text-anchor="middle">H2</text><text x="457" y="155" text-anchor="middle">H1</text><text x="669" y="155" text-anchor="middle">H0</text>
+<text x="41" y="175" text-anchor="middle" font-size="12" fill="#6b7280">start</text><text x="669" y="175" text-anchor="middle" font-size="12" fill="#6b7280">end</text>
+<g fill="#2563eb"><circle cx="85" cy="120" r="6"/><circle cx="125" cy="120" r="6"/><circle cx="170" cy="120" r="6"/><circle cx="205" cy="120" r="6"/>
+<circle cx="290" cy="120" r="6"/><circle cx="335" cy="120" r="6"/><circle cx="380" cy="120" r="6"/><circle cx="415" cy="120" r="6"/>
+<circle cx="500" cy="120" r="6"/><circle cx="545" cy="120" r="6"/><circle cx="590" cy="120" r="6"/><circle cx="625" cy="120" r="6"/></g>
+<g stroke="#ea580c" stroke-width="2" fill="none"><path d="M41 90 V80 H244 V90"/><path d="M244 90 V80 H457 V90" stroke="#7c3aed"/><path d="M457 90 V80 H669 V90"/></g>
+<text x="142" y="70" text-anchor="middle" fill="#ea580c">Trip 1 (day 1)</text>
+<text x="350" y="70" text-anchor="middle" fill="#7c3aed">Trip 2 (day 2)</text>
+<text x="563" y="70" text-anchor="middle" fill="#ea580c">Trip 3 (day 3)</text>
+<text x="142" y="205" text-anchor="middle" font-size="13">length of each trip must be at most L</text>
+<text x="360" y="245" text-anchor="middle" font-size="13">Blue dots = customers (visited once). Green squares = hotels. Trip 2 starts where trip 1 ended.</text>
+<text x="360" y="42" text-anchor="middle" font-size="13" fill="#6b7280">Goal: fewest trips first, then shortest total length</text>
+</svg>

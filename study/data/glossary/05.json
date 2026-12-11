@@ -1,0 +1,53 @@
+[
+ {
+  "term": "time warp",
+  "aliases": [
+   "time-warp"
+  ],
+  "short": "If the vehicle arrives after a window closes, it jumps back to the closing time. The jump size is the time warp.",
+  "more": "Waiting is the mirror of this (arriving early). Total time warp 0 means the route is time-feasible. The amount is penalized. Idea from Nagata, adopted by Vidal.",
+  "paper": "05",
+  "see_also": [
+   "penalized time-window violation"
+  ]
+ },
+ {
+  "term": "O(1) move evaluation",
+  "aliases": [
+   "constant-time move evaluation",
+   "amortized O(1)"
+  ],
+  "short": "Pricing a local-search move in time that does not depend on route length.",
+  "more": "Needs data on route pieces computed before the search. Any move built from a few pieces is priced by gluing them.",
+  "paper": "05",
+  "see_also": [
+   "subsequence concatenation"
+  ]
+ },
+ {
+  "term": "subsequence concatenation",
+  "aliases": [
+   "forward/backward data",
+   "prefix and suffix data"
+  ],
+  "short": "Combining stored data of two route pieces into data of 'A then B'.",
+  "more": "The data per piece includes duration, time warp, earliest/latest start, distance, load. Prefix and suffix data of each route are kept so inserting or removing a customer is fast.",
+  "paper": "05",
+  "see_also": [
+   "O(1) move evaluation",
+   "time warp"
+  ]
+ },
+ {
+  "term": "penalized time-window violation",
+  "aliases": [
+   "soft time window penalty"
+  ],
+  "short": "Cost term equal to weight times total time warp, added to distance.",
+  "more": "Lets the search pass through infeasible schedules. The weight adapts like the capacity penalty.",
+  "paper": "05",
+  "see_also": [
+   "time warp"
+  ]
+ }
+]

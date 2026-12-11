@@ -1,0 +1,188 @@
+[
+ {
+  "id": "02-01",
+  "paper": "02",
+  "concepts": [
+   "giant tour"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does the giant tour contain?",
+  "options": [
+   "Routes separated by depot visits",
+   "A permutation of all customers with no depot",
+   "Only the customers of one route",
+   "The best solution found so far"
+  ],
+  "answer": 1,
+  "explain": "It is one long order of customers. Route borders are decided later by Split."
+ },
+ {
+  "id": "02-02",
+  "paper": "02",
+  "concepts": [
+   "Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does Split compute?",
+  "options": [
+   "The shortest tour among all customers",
+   "The best way to cut a fixed customer order into feasible routes",
+   "A new random permutation",
+   "The distance matrix"
+  ],
+  "answer": 1,
+  "explain": "The order is fixed. Split finds the cheapest cutting, as a shortest path."
+ },
+ {
+  "id": "02-03",
+  "paper": "02",
+  "concepts": [
+   "Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In Split's auxiliary graph, what does an arc from node i to node j mean?",
+  "options": [
+   "Customer i is next to customer j on the map",
+   "One route serving customers i+1 to j in order",
+   "A depot visit",
+   "A vehicle swap"
+  ],
+  "answer": 1,
+  "explain": "The arc exists only if that group is feasible. Its weight is that route's cost."
+ },
+ {
+  "id": "02-04",
+  "paper": "02",
+  "concepts": [
+   "Split",
+   "giant tour"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In the 5-customer example, why is Split's 27 better than 'fill the truck until full' (28)?",
+  "options": [
+   "It uses more trucks",
+   "It looks at all cuttings and may close a route early to make later routes cheaper",
+   "It ignores capacity",
+   "It changes the order"
+  ],
+  "answer": 1,
+  "explain": "Greedy cuts as late as possible. Split compares all feasible cuts, so a route may end earlier if the rest is cheaper."
+ },
+ {
+  "id": "02-05",
+  "paper": "02",
+  "concepts": [
+   "route-first cluster-second"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why can plain TSP crossovers (like OX) be used in this GA?",
+  "options": [
+   "Capacity is ignored",
+   "Chromosomes are permutations, and Split restores feasibility",
+   "Children are never evaluated",
+   "There is only one route"
+  ],
+  "answer": 1,
+  "explain": "Any permutation decodes into feasible routes, so crossover cannot create an infeasible child."
+ },
+ {
+  "id": "02-06",
+  "paper": "02",
+  "concepts": [
+   "local search as mutation (education)",
+   "memetic algorithm"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What makes this GA a memetic algorithm?",
+  "options": [
+   "Large population",
+   "Local search improves children as mutation",
+   "It uses tabu search as selection",
+   "It is parallel"
+  ],
+  "answer": 1,
+  "explain": "A GA with local search inside the reproduction is memetic."
+ },
+ {
+  "id": "02-07",
+  "paper": "02",
+  "concepts": [
+   "inter-route moves"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why is 2-opt* (between two routes) useful when plain 2-opt is available?",
+  "options": [
+   "It is faster",
+   "It can move customers between routes, which 2-opt cannot do",
+   "It handles time windows",
+   "It reverses routes"
+  ],
+  "answer": 1,
+  "explain": "Plain 2-opt stays inside one route, so it cannot rebalance routes."
+ },
+ {
+  "id": "02-08",
+  "paper": "02",
+  "concepts": [
+   "giant tour",
+   "Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Your Level 2 solver uses a visiting order of 201 agencies. Which part replaces Split?",
+  "options": [
+   "The tournament",
+   "The decoder that turns the order into day-by-day schedules",
+   "The distance matrix",
+   "OX"
+  ],
+  "answer": 1,
+  "explain": "The decoder plays Split's role: it cuts the order into days and checks feasibility."
+ },
+ {
+  "id": "02-09",
+  "paper": "02",
+  "concepts": [
+   "cost-spacing diversity"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "The Delta-property forbids two solutions with almost equal cost, as a cheap clone test.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Equal-cost solutions are probably clones. It is a quick proxy and can wrongly reject different solutions."
+ },
+ {
+  "id": "02-10",
+  "paper": "02",
+  "concepts": [
+   "steady-state GA"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "What is the difference between a steady-state GA and your Level 1 generational GA?",
+  "model_answer": "A steady-state GA replaces one individual per iteration and the new child can become a parent right away. A generational GA builds a whole new population per generation."
+ },
+ {
+  "id": "02-11",
+  "paper": "02",
+  "concepts": [
+   "route-first cluster-second",
+   "Split"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain in your own words why the giant tour makes the GA easier to design.",
+  "model_answer": "The chromosome is a simple permutation, so standard crossover works, and no child is ever infeasible. The complicated part (route borders, capacity) is solved exactly by Split, so the GA only searches the order."
+ }
+]

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" font-family="system-ui, sans-serif" font-size="14">
+<rect width="720" height="290" fill="white"/>
+<g transform="translate(10,40)"><text x="110" y="-15" text-anchor="middle" font-weight="bold">1. Current solution</text>
+<polyline points="8,110 30,155 60,130 90,115 120,110 155,115 190,130 8,110" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polyline points="8,110 30,55 62,70 95,80 130,75 165,65 195,50 8,110" fill="none" stroke="#ea580c" stroke-width="2"/>
+<rect x="2" y="104" width="12" height="12" fill="#6b7280"/><text x="2" y="134" font-size="12" fill="#6b7280">depot</text>
+<circle cx="30" cy="155" r="6" fill="#2563eb"/>
+<circle cx="60" cy="130" r="6" fill="#2563eb"/>
+<circle cx="90" cy="115" r="6" fill="#2563eb"/>
+<circle cx="120" cy="110" r="6" fill="#2563eb"/>
+<circle cx="155" cy="115" r="6" fill="#2563eb"/>
+<circle cx="190" cy="130" r="6" fill="#2563eb"/>
+<circle cx="30" cy="55" r="6" fill="#ea580c"/>
+<circle cx="62" cy="70" r="6" fill="#ea580c"/>
+<circle cx="95" cy="80" r="6" fill="#ea580c"/>
+<circle cx="130" cy="75" r="6" fill="#ea580c"/>
+<circle cx="165" cy="65" r="6" fill="#ea580c"/>
+<circle cx="195" cy="50" r="6" fill="#ea580c"/>
+</g>
+<g transform="translate(250,40)"><text x="110" y="-15" text-anchor="middle" font-weight="bold">2. Ruin: remove strings</text>
+<polyline points="8,110 30,155 60,130 190,130 8,110" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polyline points="8,110 30,55 62,70 165,65 195,50 8,110" fill="none" stroke="#ea580c" stroke-width="2"/>
+<rect x="2" y="104" width="12" height="12" fill="#6b7280"/><text x="2" y="134" font-size="12" fill="#6b7280">depot</text>
+<circle cx="30" cy="155" r="6" fill="#2563eb"/>
+<circle cx="60" cy="130" r="6" fill="#2563eb"/>
+<circle cx="90" cy="115" r="7" fill="white" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="120" cy="110" r="7" fill="white" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="155" cy="115" r="7" fill="white" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="190" cy="130" r="6" fill="#2563eb"/>
+<circle cx="30" cy="55" r="6" fill="#ea580c"/>
+<circle cx="62" cy="70" r="6" fill="#ea580c"/>
+<circle cx="95" cy="80" r="7" fill="white" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="130" cy="75" r="7" fill="white" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+<circle cx="165" cy="65" r="6" fill="#ea580c"/>
+<circle cx="195" cy="50" r="6" fill="#ea580c"/>
+</g>
+<g transform="translate(490,40)"><text x="110" y="-15" text-anchor="middle" font-weight="bold">3. Recreate: reinsert</text>
+<polyline points="8,110 30,155 60,130 90,115 95,80 155,115 190,130 8,110" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polyline points="8,110 30,55 62,70 120,110 130,75 165,65 195,50 8,110" fill="none" stroke="#ea580c" stroke-width="2"/>
+<rect x="2" y="104" width="12" height="12" fill="#6b7280"/><text x="2" y="134" font-size="12" fill="#6b7280">depot</text>
+<circle cx="30" cy="155" r="6" fill="#2563eb"/>
+<circle cx="60" cy="130" r="6" fill="#2563eb"/>
+<circle cx="90" cy="115" r="6" fill="#2563eb"/>
+<circle cx="120" cy="110" r="6" fill="#2563eb"/>
+<circle cx="120" cy="110" r="11" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="155" cy="115" r="6" fill="#2563eb"/>
+<circle cx="190" cy="130" r="6" fill="#2563eb"/>
+<circle cx="30" cy="55" r="6" fill="#ea580c"/>
+<circle cx="62" cy="70" r="6" fill="#ea580c"/>
+<circle cx="95" cy="80" r="6" fill="#ea580c"/>
+<circle cx="95" cy="80" r="11" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<circle cx="130" cy="75" r="6" fill="#ea580c"/>
+<circle cx="165" cy="65" r="6" fill="#ea580c"/>
+<circle cx="195" cy="50" r="6" fill="#ea580c"/>
+</g>
+<text x="360" y="250" text-anchor="middle" fill="#374151">Seed = A4. Two neighbouring routes each lose one string of consecutive customers (red dashed).</text>
+<text x="360" y="272" text-anchor="middle" fill="#374151">Recreate puts customers back one by one. Green rings: customers that ended up in the other route.</text>
+</svg>

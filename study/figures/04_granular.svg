@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">Granular neighborhood: only try moves with the Gamma nearest customers</text>
+<circle cx="200" cy="130" r="80" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-dasharray="5 4"/>
+<circle cx="200" cy="130" r="9" fill="#dc2626"/><text x="212" y="126">u</text>
+<g fill="#2563eb"><circle cx="160" cy="100" r="6"/><circle cx="240" cy="110" r="6"/><circle cx="170" cy="170" r="6"/><circle cx="235" cy="165" r="6"/><circle cx="200" cy="80" r="6"/></g>
+<g fill="#6b7280"><circle cx="40" cy="60" r="6"/><circle cx="60" cy="190" r="6"/><circle cx="340" cy="60" r="6"/><circle cx="350" cy="190" r="6"/><circle cx="310" cy="130" r="6"/><circle cx="110" cy="200" r="6"/></g>
+<text x="400" y="80">Blue: the Gamma closest to u (Gamma = 20).</text>
+<text x="400" y="104">Moves of u are tried only with these.</text>
+<text x="400" y="140" fill="#6b7280">Gray: ignored. Skips most of the n x n pairs,</text>
+<text x="400" y="162" fill="#6b7280">so each local search is much faster.</text>
+</svg>

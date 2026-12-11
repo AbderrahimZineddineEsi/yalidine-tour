@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="20" text-anchor="middle" font-weight="bold">Where the schedule checker plugs into HGS</text>
+<g stroke-width="1.5">
+<rect x="20" y="50" width="150" height="50" rx="8" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>
+<rect x="285" y="50" width="150" height="50" rx="8" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>
+<rect x="550" y="50" width="150" height="50" rx="8" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>
+<rect x="250" y="160" width="220" height="70" rx="8" fill="#ea580c" fill-opacity=".2" stroke="#ea580c"/>
+<rect x="20" y="170" width="170" height="50" rx="8" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+</g>
+<g text-anchor="middle"><text x="95" y="80">Split</text><text x="360" y="80">Local search</text><text x="625" y="80">Repair</text>
+<text x="360" y="188">Route evaluation</text><text x="360" y="207" font-size="12">schedule checker (labeling)</text><text x="360" y="224" font-size="12">cost + lateness of one route</text>
+<text x="105" y="200" font-size="13">Memory: hash table</text></g>
+<g stroke="#6b7280" stroke-width="1.5" fill="none"><path d="M95 100 L300 160"/><path d="M360 100 L360 160"/><path d="M625 100 L420 160"/><path d="M250 195 L190 195"/></g>
+<text x="360" y="262" text-anchor="middle" fill="#6b7280" font-size="13">Every operator asks the same question: "what does this route cost?"</text>
+<text x="360" y="282" text-anchor="middle" fill="#6b7280" font-size="13">Swap the checker (US, EU, Australia rules) and the rest of HGS is unchanged.</text>
+</svg>

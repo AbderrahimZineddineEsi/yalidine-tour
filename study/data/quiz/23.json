@@ -1,0 +1,122 @@
+[
+ {
+  "id": "23-01",
+  "paper": "23",
+  "concepts": [
+   "hypervolume"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why do we need a reference point for hypervolume?",
+  "options": [
+   "To bound the dominated area, which would be infinite otherwise",
+   "To choose the best solution",
+   "To compute weights",
+   "To normalize"
+  ],
+  "answer": 0,
+  "explain": "Dominated space extends forever; the reference point cuts it."
+ },
+ {
+  "id": "23-02",
+  "paper": "23",
+  "concepts": [
+   "normalization"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Cost is in euros (thousands) and time in hours (tens). What happens to HV without normalization?",
+  "options": [
+   "Nothing",
+   "The euro axis dominates the number",
+   "Time dominates",
+   "HV becomes zero"
+  ],
+  "answer": 1,
+  "explain": "Large-scale objectives dominate the area. Rescale first."
+ },
+ {
+  "id": "23-03",
+  "paper": "23",
+  "concepts": [
+   "IGD",
+   "IGD+"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does IGD need that hypervolume does not?",
+  "options": [
+   "A reference point",
+   "A reference front",
+   "Normalization",
+   "Three objectives"
+  ],
+  "answer": 1,
+  "explain": "IGD measures distance to points of a reference front. HV needs only a reference point."
+ },
+ {
+  "id": "23-04",
+  "paper": "23",
+  "concepts": [
+   "Wilcoxon test"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why run 20\u201330 seeds and a Wilcoxon test?",
+  "options": [
+   "Algorithms are random, one run could be luck",
+   "It speeds up algorithms",
+   "HV needs many runs",
+   "NSGA-II requires it"
+  ],
+  "answer": 0,
+  "explain": "Indicators are random variables. The test asks whether a difference is likely luck."
+ },
+ {
+  "id": "23-05",
+  "paper": "23",
+  "concepts": [
+   "many-objective optimization",
+   "NSGA-III"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "With 3 objectives, which choice is most reasonable?",
+  "options": [
+   "NSGA-III is required",
+   "NSGA-II is usually fine; special methods help from about 4+ objectives",
+   "Hypervolume cannot be computed",
+   "Weighted sum is required"
+  ],
+  "answer": 1,
+  "explain": "Many-objective problems start above 3 objectives."
+ },
+ {
+  "id": "23-06",
+  "paper": "23",
+  "concepts": [
+   "IGD+"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "True or False: IGD+ penalizes a solution that dominates a reference point.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "IGD+ counts only the part of the distance where the point is worse."
+ },
+ {
+  "id": "23-07",
+  "paper": "23",
+  "concepts": [
+   "hypervolume",
+   "IGD"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Two algorithms: HV says A is better, IGD+ says B. What do you do?",
+  "model_answer": "Look at the fronts and the reference point and front used. Report both indicators and maybe the attainment curve. The indicators measure different things, so no single number settles it."
+ }
+]

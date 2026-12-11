@@ -1,0 +1,83 @@
+[
+ {
+  "id": "19-01",
+  "paper": "19",
+  "concepts": [
+   "generalization gap"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Under the generalization-focused test, many neural solvers...",
+  "options": [
+   "Beat HGS",
+   "Lose even to nearest neighbor or random insertion",
+   "Are equal to LKH-3",
+   "Cannot run"
+  ],
+  "answer": 1,
+  "explain": "The survey reports exactly this; a few are good."
+ },
+ {
+  "id": "19-02",
+  "paper": "19",
+  "concepts": [
+   "constructive neural solver"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "A constructive neural solver...",
+  "options": [
+   "Builds a route one node at a time",
+   "Edits an existing route only",
+   "Solves exactly",
+   "Needs no training"
+  ],
+  "answer": 0,
+  "explain": "Constructive means built step by step."
+ },
+ {
+  "id": "19-03",
+  "paper": "19",
+  "concepts": [
+   "neural routing solver"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "Neural solvers handle rich constraints like calendars and hotels well today.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "Tests are mainly TSP and CVRP; multi-task models only cover predefined attributes."
+ },
+ {
+  "id": "19-04",
+  "paper": "19",
+  "concepts": [
+   "generalization gap"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why was the conventional evaluation too optimistic?",
+  "options": [
+   "Uniform random data, per-size retraining and weak baselines",
+   "It used too many instances",
+   "It had no GPU",
+   "It measured time only"
+  ],
+  "answer": 0,
+  "explain": "Narrow distributions and weak baselines hide the gap."
+ },
+ {
+  "id": "19-05",
+  "paper": "19",
+  "concepts": [
+   "neural combinatorial optimization"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Where could learning still help your Level 2 solver without replacing it?",
+  "model_answer": "Inside a classical solver: learned neighbor lists or move filters, keeping the decoder and local search for the rich constraints."
+ }
+]

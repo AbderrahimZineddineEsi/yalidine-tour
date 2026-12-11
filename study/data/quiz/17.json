@@ -1,0 +1,160 @@
+[
+ {
+  "id": "17-01",
+  "paper": "17",
+  "concepts": [
+   "slack"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why does SISR remove strings from several nearby routes instead of random customers?",
+  "options": [
+   "It is faster to code",
+   "Gaps next to each other let customers move between routes",
+   "Random customers are illegal",
+   "It removes fewer customers"
+  ],
+  "answer": 1,
+  "explain": "Scattered gaps cannot help each other. Adjacent gaps give real room for moves between routes."
+ },
+ {
+  "id": "17-02",
+  "paper": "17",
+  "concepts": [
+   "ruin and recreate"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is the role of the recreate step?",
+  "options": [
+   "Pick the seed customer",
+   "Reinsert removed customers greedily",
+   "Cool the temperature",
+   "Sort the population"
+  ],
+  "answer": 1,
+  "explain": "Recreate rebuilds the solution by inserting removed customers at cheap positions."
+ },
+ {
+  "id": "17-03",
+  "paper": "17",
+  "concepts": [
+   "blink insertion"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What does a blink do?",
+  "options": [
+   "Skips a candidate insertion position with small probability",
+   "Removes a customer at random",
+   "Reverses a route",
+   "Doubles the temperature"
+  ],
+  "answer": 0,
+  "explain": "With 1% probability a position is ignored, so the best position is sometimes not used."
+ },
+ {
+  "id": "17-04",
+  "paper": "17",
+  "concepts": [
+   "simulated annealing"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "At a low temperature, a solution that is 5 units worse is...",
+  "options": [
+   "Accepted almost always",
+   "Almost never accepted",
+   "Always rejected",
+   "Accepted only if it is feasible"
+  ],
+  "answer": 1,
+  "explain": "exp(-5/T) is tiny when T is small."
+ },
+ {
+  "id": "17-05",
+  "paper": "17",
+  "concepts": [
+   "split string"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "A split string removes a run of customers but keeps a few in the middle.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "That is the definition; it is chosen half of the time."
+ },
+ {
+  "id": "17-06",
+  "paper": "17",
+  "concepts": [
+   "ruin and recreate",
+   "acceptance criterion"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Which part of SISR plays the role that population and crossover play in HGS?",
+  "options": [
+   "Blink insertion",
+   "There is no equivalent; one solution is improved with SA",
+   "The seed list",
+   "The initial solution"
+  ],
+  "answer": 1,
+  "explain": "SISR has no population. One solution is improved step by step and SA decides what to keep."
+ },
+ {
+  "id": "17-07",
+  "paper": "17",
+  "concepts": [
+   "string removal"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "On your single-vehicle multi-day tour, what is the most natural 'route' for string removal?",
+  "options": [
+   "The whole tour only",
+   "A day",
+   "A single customer",
+   "A hotel"
+  ],
+  "answer": 1,
+  "explain": "Day-routes allow strings from neighbouring days; a whole-tour view would give just one string."
+ },
+ {
+  "id": "17-08",
+  "paper": "17",
+  "concepts": [
+   "slack"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain 'slack' in your own words and why random removal is bad at creating it.",
+  "model_answer": "Slack is free room (capacity or geography) that lets a customer be placed elsewhere. Random removal opens gaps far apart, so removed customers cannot use each other's gaps."
+ },
+ {
+  "id": "17-09",
+  "paper": "17",
+  "concepts": [
+   "simulated annealing"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Why start hot and end cold? What could go wrong if the temperature stays high?",
+  "model_answer": "Hot early allows exploring; cold late makes the search settle. If always hot the search wanders and never converges to a good solution."
+ },
+ {
+  "id": "17-10",
+  "paper": "17",
+  "concepts": [
+   "ruin and recreate"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Which part of SISR would you have to change for hotels and time windows, and why?",
+  "model_answer": "The insertion cost and feasibility check, because insertion must account for waiting, driving limits and hotel choice, not just distance."
+ }
+]

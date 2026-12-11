@@ -1,0 +1,83 @@
+[
+ {
+  "id": "22-01",
+  "paper": "22",
+  "concepts": [
+   "correlated objectives"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Your distance and time have r=0.989. What does this predict for NSGA-II?",
+  "options": [
+   "A wide Pareto front",
+   "A very thin front, close to one point",
+   "A crash",
+   "Two disconnected fronts"
+  ],
+  "answer": 1,
+  "explain": "Almost the same objective, so little trade-off exists."
+ },
+ {
+  "id": "22-02",
+  "paper": "22",
+  "concepts": [
+   "objective conflict analysis"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is a quick check before building a multi-objective layer?",
+  "options": [
+   "Run NSGA-II for a day",
+   "Sample solutions and compute correlation between objectives",
+   "Add more objectives",
+   "Use hypervolume"
+  ],
+  "answer": 1,
+  "explain": "Cheap sampling shows whether objectives conflict."
+ },
+ {
+  "id": "22-03",
+  "paper": "22",
+  "concepts": [
+   "correlated objectives"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "The paper's complaint: classic benchmarks treat one time unit as one distance unit.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Then time and distance cannot conflict."
+ },
+ {
+  "id": "22-04",
+  "paper": "22",
+  "concepts": [
+   "objective conflict analysis"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Which of your three objectives (time, km, money) would you test first for conflict with km, and why?",
+  "model_answer": "Money or elapsed time with waiting, because hotel prices, detours and closed days can make cheap plans slow and fast plans costly, unlike driving time, which follows km."
+ },
+ {
+  "id": "22-05",
+  "paper": "22",
+  "concepts": [
+   "correlated objectives"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What should you do with two near-identical objectives?",
+  "options": [
+   "Keep both for a richer front",
+   "Merge or drop one, or use a weighted sum",
+   "Double their weight",
+   "Normalize and hope"
+  ],
+  "answer": 1,
+  "explain": "They add cost but no trade-off."
+ }
+]

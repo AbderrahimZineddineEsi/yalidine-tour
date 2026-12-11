@@ -1,0 +1,34 @@
+[
+ {
+  "term": "VRPMTW",
+  "aliases": [
+   "VRP with multiple time windows"
+  ],
+  "short": "A VRP where each customer has several windows and one must be chosen.",
+  "more": "Up to t^m window combinations; an exact polynomial method finds the best start times.",
+  "paper": "08",
+  "see_also": [
+   "multiple time windows"
+  ]
+ },
+ {
+  "term": "exact MTW evaluation",
+  "aliases": [],
+  "short": "Computing the true best timing of a route with multiple windows, not an approximation.",
+  "more": "Used to score local-search moves quickly.",
+  "paper": "08",
+  "see_also": [
+   "VRPMTW"
+  ]
+ },
+ {
+  "term": "piecewise-linear duration function",
+  "aliases": [],
+  "short": "Route duration written as a function of start time made of straight pieces.",
+  "more": "Intuition only here; the full paper details it. Not read from the full text.",
+  "paper": "08",
+  "see_also": [
+   "exact MTW evaluation"
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="22" text-anchor="middle" font-weight="bold">Labels grow along the giant tour; dominated labels die</text>
+<g stroke="#6b7280" stroke-width="2"><line x1="40" y1="60" x2="680" y2="60"/></g>
+<g fill="#2563eb"><circle cx="80" cy="60" r="14"/><circle cx="260" cy="60" r="14"/><circle cx="460" cy="60" r="14"/><circle cx="640" cy="60" r="14"/></g>
+<g fill="#fff" text-anchor="middle"><text x="80" y="65">A</text><text x="260" y="65">B</text><text x="460" y="65">C</text><text x="640" y="65">D</text></g>
+<text x="80" y="92" text-anchor="middle" fill="#6b7280">start</text>
+<text x="260" y="92" text-anchor="middle" fill="#6b7280">after B</text>
+<text x="460" y="92" text-anchor="middle" fill="#6b7280">after C</text>
+<text x="640" y="92" text-anchor="middle" fill="#6b7280">after D (end)</text>
+<text x="20" y="120" fill="#6b7280" font-size="12">label = (distance d, load q, battery used b)</text>
+<g stroke-width="1.5">
+<rect x="30" y="135" width="100" height="36" rx="6" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>
+<text x="80" y="158" text-anchor="middle">(0, 0, 0)</text>
+<rect x="190" y="130" width="140" height="32" rx="6" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+<text x="260" y="151" text-anchor="middle">(12, 6, 9) direct</text>
+<rect x="190" y="168" width="140" height="32" rx="6" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+<text x="260" y="189" text-anchor="middle">(15, 6, 3) charge</text>
+<rect x="190" y="206" width="140" height="32" rx="6" fill="#dc2626" fill-opacity=".12" stroke="#dc2626"/>
+<text x="260" y="227" text-anchor="middle">(16, 6, 4) charge</text>
+<line x1="195" y1="212" x2="325" y2="232" stroke="#dc2626"/>
+<rect x="190" y="244" width="140" height="32" rx="6" fill="#7c3aed" fill-opacity=".15" stroke="#7c3aed"/>
+<text x="260" y="265" text-anchor="middle">(17, 2, 3) depot</text>
+<rect x="400" y="150" width="120" height="32" rx="6" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+<text x="460" y="171" text-anchor="middle">(20, 10, 8) ...</text>
+<rect x="400" y="196" width="120" height="32" rx="6" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+<text x="460" y="217" text-anchor="middle">(22, 6, 4) ...</text>
+<rect x="580" y="170" width="120" height="32" rx="6" fill="#ea580c" fill-opacity=".2" stroke="#ea580c"/>
+<text x="640" y="191" text-anchor="middle">best final label</text>
+</g>
+<g stroke="#6b7280" stroke-width="1" fill="none"><path d="M130 153 L190 146"/><path d="M130 153 L190 184"/><path d="M130 153 L190 222"/><path d="M130 153 L190 260"/><path d="M330 146 L400 166"/><path d="M330 184 L400 212"/><path d="M330 260 L400 212"/><path d="M520 166 L580 186"/><path d="M520 212 L580 190"/></g>
+<text x="360" y="300" text-anchor="middle" font-size="13">Red: (16,6,4) is worse than (15,6,3) on every number, so it is deleted.</text>
+<text x="360" y="320" text-anchor="middle" font-size="13" fill="#6b7280">Purple costs more distance but has the emptiest load: it is not dominated, so it stays.</text>
+</svg>

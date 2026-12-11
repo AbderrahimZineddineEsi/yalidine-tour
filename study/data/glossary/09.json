@@ -1,0 +1,91 @@
+[
+ {
+  "term": "solver architecture",
+  "aliases": [
+   "modules"
+  ],
+  "short": "How a solver is split into replaceable parts.",
+  "more": "PyVRP: model/data, C++ search, penalty manager, outer loop, stopping criteria.",
+  "paper": "09",
+  "see_also": [
+   "penalty manager"
+  ]
+ },
+ {
+  "term": "node operator",
+  "aliases": [],
+  "short": "A local-search move between two clients (relocate, swap segment, 2-opt).",
+  "more": "Applied to nearby pairs only (granular).",
+  "paper": "09",
+  "see_also": [
+   "route operator"
+  ]
+ },
+ {
+  "term": "route operator",
+  "aliases": [],
+  "short": "A move between two whole routes, such as SWAP*.",
+  "more": "Costlier, not limited to nearby clients.",
+  "paper": "09",
+  "see_also": [
+   "node operator"
+  ]
+ },
+ {
+  "term": "penalty manager",
+  "aliases": [],
+  "short": "Component that adjusts penalty weights for violations.",
+  "more": "Targets a share of feasible local-search results.",
+  "paper": "09",
+  "see_also": [
+   "solver architecture"
+  ]
+ },
+ {
+  "term": "iterated local search",
+  "aliases": [
+   "ILS"
+  ],
+  "short": "Loop: perturb the current solution, run local search, then accept or reject.",
+  "more": "Needs only one solution in memory. PyVRP v0.13 (Jan 2026) replaced HGS with it.",
+  "paper": "09",
+  "see_also": [
+   "perturbation",
+   "acceptance criterion"
+  ]
+ },
+ {
+  "term": "perturbation",
+  "aliases": [
+   "kick"
+  ],
+  "short": "A deliberate, stronger change to the current solution to escape a local optimum.",
+  "more": "Unlike GA mutation, there is no population or second parent; it is the only source of new structure.",
+  "paper": "09",
+  "see_also": [
+   "iterated local search"
+  ]
+ },
+ {
+  "term": "acceptance criterion",
+  "aliases": [],
+  "short": "The rule deciding whether the new solution replaces the current one.",
+  "more": "Only-better gets stuck; simulated annealing or late acceptance allow some worse moves.",
+  "paper": "09",
+  "see_also": [
+   "late acceptance hill-climbing"
+  ]
+ },
+ {
+  "term": "late acceptance hill-climbing",
+  "aliases": [
+   "LAHC"
+  ],
+  "short": "Accept a solution if it is not worse than the one from some steps ago.",
+  "more": "Added to PyVRP in v0.13.",
+  "paper": "09",
+  "see_also": [
+   "acceptance criterion"
+  ]
+ }
+]

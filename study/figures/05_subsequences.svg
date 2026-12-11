@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">Route as stored pieces: prefix and suffix data, glued in O(1)</text>
+<g stroke="#6b7280" fill="none"><rect x="30" y="50" width="660" height="40" rx="6"/></g>
+<text x="40" y="44" fill="#6b7280">Route: depot, 1, 2, 3, 4, 5, 6, depot</text>
+<rect x="30" y="50" width="220" height="40" fill="#2563eb" fill-opacity=".2"/><text x="50" y="75">prefix: depot..2 (stored)</text>
+<rect x="470" y="50" width="220" height="40" fill="#16a34a" fill-opacity=".2"/><text x="490" y="75">suffix: 5..depot (stored)</text>
+<text x="10" y="125">Move: take customer 7 from another route, put it between 2 and 5 (3 and 4 removed here for the example).</text>
+<rect x="30" y="145" width="200" height="40" fill="#2563eb" fill-opacity=".2"/><text x="50" y="170">prefix data</text>
+<text x="238" y="170" font-size="22">+</text>
+<rect x="265" y="145" width="120" height="40" fill="#ea580c" fill-opacity=".2"/><text x="285" y="170">node 7 data</text>
+<text x="393" y="170" font-size="22">+</text>
+<rect x="420" y="145" width="200" height="40" fill="#16a34a" fill-opacity=".2"/><text x="440" y="170">suffix data</text>
+<text x="10" y="215">Each piece keeps: duration, time warp, earliest start, latest start, distance, load.</text>
+<text x="10" y="238">Gluing two pieces = a few additions and max/min. No walk over the route.</text>
+</svg>

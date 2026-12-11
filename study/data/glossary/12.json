@@ -1,0 +1,52 @@
+[
+ {
+  "term": "orienteering problem",
+  "aliases": [
+   "OP",
+   "selective TSP"
+  ],
+  "short": "Choose which places to visit within a time budget to maximise total score.",
+  "more": "Not all places can be visited, so selection and ordering are decided together.",
+  "paper": "12",
+  "see_also": [
+   "OPHS"
+  ]
+ },
+ {
+  "term": "OPHS",
+  "aliases": [
+   "orienteering problem with hotel selection"
+  ],
+  "short": "An orienteering problem over several days with limited trip lengths, where each trip starts and ends at a hotel.",
+  "more": "The number of trips is given. The goal is the largest total score. It is not the same as visiting everyone.",
+  "paper": "12",
+  "see_also": [
+   "orienteering problem",
+   "hotel-first decomposition"
+  ]
+ },
+ {
+  "term": "hotel-first decomposition",
+  "aliases": [
+   "hotel sequence search"
+  ],
+  "short": "Choose the sequence of hotels first, then fill each trip with customers by local search.",
+  "more": "In the memetic algorithm the genetic operators act only on hotel sequences. The number of feasible hotel sequences drives difficulty.",
+  "paper": "12",
+  "see_also": [
+   "OPHS"
+  ]
+ },
+ {
+  "term": "OPHS-TW",
+  "aliases": [
+   "OPHS with time windows"
+  ],
+  "short": "The OPHS extended with time windows, named by the authors as future work.",
+  "more": "Name only: the paper does not solve it.",
+  "paper": "12",
+  "see_also": [
+   "OPHS"
+  ]
+ }
+]

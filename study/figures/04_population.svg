@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">Two subpopulations and the penalty feedback loop</text>
+<rect x="10" y="40" width="200" height="120" rx="8" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/>
+<text x="25" y="65" font-weight="bold">Feasible pool</text><text x="25" y="88">no violation</text><text x="25" y="110">size: mu .. mu+lambda</text><text x="25" y="132">best answers live here</text>
+<rect x="260" y="40" width="200" height="120" rx="8" fill="#dc2626" fill-opacity=".15" stroke="#dc2626"/>
+<text x="275" y="65" font-weight="bold">Infeasible pool</text><text x="275" y="88">breaks capacity (or TW)</text><text x="275" y="110">size: mu .. mu+lambda</text><text x="275" y="132">bridges between regions</text>
+<rect x="510" y="40" width="200" height="120" rx="8" fill="#2563eb" fill-opacity=".15" stroke="#2563eb"/>
+<text x="525" y="65" font-weight="bold">Offspring</text><text x="525" y="88">crossover + local search</text><text x="525" y="110">goes to the pool that</text><text x="525" y="132">matches its feasibility</text>
+<path d="M510 100 H465" stroke="#6b7280" stroke-width="2" fill="none"/><path d="M510 140 H480 Q480 175 215 175 H110 V162" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="10" y="205">Pool full (mu + lambda)? Remove clones first, then the worst biased fitness, until mu are left.</text>
+<text x="10" y="228">Every 100 iterations: too few feasible offspring (target 20%) = raise penalty; too many = lower it.</text>
+</svg>

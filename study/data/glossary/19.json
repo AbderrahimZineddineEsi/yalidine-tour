@@ -1,0 +1,51 @@
+[
+ {
+  "term": "neural combinatorial optimization",
+  "aliases": [
+   "NCO"
+  ],
+  "short": "Using a trained neural network to produce solutions for combinatorial problems such as routing.",
+  "more": "The network learns from many random instances and then answers fast on new ones.",
+  "paper": "19",
+  "see_also": [
+   "neural routing solver"
+  ]
+ },
+ {
+  "term": "neural routing solver",
+  "aliases": [
+   "NRS"
+  ],
+  "short": "A deep model that builds or improves vehicle routes.",
+  "more": "Fast on a GPU, but trained on a narrow instance distribution and mostly tested on simple problems.",
+  "paper": "19",
+  "see_also": [
+   "constructive neural solver",
+   "generalization gap"
+  ]
+ },
+ {
+  "term": "constructive neural solver",
+  "aliases": [
+   "construction-based NRS"
+  ],
+  "short": "A neural model that builds a route one customer at a time.",
+  "more": "It picks the next node from a learned score. Often compared with nearest neighbor or random insertion.",
+  "paper": "19",
+  "see_also": [
+   "neural routing solver"
+  ]
+ },
+ {
+  "term": "generalization gap",
+  "aliases": [
+   "in-problem generalization"
+  ],
+  "short": "The quality drop when test instances differ from the training data.",
+  "more": "In the survey, many neural solvers lose to simple heuristics when sizes and distributions change.",
+  "paper": "19",
+  "see_also": [
+   "neural routing solver"
+  ]
+ }
+]

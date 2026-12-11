@@ -1,0 +1,149 @@
+[
+ {
+  "id": "20-01",
+  "paper": "20",
+  "concepts": [
+   "supported solution"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why can a weighted sum never return an unsupported solution?",
+  "options": [
+   "It is dominated by another solution",
+   "Some supported neighbour always gives a lower weighted cost",
+   "Weighted sums only work with two objectives",
+   "The solver ignores the weights"
+  ],
+  "answer": 1,
+  "explain": "An unsupported point lies above the line between its supported neighbours, so for every weight one neighbour is better. It is not dominated, which is why option A is wrong."
+ },
+ {
+  "id": "20-02",
+  "paper": "20",
+  "concepts": [
+   "\u03b5-constraint method"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In the \u03b5-constraint method with objectives cost and time, what is one sub-problem?",
+  "options": [
+   "Minimize cost + time",
+   "Minimize cost subject to time \u2264 c",
+   "Find all solutions with time = c",
+   "Minimize time and cost in alternation"
+  ],
+  "answer": 1,
+  "explain": "One objective stays as the goal; the other becomes a limit. Changing c traces the front."
+ },
+ {
+  "id": "20-03",
+  "paper": "20",
+  "concepts": [
+   "multi-objective via single-objective solver"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What is the main attraction of this approach for a team that already has a great HGS?",
+  "options": [
+   "It makes HGS faster",
+   "It reuses HGS almost unchanged, just with a limit or penalty",
+   "It removes the need for local search",
+   "It guarantees optimal Pareto fronts"
+  ],
+  "answer": 1,
+  "explain": "Search code stays; the limit is a new penalty. There are no guarantees with a heuristic solver."
+ },
+ {
+  "id": "20-04",
+  "paper": "20",
+  "concepts": [
+   "box splitting"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In box splitting, which box is cut next and where?",
+  "options": [
+   "Smallest box, at its corner",
+   "Largest box, halfway through its range of the limited objective",
+   "A random box",
+   "The box with the most solutions"
+  ],
+  "answer": 1,
+  "explain": "The largest box is the least known area; halving behaves like a binary search and needs no step size."
+ },
+ {
+  "id": "20-05",
+  "paper": "20",
+  "concepts": [
+   "\u03b5-constraint method"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Which is a drawback of the classic fixed-step \u03b5-constraint with heuristics?",
+  "options": [
+   "It needs a step size and gives poor early results",
+   "It cannot use penalties",
+   "It only works for three objectives",
+   "It needs two solvers"
+  ],
+  "answer": 0,
+  "explain": "A small step means very many solves; a large one skips parts of the front. Stopping early leaves whole regions empty."
+ },
+ {
+  "id": "20-06",
+  "paper": "20",
+  "concepts": [
+   "supported solution",
+   "weighted sum"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "True or False: a solution on the convex hull of the front can be found by a weighted sum with a suitable weight (given an exact solver).",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "That is the definition of a supported solution."
+ },
+ {
+  "id": "20-07",
+  "paper": "20",
+  "concepts": [
+   "box splitting"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "True or False: Matl et al. need a second dedicated solver to find the extreme point of the second objective.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "They approach it step by step with the same solver, because tuned solvers do not adapt well to another objective."
+ },
+ {
+  "id": "20-08",
+  "paper": "20",
+  "concepts": [
+   "supported solution",
+   "unsupported solution",
+   "\u03b5-constraint method"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain with a small example why a weighted sum can miss a good trade-off that \u03b5-constraint finds.",
+  "model_answer": "Take A(1,9), D(3,6.8), C(5,3). D is not dominated but lies above the line A\u2013C. Any weighted sum prefers A or C. With the limit time \u2264 7, the best cost is D. So \u03b5-constraint reaches D."
+ },
+ {
+  "id": "20-09",
+  "paper": "20",
+  "concepts": [
+   "\u03b5-constraint method"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "How would you handle three objectives (time, km, money) with an \u03b5-constraint approach, and what gets harder?",
+  "model_answer": "Minimize time with limits on km and money (penalties in the solver). The boxes become 3D and the number of sub-problems grows fast. Splitting rules are less simple, and you may first check if two objectives are correlated."
+ }
+]

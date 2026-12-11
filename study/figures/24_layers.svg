@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" font-family="system-ui, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+<rect x="10" y="10" width="220" height="70" rx="8" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb"/>
+<text x="120" y="35" text-anchor="middle" font-weight="bold">(a) Representation</text><text x="120" y="58" text-anchor="middle">giant tour of 201 agencies</text>
+<rect x="250" y="10" width="220" height="70" rx="8" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c"/>
+<text x="360" y="35" text-anchor="middle" font-weight="bold">(b) Decoder</text><text x="360" y="58" text-anchor="middle">order → days, hotels, waits</text>
+<rect x="490" y="10" width="220" height="70" rx="8" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/>
+<text x="600" y="35" text-anchor="middle" font-weight="bold">Schedule + (time, km, cost)</text><text x="600" y="58" text-anchor="middle">+ violations (late, fatigue)</text>
+<path d="M230,45 H248" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<path d="M470,45 H488" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="250" y="150" width="220" height="70" rx="8" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed"/>
+<text x="360" y="175" text-anchor="middle" font-weight="bold">(d) Constraint handling</text><text x="360" y="198" text-anchor="middle">penalties, two pools, or strict</text>
+<path d="M600,80 V185 H472" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<rect x="10" y="150" width="220" height="70" rx="8" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb"/>
+<text x="120" y="175" text-anchor="middle" font-weight="bold">(c) Search engine</text><text x="120" y="198" text-anchor="middle">HGS or ILS/SISR + local search</text>
+<path d="M248,185 H232" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<path d="M120,150 V82" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="128" y="120" fill="#6b7280">new orders</text>
+<rect x="10" y="290" width="340" height="70" rx="8" fill="#dc2626" fill-opacity="0.15" stroke="#dc2626"/>
+<text x="180" y="315" text-anchor="middle" font-weight="bold">(e) Multi-objective layer</text><text x="180" y="338" text-anchor="middle">NSGA-II, ε-constraint, or PLS</text>
+<rect x="380" y="290" width="330" height="70" rx="8" fill="#6b7280" fill-opacity="0.15" stroke="#6b7280"/>
+<text x="545" y="315" text-anchor="middle" font-weight="bold">(f) Evaluation</text><text x="545" y="338" text-anchor="middle">HV, IGD+, objective conflict check</text>
+<path d="M120,220 V288" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<text x="128" y="262" fill="#6b7280">scalar or vector fitness</text>
+<path d="M352,325 H378" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<text x="360" y="392" text-anchor="middle" fill="#6b7280">Data flow: order → decoder → (time, km, cost) → search / MO layer → better orders</text>
+</svg>

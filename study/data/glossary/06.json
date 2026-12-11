@@ -1,0 +1,49 @@
+[
+ {
+  "term": "SREX",
+  "aliases": [
+   "selective route exchange"
+  ],
+  "short": "A crossover that swaps whole routes between parents.",
+  "more": "Select some routes in parent A, replace them with similar routes of parent B, remove duplicate customers, insert missing ones at the cheapest place. Keeps route structure, no Split needed.",
+  "paper": "06",
+  "see_also": [
+   "HGS"
+  ]
+ },
+ {
+  "term": "DIMACS challenge",
+  "aliases": [
+   "DIMACS implementation challenge"
+  ],
+  "short": "A public competition where solvers run on the same instances and are ranked.",
+  "more": "The 12th edition had a VRPTW track with Solomon and Gehring-Homberger instances.",
+  "paper": "06",
+  "see_also": []
+ },
+ {
+  "term": "penalty booster",
+  "aliases": [
+   "repair booster"
+  ],
+  "short": "Doubling the penalty weight when no feasible solution has been found yet.",
+  "more": "Helps find a first feasible solution quickly. A big starting penalty is worse because the search converges early to a poor area.",
+  "paper": "06",
+  "see_also": [
+   "penalty adaptation"
+  ]
+ },
+ {
+  "term": "TW-aware SWAP*",
+  "aliases": [
+   "time-window SWAP*"
+  ],
+  "short": "SWAP* variants that account for time warp when choosing positions.",
+  "more": "The top-3 position trick is no longer exact with time windows, so it works as a heuristic. A distance-based and a time-warp-based version are tried, and only the best move is fully evaluated.",
+  "paper": "06",
+  "see_also": [
+   "SWAP*",
+   "time warp"
+  ]
+ }
+]

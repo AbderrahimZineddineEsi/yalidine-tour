@@ -1,0 +1,99 @@
+[
+ {
+  "id": "15-01",
+  "paper": "15",
+  "concepts": [
+   "greedy break as late as possible"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why does the algorithm create two labels per node (break or no break)?",
+  "options": [
+   "To double the speed",
+   "Because neither choice is always best: a later break can miss a window or partner route, an earlier one can waste time",
+   "Because EU law requires two breaks",
+   "To avoid dominance"
+  ],
+  "answer": 1,
+  "explain": "The best choice depends on what happens later, so both are kept and pruned with dominance."
+ },
+ {
+  "id": "15-02",
+  "paper": "15",
+  "concepts": [
+   "EU driving rules"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why are breaks allowed only at customer nodes in this paper?",
+  "options": [
+   "Drivers cannot always find parking on the road",
+   "It makes the problem harder",
+   "Customers pay for breaks",
+   "EU law demands it"
+  ],
+  "answer": 0,
+  "explain": "It models the fact that safe parking is not always available between stops."
+ },
+ {
+  "id": "15-03",
+  "paper": "15",
+  "concepts": [
+   "greedy break as late as possible"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is slack used for in the labels?",
+  "options": [
+   "Measuring fuel",
+   "Knowing how far a route start can be postponed without breaking anything",
+   "Counting customers",
+   "Setting the population size"
+  ],
+  "answer": 1,
+  "explain": "Postponing the start removes idle time. Slack tells dominance whether a label still has that freedom."
+ },
+ {
+  "id": "15-04",
+  "paper": "15",
+  "concepts": [
+   "EU driving rules"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "The algorithm can prove that an instance has no feasible schedule.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "It is exact: if all labels die, no feasible schedule exists."
+ },
+ {
+  "id": "15-05",
+  "paper": "15",
+  "concepts": [
+   "greedy break as late as possible"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "A greedy 'break as late as possible' rule always finds a feasible schedule if one exists.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It can miss feasible schedules, because an early break may be needed to meet a later window or a partner route."
+ },
+ {
+  "id": "15-06",
+  "paper": "15",
+  "concepts": [
+   "greedy break as late as possible"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Give a tiny example where breaking early is necessary.",
+  "model_answer": "Route A (2 h drive), B (2 h), C (2.5 h). Driving reaches 4 h at B and 6.5 h at C, so a break is needed at A or B. 'As late as possible' picks B. If A's window opens only after the driver arrives, he waits there anyway, so a break at A is free. A break at B delays C and may miss its window."
+ }
+]

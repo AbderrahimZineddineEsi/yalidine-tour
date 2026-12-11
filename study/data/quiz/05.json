@@ -1,0 +1,113 @@
+[
+ {
+  "id": "05-01",
+  "paper": "05",
+  "concepts": [
+   "time warp"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "A vehicle arrives at 10:20 but the window closed at 10:00. In time-warp terms?",
+  "options": [
+   "It waits 20 min",
+   "It jumps back 20 min and pays a penalty",
+   "The route is deleted",
+   "Nothing happens"
+  ],
+  "answer": 1,
+  "explain": "Waiting is for early arrivals. Late arrival costs time warp."
+ },
+ {
+  "id": "05-02",
+  "paper": "05",
+  "concepts": [
+   "time warp"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "Waiting time is penalized in the time-warp model.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "Waiting is free in this model. Only time warp is penalized."
+ },
+ {
+  "id": "05-03",
+  "paper": "05",
+  "concepts": [
+   "O(1) move evaluation"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What makes constant-time evaluation possible?",
+  "options": [
+   "Faster hardware",
+   "Stored data on route pieces that can be glued together",
+   "Ignoring time windows",
+   "Evaluating only 2-opt moves"
+  ],
+  "answer": 1,
+  "explain": "Prefix, suffix and short-piece data are precomputed; a move glues a few of them."
+ },
+ {
+  "id": "05-04",
+  "paper": "05",
+  "concepts": [
+   "subsequence concatenation"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Which data is kept per route piece?",
+  "options": [
+   "Only distance",
+   "Duration, time warp, earliest/latest start, distance, load",
+   "Only the customer ids",
+   "Customer coordinates"
+  ],
+  "answer": 1,
+  "explain": "The timing data is what allows gluing without rewalking."
+ },
+ {
+  "id": "05-05",
+  "paper": "05",
+  "concepts": [
+   "penalized time-window violation"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "For your calendar problem, what must you check before reusing the paper's formulas?",
+  "options": [
+   "Whether times are in seconds",
+   "That they handle several windows per agency, not just one",
+   "Whether the depot is open",
+   "Nothing"
+  ],
+  "answer": 1,
+  "explain": "The simple formulas assume one window per customer."
+ },
+ {
+  "id": "05-06",
+  "paper": "05",
+  "concepts": [
+   "time warp",
+   "O(1) move evaluation"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain why walking the route to check a move is a problem and how this paper fixes it.",
+  "model_answer": "After a move all later arrival times change, so checking costs the route length for each move, and local search tries millions. Stored prefix/suffix data lets the move be priced from a few glued pieces in constant time."
+ },
+ {
+  "id": "05-07",
+  "paper": "05",
+  "concepts": [
+   "time warp"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Which part of the penalty design might you change when waiting costs money or time for you?",
+  "model_answer": "Waiting is free here, but in your problem it adds to elapsed time, an objective. You would add a waiting term or evaluate it inside the objectives."
+ }
+]

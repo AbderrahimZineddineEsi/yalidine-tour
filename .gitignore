@@ -30,3 +30,6 @@ LKH-3*/
 # presentation export and AI-written summary (kept local)
 Yalidine Tour*.pdf
 yalidine_tour_ai_summary.md
+
+# Level 2 study pack: third-party paper PDFs stay local (public repo)
+study/papers/*.pdf

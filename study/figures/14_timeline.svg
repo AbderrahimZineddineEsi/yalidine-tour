@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" font-family="system-ui, sans-serif" font-size="13">
+<text x="360" y="20" text-anchor="middle" font-weight="bold" font-size="14">One EU driver day (reference schedule), then a rest</text>
+<g stroke-width="1.5">
+<rect x="20" y="50" width="190" height="40" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="210" y="50" width="40" height="40" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/>
+<rect x="250" y="50" width="190" height="40" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="440" y="50" width="130" height="40" fill="#6b7280" fill-opacity=".2" stroke="#6b7280"/>
+<rect x="570" y="50" width="130" height="40" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed"/>
+</g>
+<g text-anchor="middle"><text x="115" y="75">drive 4.5 h</text><text x="230" y="75" font-size="11">break</text><text x="345" y="75">drive 4.5 h</text><text x="505" y="75">other work</text><text x="635" y="75">daily rest 11 h</text></g>
+<text x="230" y="108" text-anchor="middle" fill="#ea580c" font-size="12">45 min</text>
+<text x="20" y="135" fill="#6b7280" font-size="12">Three counters the schedule must track: driving since last break (max 4.5 h), driving since last rest (max 9 h), time since last rest (max 24 h).</text>
+<line x1="20" y1="165" x2="700" y2="165" stroke="#6b7280"/>
+<text x="20" y="185" font-weight="bold">With a customer time window the checker may do this:</text>
+<g stroke-width="1.5">
+<rect x="20" y="198" width="150" height="34" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="170" y="198" width="90" height="34" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/>
+<rect x="260" y="198" width="120" height="34" fill="#2563eb" fill-opacity=".2" stroke="#2563eb"/>
+<rect x="380" y="198" width="60" height="34" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/>
+<rect x="440" y="198" width="260" height="34" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed"/>
+</g>
+<g text-anchor="middle" font-size="12"><text x="95" y="220">drive</text><text x="215" y="220">break (extended)</text><text x="320" y="220">drive</text><text x="410" y="220">serve</text><text x="570" y="220">rest, lengthened until the next window opens</text></g>
+<text x="20" y="256" fill="#6b7280" font-size="12">Breaks and rests may be made longer than the minimum, but never to hurt a customer's lateness on purpose.</text>
+</svg>

@@ -1,0 +1,108 @@
+[
+ {
+  "term": "giant tour",
+  "aliases": [
+   "giant-tour",
+   "TSP tour"
+  ],
+  "short": "A permutation of all customers, with no depot inside, read as one vehicle visiting everyone in a row.",
+  "more": "It is the GA chromosome in route-first methods. Many different route sets map to the same giant tour, so the search space is smaller.",
+  "paper": "02",
+  "see_also": [
+   "Split",
+   "route-first cluster-second"
+  ]
+ },
+ {
+  "term": "route-first cluster-second",
+  "aliases": [
+   "route-first, cluster-second"
+  ],
+  "short": "Solve by first ordering all customers into one tour, then cutting the tour into routes.",
+  "more": "The ordering is the search problem. The cutting (Split) is solved exactly and fast.",
+  "paper": "02",
+  "see_also": [
+   "giant tour",
+   "Split"
+  ]
+ },
+ {
+  "term": "Split",
+  "aliases": [
+   "splitting procedure"
+  ],
+  "short": "A dynamic program that cuts a giant tour optimally into feasible routes.",
+  "more": "It builds an auxiliary graph with one arc per feasible consecutive group, then finds a shortest path. Each arc on the path is a route.",
+  "paper": "02",
+  "see_also": [
+   "giant tour",
+   "linear Split"
+  ]
+ },
+ {
+  "term": "memetic algorithm",
+  "aliases": [
+   "hybrid GA"
+  ],
+  "short": "A genetic algorithm in which offspring are improved by local search.",
+  "more": "It combines the global exploration of a GA with the fine tuning of local search. HGS is a modern memetic algorithm.",
+  "paper": "02",
+  "see_also": [
+   "local search as mutation (education)"
+  ]
+ },
+ {
+  "term": "local search as mutation (education)",
+  "aliases": [
+   "education",
+   "LS mutation"
+  ],
+  "short": "Using a local search procedure as the mutation operator, improving a child instead of randomly changing it.",
+  "more": "Often called education. It is the reason hybrid GAs became competitive.",
+  "paper": "02",
+  "see_also": [
+   "memetic algorithm",
+   "inter-route moves"
+  ]
+ },
+ {
+  "term": "inter-route moves",
+  "aliases": [
+   "relocate",
+   "swap",
+   "2-opt*"
+  ],
+  "short": "Local search moves that change two routes at once: relocate, swap, 2-opt*.",
+  "more": "Relocate moves a customer, swap exchanges two customers, 2-opt* cuts two routes and exchanges their ends. They balance routes, which moves inside one route cannot do.",
+  "paper": "02",
+  "see_also": [
+   "relocate",
+   "swap",
+   "2-opt*"
+  ]
+ },
+ {
+  "term": "steady-state GA",
+  "aliases": [
+   "incremental replacement"
+  ],
+  "short": "A GA that replaces one individual per iteration instead of a whole generation.",
+  "more": "Good children become parents immediately. The best solution is protected.",
+  "paper": "02",
+  "see_also": [
+   "memetic algorithm"
+  ]
+ },
+ {
+  "term": "cost-spacing diversity",
+  "aliases": [
+   "delta-property"
+  ],
+  "short": "A cheap diversity rule: two individuals in the population must differ in cost by at least a small constant.",
+  "more": "It approximates clone detection. Crude but fast; HGS later uses a better distance (→ 04).",
+  "paper": "02",
+  "see_also": [
+   "steady-state GA"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 335" width="720" font-family="system-ui, sans-serif" font-size="14">
+<rect width="720" height="335" fill="white"/>
+<text x="180" y="26" text-anchor="middle" font-weight="bold">Conventional evaluation</text><text x="540" y="26" text-anchor="middle" font-weight="bold">Generalization-focused evaluation</text>
+<rect x="20" y="50" width="320" height="54" rx="8" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c"/><text x="180" y="72" text-anchor="middle" font-weight="bold" font-size="13">Test data</text><text x="180" y="92" text-anchor="middle" font-size="13">random uniform points</text>
+<rect x="380" y="50" width="320" height="54" rx="8" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/><text x="540" y="72" text-anchor="middle" font-weight="bold" font-size="13">Test data</text><text x="540" y="92" text-anchor="middle" font-size="13">many shapes and benchmark sets</text>
+<rect x="20" y="120" width="320" height="54" rx="8" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c"/><text x="180" y="142" text-anchor="middle" font-weight="bold" font-size="13">Model</text><text x="180" y="162" text-anchor="middle" font-size="13">retrained per size</text>
+<rect x="380" y="120" width="320" height="54" rx="8" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/><text x="540" y="142" text-anchor="middle" font-weight="bold" font-size="13">Model</text><text x="540" y="162" text-anchor="middle" font-size="13">one model, no retraining</text>
+<rect x="20" y="190" width="320" height="54" rx="8" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c"/><text x="180" y="212" text-anchor="middle" font-weight="bold" font-size="13">Baselines</text><text x="180" y="232" text-anchor="middle" font-size="13">weak or short-budget</text>
+<rect x="380" y="190" width="320" height="54" rx="8" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/><text x="540" y="212" text-anchor="middle" font-weight="bold" font-size="13">Baselines</text><text x="540" y="232" text-anchor="middle" font-size="13">simple + SOTA (LKH-3, HGS)</text>
+<rect x="20" y="265" width="320" height="50" rx="8" fill="white" stroke="#ea580c" stroke-width="2"/><text x="180" y="295" text-anchor="middle">Neural solvers look strong</text>
+<rect x="380" y="265" width="320" height="50" rx="8" fill="white" stroke="#16a34a" stroke-width="2"/><text x="540" y="288" text-anchor="middle">Many neural solvers lose to</text><text x="540" y="306" text-anchor="middle">nearest neighbor / random insertion</text>
+</svg>

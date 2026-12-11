@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="24" text-anchor="middle" font-size="16" font-weight="bold">Three families of intermediate stops</text>
+<g>
+<rect x="15" y="40" width="220" height="240" rx="8" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb"/>
+<text x="125" y="64" text-anchor="middle" font-weight="bold" fill="#2563eb">Replenish / unload</text>
+<text x="25" y="92">Resource: goods (node-based)</text>
+<text x="25" y="116">Stop at: depot, satellite,</text><text x="25" y="134">dump site</text>
+<text x="25" y="162">Examples: waste collection,</text><text x="25" y="180">heating oil, snow plowing</text>
+<text x="25" y="208">Oldest field (1970s)</text>
+<text x="25" y="232">Methods: tabu, VNS, B&amp;P</text>
+</g>
+<g>
+<rect x="250" y="40" width="220" height="240" rx="8" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/>
+<text x="360" y="64" text-anchor="middle" font-weight="bold" fill="#16a34a">Refuel / recharge</text>
+<text x="260" y="92">Resource: fuel, charge (arc)</text>
+<text x="260" y="116">Stop at: station</text>
+<text x="260" y="144">Examples: electric trucks,</text><text x="260" y="162">alternative-fuel fleets</text>
+<text x="260" y="190">Boom after 2010</text>
+<text x="260" y="214">Charging time depends on</text><text x="260" y="232">how much you charge</text>
+<text x="260" y="256">Methods: ALNS, VNS, B&amp;P</text>
+</g>
+<g>
+<rect x="485" y="40" width="220" height="240" rx="8" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c"/>
+<text x="595" y="64" text-anchor="middle" font-weight="bold" fill="#ea580c">Rest / hotel</text>
+<text x="495" y="92">Resource: driver time (arc)</text>
+<text x="495" y="116">Stop at: rest area, hotel</text>
+<text x="495" y="144">Examples: hours-of-service</text><text x="495" y="162">rules, multi-day tours</text>
+<text x="495" y="190">Fastest growth 2000-2015</text>
+<text x="495" y="214">Closest to Level 2</text>
+<text x="495" y="238">Methods: LNS, HGS, memetic,</text><text x="495" y="256">VNS, DP for stop placement</text>
+</g>
+</svg>

@@ -1,0 +1,102 @@
+[
+ {
+  "term": "ruin and recreate",
+  "aliases": [
+   "R&R",
+   "ruin & recreate"
+  ],
+  "short": "Destroy part of a solution, then rebuild it greedily.",
+  "more": "The pair of steps is one big move. It is repeated many times with an accept/reject rule. It escapes local optima that small moves cannot.",
+  "paper": "17",
+  "see_also": [
+   "LNS",
+   "string removal"
+  ]
+ },
+ {
+  "term": "LNS",
+  "aliases": [
+   "large neighborhood search"
+  ],
+  "short": "Local search whose move is 'remove many customers and reinsert them'.",
+  "more": "The neighborhood is huge, so a repair heuristic picks one neighbor instead of listing all. Ruin and recreate is one form of it.",
+  "paper": "17",
+  "see_also": [
+   "ruin and recreate",
+   "ALNS"
+  ]
+ },
+ {
+  "term": "ALNS",
+  "aliases": [
+   "adaptive large neighborhood search"
+  ],
+  "short": "LNS that picks among several ruin and repair methods, favouring those that worked.",
+  "more": "Name only here. SISR shows that a single ruin and a single repair method can be enough.",
+  "paper": "17",
+  "see_also": [
+   "LNS"
+  ]
+ },
+ {
+  "term": "string removal",
+  "aliases": [
+   "adjacent string removal"
+  ],
+  "short": "Remove runs of consecutive customers from a few nearby routes.",
+  "more": "Pick a seed customer, then remove one string from each of the nearest routes. It frees room in several neighbouring routes at once.",
+  "paper": "17",
+  "see_also": [
+   "slack",
+   "split string"
+  ]
+ },
+ {
+  "term": "split string",
+  "aliases": [],
+  "short": "A string removal that keeps a few customers in the middle.",
+  "more": "The removed part is two pieces with some kept customers between. It changes a route in a different way than plain strings.",
+  "paper": "17",
+  "see_also": [
+   "string removal"
+  ]
+ },
+ {
+  "term": "blink insertion",
+  "aliases": [
+   "blinks"
+  ],
+  "short": "Greedy insertion that skips each candidate position with a small probability (1%).",
+  "more": "The best position is sometimes missed, so the second best may be used. This adds variety without extra cost.",
+  "paper": "17",
+  "see_also": [
+   "ruin and recreate"
+  ]
+ },
+ {
+  "term": "slack",
+  "aliases": [
+   "slack induction",
+   "spatial slack",
+   "capacity slack"
+  ],
+  "short": "Room created in the solution so customers can move: free capacity and free geography.",
+  "more": "Removing adjacent strings creates slack next to each other in several routes. Random removal spreads slack where it cannot be used.",
+  "paper": "17",
+  "see_also": [
+   "string removal"
+  ]
+ },
+ {
+  "term": "simulated annealing",
+  "aliases": [
+   "SA"
+  ],
+  "short": "Accept a worse solution with chance exp(-worsening / temperature); lower the temperature over time.",
+  "more": "Early on, almost anything is accepted (explore). Late, only improvements are (exploit). Needs a start and end temperature.",
+  "paper": "17",
+  "see_also": [
+   "acceptance criterion"
+  ]
+ }
+]

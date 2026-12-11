@@ -1,0 +1,38 @@
+[
+ {
+  "term": "LLM-evolved heuristics",
+  "aliases": [
+   "LLM heuristic design"
+  ],
+  "short": "Code for a heuristic is written and improved by a large language model inside an evolutionary loop.",
+  "more": "Each candidate is scored by running it in a solver. Good ones are kept and used as parents for the next prompt.",
+  "paper": "18",
+  "see_also": [
+   "metacognitive evolutionary programming"
+  ]
+ },
+ {
+  "term": "metacognitive evolutionary programming",
+  "aliases": [
+   "MEP"
+  ],
+  "short": "An LLM evolution scheme where the model must reason about failures before writing new code.",
+  "more": "It adds domain notes and a Reason-Act-Reflect cycle to the prompt. Their ablation shows both help.",
+  "paper": "18",
+  "see_also": [
+   "LLM-evolved heuristics"
+  ]
+ },
+ {
+  "term": "stratified parent selection",
+  "aliases": [
+   "stratified selection"
+  ],
+  "short": "Split the population into cost bands and choose parents with different diversity pressure per band.",
+  "more": "This is the LLM-written parent selector found for PyVRP. It balances quality and diversity.",
+  "paper": "18",
+  "see_also": [
+   "biased fitness"
+  ]
+ }
+]

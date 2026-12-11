@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">One route, 4 stops: time goes right, windows are boxes</text>
+<line x1="60" y1="270" x2="700" y2="270" stroke="#6b7280"/><text x="640" y="290" fill="#6b7280">time</text>
+<rect x="130" y="205" width="150" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/><text x="10" y="224">stop 1</text>
+<rect x="300" y="160" width="120" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/><text x="10" y="179">stop 2</text>
+<rect x="330" y="115" width="140" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/><text x="10" y="134">stop 3</text>
+<rect x="390" y="70" width="80" height="26" fill="#16a34a" fill-opacity=".2" stroke="#16a34a"/><text x="10" y="89">stop 4</text>
+<g stroke="#2563eb" stroke-width="3" fill="none">
+<polyline points="100,270 150,218"/><polyline points="150,218 250,218 295,173"/>
+<polyline points="295,173 300,173" stroke="#ea580c"/><polyline points="300,173 340,173 400,128"/><polyline points="400,128 560,83"/></g>
+<line x1="560" y1="83" x2="470" y2="83" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="230" y="244" fill="#2563eb">travel</text>
+<text x="255" y="164" fill="#ea580c">wait (arrived early at 2, window opens)</text>
+<text x="480" y="54" fill="#dc2626">arrive at 4 after its window closed:</text>
+<text x="480" y="72" fill="#dc2626">time warp back, pay a penalty</text>
+<text x="10" y="40" fill="#6b7280">Blue = driving/service. Waiting is free. Time warp is a penalty per unit of lateness.</text>
+</svg>

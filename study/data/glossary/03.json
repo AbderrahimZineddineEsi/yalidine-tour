@@ -1,0 +1,39 @@
+[
+ {
+  "term": "linear Split",
+  "aliases": [
+   "Split in O(n)"
+  ],
+  "short": "A version of Split that runs in time proportional to the number of customers.",
+  "more": "It keeps a queue of non-dominated predecessors and reads the best one from the front.",
+  "paper": "03",
+  "see_also": [
+   "Split",
+   "dominance"
+  ]
+ },
+ {
+  "term": "Split with penalties (soft constraints)",
+  "aliases": [],
+  "short": "Split that lets a route exceed the limit and adds a penalty per unit of excess.",
+  "more": "It lets the search visit slightly infeasible solutions. The same dominance idea still applies with a modified comparison.",
+  "paper": "03",
+  "see_also": [
+   "linear Split",
+   "soft time window"
+  ]
+ },
+ {
+  "term": "dominance",
+  "aliases": [
+   "dominated",
+   "dominance rule"
+  ],
+  "short": "An option is dominated when another is at least as good on every criterion that matters, so it can be discarded.",
+  "more": "In linear Split, a cut point is dominated if another costs less and can reach at least as far. It returns in labeling algorithms (→ 13).",
+  "paper": "03",
+  "see_also": [
+   "linear Split"
+  ]
+ }
+]

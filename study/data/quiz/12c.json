@@ -1,0 +1,65 @@
+[
+ {
+  "id": "12c-01",
+  "paper": "12c",
+  "concepts": [
+   "hotel-aware Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why is Lu et al.'s DP for a fixed customer order relevant to a giant-tour design?",
+  "options": [
+   "It replaces local search",
+   "It is a decoder that picks day cuts and hotels optimally for a given order",
+   "It is a crossover",
+   "It handles Pareto fronts"
+  ],
+  "answer": 1,
+  "explain": "It acts like a Split with hotels, exactly the decoder role in giant-tour methods."
+ },
+ {
+  "id": "12c-02",
+  "paper": "12c",
+  "concepts": [
+   "TSPHS"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "What is special about the Baltz et al. problem compared with plain TSPHS?",
+  "model_answer": "Customers have multiple time windows, and costs include wages, hotels, travel and penalties for omitted customers. It is the closest published problem to Level 2."
+ },
+ {
+  "id": "12c-03",
+  "paper": "12c",
+  "concepts": [
+   "TSPHS"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "Exact optima from branch-cut-and-price let you measure gaps to optimal rather than to best-known values.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Optimal values remove the uncertainty of best-known solutions, which may not be optimal."
+ },
+ {
+  "id": "12c-04",
+  "paper": "12c",
+  "concepts": [
+   "TSPHS"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Where might a student at ESI SBA first look for a paywalled paper?",
+  "options": [
+   "Pirated sites",
+   "Ask the library about SNDL access",
+   "Skip it",
+   "Email the authors only"
+  ],
+  "answer": 1,
+  "explain": "The national documentation system SNDL may provide access; the library can help."
+ }
+]

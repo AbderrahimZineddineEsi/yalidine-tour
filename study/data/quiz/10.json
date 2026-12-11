@@ -1,0 +1,94 @@
+[
+ {
+  "id": "10-01",
+  "paper": "10",
+  "concepts": [
+   "intermediate stop"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Which description fits an intermediate stop best?",
+  "options": [
+   "A customer visit that is optional because it brings a score",
+   "An optional stop en route that keeps the vehicle operational",
+   "A depot used in a two-echelon network",
+   "Any waiting time at a customer"
+  ],
+  "answer": 1,
+  "explain": "It is not service. Optional customer visits belong to profit problems, and hubs are multi-echelon intermediate facilities."
+ },
+ {
+  "id": "10-02",
+  "paper": "10",
+  "concepts": [
+   "VRPIS"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "A hotel night is which kind of resource in the review's nomenclature?",
+  "options": [
+   "Node-based, goods",
+   "Arc-based, driver time",
+   "Node-based, fuel",
+   "None; hotels are not intermediate stops"
+  ],
+  "answer": 1,
+  "explain": "Time is used along arcs, so rest and hotel problems are arc-based."
+ },
+ {
+  "id": "10-03",
+  "paper": "10",
+  "concepts": [
+   "intermediate stop"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "In the review, intermediate stops for rest and hotels treat uncertain data in most papers.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "None of the analysed rest papers considers uncertain data."
+ },
+ {
+  "id": "10-04",
+  "paper": "10",
+  "concepts": [
+   "VRPIS"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Which stop strategy keeps the solution a plain visiting order?",
+  "options": [
+   "Make hotels extra nodes in the permutation",
+   "Use a DP after the order is fixed to place the stops",
+   "Use ejection chains on hotels",
+   "Remove all time limits"
+  ],
+  "answer": 1,
+  "explain": "A DP (or a Split-like step) places stops after the order, so the search space stays a permutation."
+ },
+ {
+  "id": "10-05",
+  "paper": "10",
+  "concepts": [
+   "intra-route facility"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Why is a hub in a multi-echelon system not an intra-route facility?",
+  "model_answer": "An intra-route facility is on the same level as customers and is visited en route to keep a vehicle running. A hub is a different echelon, where goods are transferred between vehicle types, so the review excludes it."
+ },
+ {
+  "id": "10-06",
+  "paper": "10",
+  "concepts": [
+   "VRPIS"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Name the four choices of the review's code for stop variants and say which ones matter for hotels.",
+  "model_answer": "Time limit (none, max route duration, time windows), replenishment time (dependent or independent of quantity), full or partial replenishment, and node or arc consumption. For hotels, consumption is arc-based (time), and the time limit is route duration or time windows."
+ }
+]

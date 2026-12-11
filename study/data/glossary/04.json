@@ -1,0 +1,142 @@
+[
+ {
+  "term": "HGS",
+  "aliases": [
+   "hybrid genetic search"
+  ],
+  "short": "A memetic algorithm for routing: crossover, local search, and a population managed for both quality and diversity.",
+  "more": "Children come from crossover of two parents and are improved by local search. Infeasible solutions are allowed with adaptive penalties. HGS-CVRP is the open-source reference version.",
+  "paper": "04",
+  "see_also": [
+   "biased fitness",
+   "feasible/infeasible subpopulations"
+  ]
+ },
+ {
+  "term": "biased fitness",
+  "aliases": [
+   "fitness with diversity"
+  ],
+  "short": "A score that mixes a solution's cost rank with its diversity rank.",
+  "more": "Used for parent selection and for deciding who to delete. A slightly worse but different solution can survive. The cost rank counts less for elite solutions so the best are kept.",
+  "paper": "04",
+  "see_also": [
+   "diversity contribution",
+   "survivor selection"
+  ]
+ },
+ {
+  "term": "diversity contribution",
+  "aliases": [
+   "diversity rank"
+  ],
+  "short": "How different a solution is from its closest neighbors in the population.",
+  "more": "Computed as the average distance to the 5 closest solutions. A large value means the solution brings new structure.",
+  "paper": "04",
+  "see_also": [
+   "broken-pairs distance",
+   "biased fitness"
+  ]
+ },
+ {
+  "term": "broken-pairs distance",
+  "aliases": [
+   "BPD"
+  ],
+  "short": "A distance between two solutions: the share of customers whose successor differs.",
+  "more": "0 means the same edges, 1 means almost nothing in common. It is cheap to compute and works for any permutation-based solution.",
+  "paper": "04",
+  "see_also": [
+   "diversity contribution"
+  ]
+ },
+ {
+  "term": "feasible/infeasible subpopulations",
+  "aliases": [
+   "two pools",
+   "subpopulations"
+  ],
+  "short": "Two separate pools of solutions: ones that respect all constraints and ones that do not.",
+  "more": "Each pool is managed on its own with size mu to mu+lambda. Infeasible solutions help the search cross between feasible regions.",
+  "paper": "04",
+  "see_also": [
+   "penalty adaptation",
+   "survivor selection"
+  ]
+ },
+ {
+  "term": "penalty adaptation",
+  "aliases": [
+   "adaptive penalty",
+   "target feasible ratio"
+  ],
+  "short": "Automatic tuning of the penalty weight so about 20% of children are feasible after local search.",
+  "more": "Checked at regular intervals: too few feasible children means a higher penalty, too many means a lower one. No manual tuning of the weight.",
+  "paper": "04",
+  "see_also": [
+   "feasible/infeasible subpopulations"
+  ]
+ },
+ {
+  "term": "granular neighborhood",
+  "aliases": [
+   "granular search"
+  ],
+  "short": "Local search that only tries moves between customers that are near each other.",
+  "more": "Each customer only considers its Gamma (20) nearest as partners. This removes most of the n x n pairs and speeds up search with little loss of quality.",
+  "paper": "04",
+  "see_also": [
+   "SWAP*"
+  ]
+ },
+ {
+  "term": "SWAP*",
+  "aliases": [
+   "swap star"
+  ],
+  "short": "A move that swaps two customers between two routes, putting each at its best position in the other route.",
+  "more": "Differs from the classic swap, which uses the old slot. It is searched fast by keeping the 3 best insertion positions per customer, and only for routes with overlapping polar sectors.",
+  "paper": "04",
+  "see_also": [
+   "granular neighborhood",
+   "relocate"
+  ]
+ },
+ {
+  "term": "survivor selection",
+  "aliases": [
+   "population management"
+  ],
+  "short": "The rule that removes solutions when a pool gets too big.",
+  "more": "When a pool reaches mu+lambda, remove clones first, then the worst biased fitness, one at a time, until mu remain.",
+  "paper": "04",
+  "see_also": [
+   "clone",
+   "biased fitness"
+  ]
+ },
+ {
+  "term": "clone",
+  "aliases": [
+   "duplicate solution"
+  ],
+  "short": "A solution identical to another one in the population.",
+  "more": "Clones add no diversity and waste slots. They are deleted before anything else.",
+  "paper": "04",
+  "see_also": [
+   "survivor selection"
+  ]
+ },
+ {
+  "term": "restart",
+  "aliases": [
+   "population restart"
+  ],
+  "short": "Throw away the population and begin again after many iterations without improvement.",
+  "more": "Keeps the best solution found so far. Gives a fresh chance to find a different good area.",
+  "paper": "04",
+  "see_also": [
+   "HGS"
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="22" text-anchor="middle" font-weight="bold">Three ways to go from customer i-1 to customer i</text>
+<g fill="#2563eb"><circle cx="80" cy="70" r="14"/><circle cx="640" cy="70" r="14"/><circle cx="80" cy="150" r="14"/><circle cx="640" cy="150" r="14"/><circle cx="80" cy="230" r="14"/><circle cx="640" cy="230" r="14"/></g>
+<g fill="#fff" text-anchor="middle"><text x="80" y="75">i-1</text><text x="640" y="75">i</text><text x="80" y="155">i-1</text><text x="640" y="155">i</text><text x="80" y="235">i-1</text><text x="640" y="235">i</text></g>
+<g stroke="#6b7280" stroke-width="2" fill="none">
+<line x1="94" y1="70" x2="626" y2="70"/>
+<path d="M94 150 L250 150 M250 150 L390 150 M390 150 L626 150" stroke="#16a34a"/>
+<path d="M94 230 L250 230 M250 230 L320 230 M320 230 L390 230 M390 230 L626 230" stroke="#7c3aed"/>
+</g>
+<g fill="#16a34a"><rect x="236" y="140" width="28" height="20" rx="4"/><rect x="376" y="140" width="28" height="20" rx="4"/></g>
+<g fill="#7c3aed"><rect x="236" y="220" width="28" height="20" rx="4"/><rect x="376" y="220" width="28" height="20" rx="4"/><rect x="304" y="216" width="32" height="28" rx="4"/></g>
+<text x="250" y="132" text-anchor="middle" fill="#16a34a">f_in</text>
+<text x="390" y="132" text-anchor="middle" fill="#16a34a">f_out</text>
+<text x="320" y="132" text-anchor="middle" fill="#16a34a" font-size="12">shortest path between them</text>
+<text x="250" y="212" text-anchor="middle" fill="#7c3aed">f_in</text>
+<text x="390" y="212" text-anchor="middle" fill="#7c3aed">f_out</text>
+<text x="320" y="260" text-anchor="middle" fill="#7c3aed" font-size="12">D = depot: new route, load reset</text>
+<text x="360" y="62" text-anchor="middle" fill="#6b7280">1. direct: battery and load keep growing</text>
+<text x="360" y="104" text-anchor="middle" fill="#16a34a">2. charging detour: battery reset, load kept</text>
+<text x="360" y="285" text-anchor="middle" fill="#7c3aed">3. depot detour: battery AND load reset (a split)</text>
+</svg>

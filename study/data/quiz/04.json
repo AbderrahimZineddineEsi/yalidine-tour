@@ -1,0 +1,185 @@
+[
+ {
+  "id": "04-01",
+  "paper": "04",
+  "concepts": [
+   "biased fitness"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why can a solution with higher cost survive in HGS?",
+  "options": [
+   "Random luck in selection",
+   "It has a better diversity rank, which counts in biased fitness",
+   "Infeasible solutions are never deleted",
+   "Its cost is hidden"
+  ],
+  "answer": 1,
+  "explain": "Biased fitness mixes cost rank and diversity rank. Luck is not part of survivor selection."
+ },
+ {
+  "id": "04-02",
+  "paper": "04",
+  "concepts": [
+   "SWAP*"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What makes SWAP* different from the classic swap?",
+  "options": [
+   "It swaps three customers",
+   "Each customer goes to its best position in the other route, not the old slot",
+   "It only works inside one route",
+   "It ignores distances"
+  ],
+  "answer": 1,
+  "explain": "The classic swap puts each customer in the other's slot. SWAP* re-optimizes the position."
+ },
+ {
+  "id": "04-03",
+  "paper": "04",
+  "concepts": [
+   "SWAP*"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Why is SWAP* cheap to search?",
+  "options": [
+   "It tests random pairs only",
+   "After a removal, the best insertion is among the 3 best positions (or the freed slot), so those are precomputed",
+   "It uses a neural network",
+   "It only checks one route pair"
+  ],
+  "answer": 1,
+  "explain": "The top-3 property cuts the work. Random sampling would miss moves."
+ },
+ {
+  "id": "04-04",
+  "paper": "04",
+  "concepts": [
+   "penalty adaptation"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Only 5% of children are feasible after local search. What does HGS do?",
+  "options": [
+   "Lower the penalty",
+   "Raise the penalty",
+   "Delete the infeasible pool",
+   "Stop"
+  ],
+  "answer": 1,
+  "explain": "The target is about 20% feasible. Too few feasible means the penalty is too weak, so raise it."
+ },
+ {
+  "id": "04-05",
+  "paper": "04",
+  "concepts": [
+   "clone",
+   "survivor selection"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "In survivor selection, what is removed first?",
+  "options": [
+   "The best solution",
+   "A clone, if one exists",
+   "The oldest solution",
+   "A random one"
+  ],
+  "answer": 1,
+  "explain": "Clones carry no diversity, so they go first, then the worst biased fitness."
+ },
+ {
+  "id": "04-06",
+  "paper": "04",
+  "concepts": [
+   "granular neighborhood"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does the granular neighborhood restrict?",
+  "options": [
+   "Population size",
+   "Moves to pairs of near customers",
+   "The number of routes",
+   "The penalty value"
+  ],
+  "answer": 1,
+  "explain": "Each customer tries moves only with its Gamma nearest customers. It does not affect population size."
+ },
+ {
+  "id": "04-07",
+  "paper": "04",
+  "concepts": [
+   "broken-pairs distance"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "With asymmetric travel times, a reversed tour uses different directed edges. What does broken-pairs distance say about a tour and its reverse?",
+  "options": [
+   "They are identical",
+   "They are very different, which is right because their costs differ",
+   "It cannot be computed",
+   "It depends on the depot"
+  ],
+  "answer": 1,
+  "explain": "Successors change when the tour is reversed, so the distance is large. With asymmetric costs the two tours really differ."
+ },
+ {
+  "id": "04-08",
+  "paper": "04",
+  "concepts": [
+   "feasible/infeasible subpopulations"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "HGS keeps infeasible solutions only to throw them away at the end.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "They are parents too and help cross between feasible regions."
+ },
+ {
+  "id": "04-09",
+  "paper": "04",
+  "concepts": [
+   "HGS"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "HGS applies local search to every child produced by crossover.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "This is the 'memetic' part: crossover then education by local search."
+ },
+ {
+  "id": "04-10",
+  "paper": "04",
+  "concepts": [
+   "biased fitness",
+   "diversity contribution"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain in your own words why HGS cares about diversity and how it measures it.",
+  "model_answer": "Without diversity the population fills with near-copies and crossover stops finding new things. HGS measures how far a solution is from its closest 5 others using broken-pairs distance, ranks it, and mixes that rank with the cost rank."
+ },
+ {
+  "id": "04-11",
+  "paper": "04",
+  "concepts": [
+   "feasible/infeasible subpopulations",
+   "penalty adaptation"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Why keep an infeasible pool, and how is its penalty controlled?",
+  "model_answer": "Infeasible solutions let the search move through forbidden regions to reach other good feasible areas. The penalty weight is raised or lowered so about 20% of children end feasible."
+ }
+]

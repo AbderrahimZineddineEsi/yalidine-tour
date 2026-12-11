@@ -1,0 +1,104 @@
+[
+ {
+  "term": "TSPHS",
+  "aliases": [
+   "TSP with hotel selection",
+   "travelling salesperson problem with hotel selection"
+  ],
+  "short": "A TSP split into daily trips of limited length, where each night is spent in a hotel chosen from a given set.",
+  "more": "Minimise the number of trips first, then total length. The first and last hotel are fixed. It is NP-hard because it contains the TSP.",
+  "paper": "11",
+  "see_also": [
+   "trip",
+   "tour",
+   "hotel-aware Split"
+  ]
+ },
+ {
+  "term": "trip",
+  "aliases": [],
+  "short": "One day of a multi-day tour: a path that starts and ends at a hotel and has bounded length.",
+  "more": "The end hotel of one trip is the start hotel of the next.",
+  "paper": "11",
+  "see_also": [
+   "tour",
+   "day length limit"
+  ]
+ },
+ {
+  "term": "tour",
+  "aliases": [],
+  "short": "A chain of connected trips that together visit all customers and return to the starting hotel.",
+  "more": "Do not confuse it with a TSP tour: this one is cut into days.",
+  "paper": "11",
+  "see_also": [
+   "trip",
+   "TSPHS"
+  ]
+ },
+ {
+  "term": "day length limit",
+  "aliases": [
+   "L",
+   "trip length limit"
+  ],
+  "short": "The maximum travel plus service time allowed for one trip.",
+  "more": "In the paper it is the same for every day. A solver may let a trip exceed it during search and charge a penalty.",
+  "paper": "11",
+  "see_also": [
+   "trip"
+  ]
+ },
+ {
+  "term": "hotel-aware Split",
+  "aliases": [
+   "split with hotels"
+  ],
+  "short": "Split on an auxiliary graph whose nodes are (position in the giant tour, hotel), so it cuts days and chooses hotels together.",
+  "more": "An arc stands for a feasible trip between two hotels over a block of customers. A shortest path gives the fewest trips, then the shortest length.",
+  "paper": "11",
+  "see_also": [
+   "Split",
+   "TSPHS"
+  ]
+ },
+ {
+  "term": "ChangeHotels",
+  "aliases": [
+   "CH"
+  ],
+  "short": "A local-search move that replaces the hotel between two consecutive trips by another hotel when this improves the objective.",
+  "more": "Every night hotel is tested against the others and the best swap is applied.",
+  "paper": "11",
+  "see_also": [
+   "JoinTrips",
+   "VND"
+  ]
+ },
+ {
+  "term": "JoinTrips",
+  "aliases": [
+   "JT"
+  ],
+  "short": "A local-search move that removes a hotel by joining two trips that share it, possibly reversing one trip.",
+  "more": "It lowers the number of trips. Reversal is safe only with symmetric travel times, and trip order may be rebuilt.",
+  "paper": "11",
+  "see_also": [
+   "ChangeHotels",
+   "symmetric graph"
+  ]
+ },
+ {
+  "term": "VND (best-improvement)",
+  "aliases": [
+   "variable neighbourhood descent"
+  ],
+  "short": "Local search that cycles through several neighbourhoods and restarts from the first when one finds an improvement.",
+  "more": "In this paper each neighbourhood is searched fully and the best move taken. In Level 1 you used first-improvement.",
+  "paper": "11",
+  "see_also": [
+   "ChangeHotels",
+   "JoinTrips"
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="22" text-anchor="middle" font-size="16" font-weight="bold">The genetic part only crosses hotel sequences</text>
+<text x="20" y="62">Parent 1</text><text x="20" y="122">Parent 2</text><text x="20" y="212" font-weight="bold">Child</text>
+<g fill="#16a34a" fill-opacity="0.2" stroke="#16a34a">
+<rect x="110" y="42" width="60" height="30"/><rect x="230" y="42" width="60" height="30"/><rect x="350" y="42" width="60" height="30"/><rect x="470" y="42" width="60" height="30"/><rect x="590" y="42" width="60" height="30"/></g>
+<g text-anchor="middle"><text x="140" y="63">H0</text><text x="260" y="63">A</text><text x="380" y="63">C</text><text x="500" y="63">B</text><text x="620" y="63">H1</text></g>
+<g fill="#2563eb" fill-opacity="0.2" stroke="#2563eb">
+<rect x="110" y="102" width="60" height="30"/><rect x="230" y="102" width="60" height="30"/><rect x="350" y="102" width="60" height="30"/><rect x="470" y="102" width="60" height="30"/><rect x="590" y="102" width="60" height="30"/></g>
+<g text-anchor="middle"><text x="140" y="123">H0</text><text x="260" y="123">D</text><text x="380" y="123">B</text><text x="500" y="123">A</text><text x="620" y="123">H1</text></g>
+<g stroke="#6b7280" stroke-width="2"><line x1="170" y1="57" x2="230" y2="57"/><line x1="290" y1="57" x2="350" y2="57"/><line x1="410" y1="57" x2="470" y2="57"/><line x1="530" y1="57" x2="590" y2="57"/>
+<line x1="170" y1="117" x2="230" y2="117"/><line x1="290" y1="117" x2="350" y2="117"/><line x1="410" y1="117" x2="470" y2="117"/><line x1="530" y1="117" x2="590" y2="117"/></g>
+<text x="440" y="90" text-anchor="middle" font-size="12" fill="#ea580c">pivot trip 3</text>
+<rect x="350" y="80" width="0" height="0"/>
+<path d="M380 74 V95" stroke="#ea580c" stroke-width="2" stroke-dasharray="3"/><path d="M500 74 V95" stroke="#ea580c" stroke-width="2" stroke-dasharray="3"/>
+<text x="360" y="160" text-anchor="middle" font-size="13">Take parent 1 up to the pivot trip start (C), then parent 2 from its pivot trip end (A) to the final hotel.</text>
+<g stroke="#ea580c" fill="#ea580c" fill-opacity="0.15">
+<rect x="110" y="192" width="60" height="30"/><rect x="230" y="192" width="60" height="30"/><rect x="350" y="192" width="60" height="30"/><rect x="470" y="192" width="60" height="30"/><rect x="590" y="192" width="60" height="30"/></g>
+<g text-anchor="middle"><text x="140" y="213">H0</text><text x="260" y="213">A</text><text x="380" y="213">C</text><text x="500" y="213">A</text><text x="620" y="213">H1</text></g>
+<text x="360" y="248" text-anchor="middle" font-size="13">Valid only if trip C to A fits in its time budget. Then local search fills each trip with customers.</text>
+</svg>

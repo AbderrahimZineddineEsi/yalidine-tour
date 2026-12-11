@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">Same sequence A, B, C. Two ways to time it.</text>
+<g stroke="#6b7280"><line x1="40" y1="250" x2="700" y2="250"/></g>
+<g fill="#6b7280" font-size="12"><text x="36" y="268">8h</text><text x="206" y="268">10h</text><text x="376" y="268">12h</text><text x="546" y="268">14h</text><text x="676" y="268">16h</text></g>
+<text x="10" y="50" fill="#6b7280">Windows</text>
+<rect x="40" y="58" width="128" height="16" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="44" y="71" font-size="12">A 8-9:30</text>
+<rect x="290" y="58" width="170" height="16" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="294" y="71" font-size="12">B 11-14</text>
+<rect x="500" y="58" width="130" height="16" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="504" y="71" font-size="12">C 14:30-16</text>
+<text x="10" y="112" fill="#2563eb">Plan 1: start at 8h</text>
+<rect x="40" y="120" width="34" height="22" fill="#2563eb" fill-opacity=".3" stroke="#2563eb"/><text x="48" y="136" font-size="12">A</text>
+<rect x="74" y="120" width="40" height="22" fill="#6b7280" fill-opacity=".15" stroke="#6b7280" stroke-dasharray="3"/>
+<rect x="114" y="120" width="176" height="22" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/><text x="150" y="136" font-size="12">wait for B to open</text>
+<rect x="290" y="120" width="34" height="22" fill="#2563eb" fill-opacity=".3" stroke="#2563eb"/><text x="298" y="136" font-size="12">B</text>
+<rect x="324" y="120" width="176" height="22" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/><text x="370" y="136" font-size="12">wait for C</text>
+<rect x="500" y="120" width="34" height="22" fill="#2563eb" fill-opacity=".3" stroke="#2563eb"/><text x="508" y="136" font-size="12">C</text>
+<text x="545" y="136" fill="#dc2626">duration about 7h</text>
+<text x="10" y="184" fill="#7c3aed">Plan 2: start later (shift A forward)</text>
+<rect x="167" y="192" width="34" height="22" fill="#7c3aed" fill-opacity=".3" stroke="#7c3aed"/><text x="175" y="208" font-size="12">A</text>
+<text x="150" y="232" font-size="12" fill="#6b7280">A starts at its latest time, 9:30</text>
+<rect x="201" y="192" width="89" height="22" fill="#6b7280" fill-opacity=".15" stroke="#6b7280" stroke-dasharray="3"/>
+<rect x="290" y="192" width="34" height="22" fill="#7c3aed" fill-opacity=".3" stroke="#7c3aed"/><text x="298" y="208" font-size="12">B</text>
+<rect x="324" y="192" width="176" height="22" fill="#ea580c" fill-opacity=".25" stroke="#ea580c"/><text x="370" y="208" font-size="12">wait for C</text>
+<rect x="500" y="192" width="34" height="22" fill="#7c3aed" fill-opacity=".3" stroke="#7c3aed"/><text x="508" y="208" font-size="12">C</text>
+<text x="545" y="208" fill="#16a34a">duration about 5.5h</text>
+</svg>

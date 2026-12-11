@@ -1,0 +1,148 @@
+[
+ {
+  "id": "21-01",
+  "paper": "21",
+  "concepts": [
+   "Pareto local search"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is the 'current solution' in Pareto local search?",
+  "options": [
+   "The best tour by weighted cost",
+   "One random tour",
+   "A whole archive of non-dominated tours",
+   "The last tour visited"
+  ],
+  "answer": 2,
+  "explain": "PLS keeps and improves a set of mutually non-dominated solutions."
+ },
+ {
+  "id": "21-02",
+  "paper": "21",
+  "concepts": [
+   "Pareto local search"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "When does PLS stop?",
+  "options": [
+   "After a fixed number of weights",
+   "When every archive solution has been explored",
+   "When the archive has 100 solutions",
+   "When one solution has the best cost"
+  ],
+  "answer": 1,
+  "explain": "Each solution is explored once; new archive entries are explored too. When none is left the set is a Pareto local optimum set."
+ },
+ {
+  "id": "21-03",
+  "paper": "21",
+  "concepts": [
+   "two-phase Pareto local search"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why does phase 1 use a strong single-objective heuristic on weighted costs?",
+  "options": [
+   "Local search cannot add neighbours otherwise",
+   "It gives high-quality starting solutions on the front",
+   "It removes the need for an archive",
+   "It finds all unsupported solutions"
+  ],
+  "answer": 1,
+  "explain": "PLS from random starts is weak; good starts make it strong. Weighted sums find supported solutions only."
+ },
+ {
+  "id": "21-04",
+  "paper": "21",
+  "concepts": [
+   "archive"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "A new neighbour is dominated by an archive member. What happens?",
+  "options": [
+   "It is added anyway",
+   "It is discarded",
+   "It replaces the archive member",
+   "It is added after a penalty"
+  ],
+  "answer": 1,
+  "explain": "Dominated solutions never enter; only non-dominated ones do."
+ },
+ {
+  "id": "21-05",
+  "paper": "21",
+  "concepts": [
+   "two-phase Pareto local search",
+   "supported solution"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Which job does phase 2 do that phase 1 cannot?",
+  "options": [
+   "Find solutions in the dents (unsupported) and fill gaps",
+   "Find the extreme tours",
+   "Compute the weights",
+   "Normalize objectives"
+  ],
+  "answer": 0,
+  "explain": "Weighted sums miss unsupported points; PLS neighbours can reach them."
+ },
+ {
+  "id": "21-06",
+  "paper": "21",
+  "concepts": [
+   "Pareto local search"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "True or False: PLS needs weights to compare solutions.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It uses dominance only."
+ },
+ {
+  "id": "21-07",
+  "paper": "21",
+  "concepts": [
+   "archive"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "True or False: when a new solution enters the archive it may remove existing members.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Members that the new solution dominates are removed."
+ },
+ {
+  "id": "21-08",
+  "paper": "21",
+  "concepts": [
+   "Pareto local search"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Which part of this design would you change for an asymmetric problem with hotels and calendars, and why?",
+  "model_answer": "The neighbourhood moves: plain 2-opt reverses a path and is costly or wrong with asymmetric times, and hotel/day changes need incremental evaluation of all objectives. Use Or-opt-style, relocate and hotel-change moves with fast evaluation."
+ },
+ {
+  "id": "21-09",
+  "paper": "21",
+  "concepts": [
+   "archive",
+   "Pareto local search"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "What risk appears with three objectives for the archive and PLS?",
+  "model_answer": "The archive can grow very large, since many more solutions are non-dominated, so each PLS round becomes slow. You need to cap or thin the archive."
+ }
+]

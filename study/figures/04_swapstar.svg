@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">SWAP*: swap u and v between two routes, each goes to its best position (not the old slot)</text>
+<text x="100" y="48" fill="#6b7280">Before</text><text x="460" y="48" fill="#6b7280">After SWAP*</text>
+<circle cx="40" cy="250" r="9" fill="#6b7280"/><text x="25" y="278">depot</text>
+<circle cx="400" cy="250" r="9" fill="#6b7280"/><text x="385" y="278">depot</text>
+<g stroke="#2563eb" stroke-width="2" fill="none"><polyline points="40,250 70,170 130,120 190,90 250,150 40,250"/></g>
+<g stroke="#ea580c" stroke-width="2" fill="none"><polyline points="40,250 120,230 190,190 250,230 300,170 40,250"/></g>
+<circle cx="70" cy="170" r="7" fill="#2563eb"/><circle cx="130" cy="120" r="9" fill="#dc2626"/><text x="138" y="112">u</text><circle cx="190" cy="90" r="7" fill="#2563eb"/><circle cx="250" cy="150" r="7" fill="#2563eb"/>
+<circle cx="120" cy="230" r="7" fill="#ea580c"/><circle cx="190" cy="190" r="9" fill="#dc2626"/><text x="198" y="186">v</text><circle cx="250" cy="230" r="7" fill="#ea580c"/><circle cx="300" cy="170" r="7" fill="#ea580c"/>
+<g stroke="#2563eb" stroke-width="2" fill="none"><polyline points="400,250 430,170 550,90 610,150 400,250"/></g>
+<g stroke="#ea580c" stroke-width="2" fill="none"><polyline points="400,250 480,230 490,150 610,230 660,170 400,250"/></g>
+<circle cx="430" cy="170" r="7" fill="#2563eb"/><circle cx="550" cy="90" r="7" fill="#2563eb"/><circle cx="610" cy="150" r="7" fill="#2563eb"/><circle cx="490" cy="190" r="9" fill="#dc2626"/><text x="498" y="186">v</text>
+<circle cx="480" cy="230" r="7" fill="#ea580c"/><circle cx="490" cy="150" r="9" fill="#dc2626"/><text x="470" y="140">u</text><circle cx="610" cy="230" r="7" fill="#ea580c"/><circle cx="660" cy="170" r="7" fill="#ea580c"/>
+<text x="10" y="296" fill="#6b7280">Schematic. Only routes whose angular sectors around the depot overlap are tested.</text>
+</svg>

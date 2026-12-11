@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="10" y="22" font-weight="bold">Biased fitness: rank by cost + rank by diversity contribution</text>
+<text x="10" y="50" fill="#6b7280">Solution</text><text x="110" y="50" fill="#6b7280">Cost</text><text x="190" y="50" fill="#6b7280">Cost rank</text><text x="300" y="50" fill="#6b7280">Distance to closest</text><text x="470" y="50" fill="#6b7280">Div. rank</text><text x="570" y="50" fill="#6b7280">Biased fitness</text>
+<rect x="5" y="58" width="710" height="30" fill="#16a34a" fill-opacity=".15"/>
+<text x="10" y="78">A</text><text x="110" y="78">100</text><text x="190" y="78">1 (best)</text><text x="300" y="78">small (A is close to B)</text><text x="470" y="78">3</text><text x="570" y="78" font-weight="bold">mix of 1 and 3</text>
+<rect x="5" y="92" width="710" height="30" fill="#2563eb" fill-opacity=".15"/>
+<text x="10" y="112">B</text><text x="110" y="112">101</text><text x="190" y="112">2</text><text x="300" y="112">small (clone-like of A)</text><text x="470" y="112">4 (worst)</text><text x="570" y="112" font-weight="bold">mix of 2 and 4</text>
+<rect x="5" y="126" width="710" height="30" fill="#ea580c" fill-opacity=".15"/>
+<text x="10" y="146">C</text><text x="110" y="146">104</text><text x="190" y="146">3</text><text x="300" y="146">large (different shape)</text><text x="470" y="146">1 (best)</text><text x="570" y="146" font-weight="bold">mix of 3 and 1</text>
+<rect x="5" y="160" width="710" height="30" fill="#7c3aed" fill-opacity=".15"/>
+<text x="10" y="180">D</text><text x="110" y="180">110</text><text x="190" y="180">4 (worst)</text><text x="300" y="180">medium</text><text x="470" y="180">2</text><text x="570" y="180" font-weight="bold">mix of 4 and 2</text>
+<text x="10" y="220">Lower biased fitness = better. C is expensive but different, so it can beat B.</text>
+<text x="10" y="242" fill="#6b7280">The cost rank counts less and less for the very best (elite) solutions.</text>
+</svg>

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "01-01",
+  "paper": "01",
+  "concepts": [
+   "CVRP",
+   "VRP"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is the main difference between a VRP and a TSP?",
+  "options": [
+   "A VRP has no depot",
+   "A VRP builds several routes from a depot, usually under side rules",
+   "A VRP always has time windows",
+   "A VRP is always solved exactly"
+  ],
+  "answer": 1,
+  "explain": "A VRP splits customers into routes from a depot and adds rules such as capacity. With one vehicle and no rules it is a TSP."
+ },
+ {
+  "id": "01-02",
+  "paper": "01",
+  "concepts": [
+   "hard time window",
+   "soft time window"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "A solver may arrive late at a customer but pays a penalty. Which kind of time window is this?",
+  "options": [
+   "Hard",
+   "Soft",
+   "Periodic",
+   "Multi-depot"
+  ],
+  "answer": 1,
+  "explain": "Soft windows can be violated at a cost. Hard windows can never be violated."
+ },
+ {
+  "id": "01-03",
+  "paper": "01",
+  "concepts": [
+   "attribute",
+   "rich VRP"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why are there hundreds of named VRP variants?",
+  "options": [
+   "Each country has its own roads",
+   "Attributes can be combined in many ways",
+   "Each variant needs a different computer",
+   "Exact methods fail on all of them"
+  ],
+  "answer": 1,
+  "explain": "Every attribute (time windows, multi-period, driver rules...) can be on or off, so combinations grow exponentially."
+ },
+ {
+  "id": "01-04",
+  "paper": "01",
+  "concepts": [
+   "gap %",
+   "BKS"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "An algorithm costs 1020 on an instance whose BKS is 1000. What is its gap?",
+  "options": [
+   "0.2%",
+   "2%",
+   "20%",
+   "0%"
+  ],
+  "answer": 1,
+  "explain": "(1020-1000)/1000 = 2%. The tempting 0.2% divides by the wrong number."
+ },
+ {
+  "id": "01-05",
+  "paper": "01",
+  "concepts": [
+   "intermediate stop"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Which of your Level 2 features is an intermediate stop?",
+  "options": [
+   "The depot return",
+   "Opening hours",
+   "The hotel night",
+   "The travel time matrix"
+  ],
+  "answer": 2,
+  "explain": "A stop that is not a customer visit but part of the route, for resting, is an intermediate stop."
+ },
+ {
+  "id": "01-06",
+  "paper": "01",
+  "concepts": [
+   "CVRP"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Which constraint of the CVRP does your Level 2 problem NOT have?",
+  "options": [
+   "Capacity",
+   "Starting at a depot",
+   "Visiting each customer once",
+   "Minimizing cost"
+  ],
+  "answer": 0,
+  "explain": "There are no goods carried, so no capacity. A different limit (day length) takes its place."
+ },
+ {
+  "id": "01-07",
+  "paper": "01",
+  "concepts": [
+   "rich VRP"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "A solver tuned for one VRP variant is the best strategy, since attributes keep growing.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "The paper's logic points the other way: flexible solvers across attributes are needed because variants multiply."
+ },
+ {
+  "id": "01-08",
+  "paper": "01",
+  "concepts": [
+   "attribute",
+   "multi-period",
+   "intermediate stop"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "List four attributes of your Level 2 problem in VRP vocabulary.",
+  "model_answer": "Multi-period (several days), time windows (opening hours, closures), hours-of-service rules (daily driving limit) and intermediate stops (hotels). Also multi-objective (time, km, money) and asymmetric travel times."
+ },
+ {
+  "id": "01-09",
+  "paper": "01",
+  "concepts": [
+   "benchmark instance",
+   "BKS"
+  ],
+  "core": false,
+  "type": "open",
+  "q": "Why do papers report a gap to the BKS instead of raw cost?",
+  "model_answer": "Costs differ across instances, so raw numbers cannot be compared. A percentage over the best known solution lets us compare algorithms on any instance, even when the optimum is unknown."
+ }
+]

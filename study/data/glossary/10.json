@@ -1,0 +1,41 @@
+[
+ {
+  "term": "intermediate stop",
+  "aliases": [
+   "IS"
+  ],
+  "short": "An optional stop on a route, not for serving a customer, that keeps the vehicle able to work (refuel, unload, rest).",
+  "more": "It is visited at an intra-route facility. Choosing whether, where and when to stop is part of the routing decision.",
+  "paper": "10",
+  "see_also": [
+   "intra-route facility",
+   "VRPIS"
+  ]
+ },
+ {
+  "term": "intra-route facility",
+  "aliases": [
+   "intermediate facility (in this sense)"
+  ],
+  "short": "A place at customer level where a vehicle restores a resource en route: a charging station, dump site or hotel.",
+  "more": "Do not confuse it with hubs or depots in multi-echelon logistics, which the review excludes.",
+  "paper": "10",
+  "see_also": [
+   "intermediate stop"
+  ]
+ },
+ {
+  "term": "VRPIS",
+  "aliases": [
+   "routing problem with intermediate stops",
+   "RPIS"
+  ],
+  "short": "A vehicle routing problem where vehicles may make intermediate stops to replenish a resource.",
+  "more": "The review groups such problems by resource: goods, fuel or charge, and driver time. Variants are coded by time limit type, replenishment time, full or partial replenishment, and node or arc consumption.",
+  "paper": "10",
+  "see_also": [
+   "intermediate stop",
+   "hotel selection"
+  ]
+ }
+]

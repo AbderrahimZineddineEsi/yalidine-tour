@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" font-family="system-ui, sans-serif" font-size="14">
+<text x="360" y="20" text-anchor="middle" font-weight="bold">Every step makes two labels: "break here" or "no break here"</text>
+<g fill="#2563eb"><circle cx="60" cy="130" r="14"/><circle cx="260" cy="130" r="14"/><circle cx="460" cy="130" r="14"/><circle cx="660" cy="130" r="14"/></g>
+<g fill="#fff" text-anchor="middle" font-size="13"><text x="60" y="135">a</text><text x="260" y="135">b</text><text x="460" y="135">c</text><text x="660" y="135">d</text></g>
+<g stroke-width="2" fill="none">
+<path d="M74 130 L246 130" stroke="#16a34a"/>
+<path d="M74 125 C140 60 190 60 246 125" stroke="#ea580c"/>
+<path d="M274 130 L446 130" stroke="#16a34a"/>
+<path d="M274 125 C340 60 390 60 446 125" stroke="#ea580c"/>
+<path d="M474 130 L646 130" stroke="#16a34a"/>
+<path d="M474 125 C540 60 590 60 646 125" stroke="#dc2626" stroke-dasharray="5 4"/>
+</g>
+<text x="160" y="55" text-anchor="middle" fill="#ea580c">+ break at a</text>
+<text x="160" y="155" text-anchor="middle" fill="#16a34a">direct</text>
+<text x="560" y="55" text-anchor="middle" fill="#dc2626">pruned: dominated or infeasible</text>
+<text x="360" y="200" text-anchor="middle" font-size="13">Each path = one partial schedule. Dominance keeps a path only if no other path</text>
+<text x="360" y="220" text-anchor="middle" font-size="13">arrives earlier, with less driving/work accumulated, AND with at least as much slack.</text>
+<text x="360" y="250" text-anchor="middle" fill="#6b7280" font-size="13">Breaks are allowed only at customer nodes in this paper.</text>
+</svg>

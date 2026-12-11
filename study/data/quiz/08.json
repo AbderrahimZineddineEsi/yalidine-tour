@@ -1,0 +1,83 @@
+[
+ {
+  "id": "08-01",
+  "paper": "08",
+  "concepts": [
+   "VRPMTW"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In VRPMTW a customer visit must fall:",
+  "options": [
+   "In all of its windows",
+   "In exactly one of its windows",
+   "Anywhere, with a penalty",
+   "Only in the first window"
+  ],
+  "answer": 1,
+  "explain": "One window is chosen per visit."
+ },
+ {
+  "id": "08-02",
+  "paper": "08",
+  "concepts": [
+   "VRPMTW"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "With several windows per customer, the number of window combinations grows exponentially.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Up to t^m combinations, hence the need for a clever algorithm."
+ },
+ {
+  "id": "08-03",
+  "paper": "08",
+  "concepts": [
+   "exact MTW evaluation"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What does the paper's method compute?",
+  "options": [
+   "Best start times minimizing route duration",
+   "The best route order",
+   "A lower bound only",
+   "Hotel choices"
+  ],
+  "answer": 0,
+  "explain": "It is a timing method for a fixed route."
+ },
+ {
+  "id": "08-04",
+  "paper": "08",
+  "concepts": [
+   "multiple time windows"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In your project, which feature creates multiple time windows?",
+  "options": [
+   "Asymmetric roads",
+   "Opening hours by weekday plus Friday closure",
+   "Three objectives",
+   "Driver count"
+  ],
+  "answer": 1,
+  "explain": "A weekly calendar is a list of windows over days."
+ },
+ {
+  "id": "08-05",
+  "paper": "08",
+  "concepts": [
+   "VRPMTW"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Arriving at an agency just after Thursday closing. What does the timing step have to do?",
+  "model_answer": "Pick the next open window (maybe after a weekend), add the waiting time, and shift later visits; or the planner may move the visit elsewhere in the order."
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "term": "timing subproblem",
+  "aliases": [
+   "timing problem"
+  ],
+  "short": "Given a fixed order of visits, decide the time of each visit, check feasibility and compute the cost.",
+  "more": "Search chooses the order; the timing step turns it into a schedule. It is called millions of times, so its speed decides solver speed.",
+  "paper": "07",
+  "see_also": [
+   "route evaluation",
+   "waiting time"
+  ]
+ },
+ {
+  "term": "route evaluation vs route search",
+  "aliases": [],
+  "short": "Evaluation scores one fixed route; search changes the route and tries many.",
+  "more": "Fast re-evaluation (reusing data of unchanged parts) is what makes local search quick.",
+  "paper": "07",
+  "see_also": [
+   "timing subproblem"
+  ]
+ },
+ {
+  "term": "waiting time",
+  "aliases": [
+   "idle time"
+  ],
+  "short": "Time spent doing nothing because you arrived before a window opens.",
+  "more": "Waiting counts in elapsed time. Starting later can remove it.",
+  "paper": "07",
+  "see_also": [
+   "duration minimization"
+  ]
+ },
+ {
+  "term": "duration minimization",
+  "aliases": [],
+  "short": "Choosing the start time so total route time (first start to last end) is smallest.",
+  "more": "Compute earliest dates and total waiting, then shift the start later by the smaller of waiting and forward slack. O(n) with one window per visit.",
+  "paper": "07",
+  "see_also": [
+   "forward time slack",
+   "waiting time"
+  ]
+ },
+ {
+  "term": "forward time slack",
+  "aliases": [
+   "slack"
+  ],
+  "short": "How far the plan can be shifted later without breaking any window.",
+  "more": "Used with total waiting to pick the best start time.",
+  "paper": "07",
+  "see_also": [
+   "duration minimization"
+  ]
+ },
+ {
+  "term": "multiple time windows",
+  "aliases": [
+   "MTW"
+  ],
+  "short": "A visit may happen in any one of several intervals.",
+  "more": "Makes timing harder because you also choose the window. Detailed in 08.",
+  "paper": "07",
+  "see_also": [
+   "VRPMTW"
+  ]
+ },
+ {
+  "term": "time-dependent travel time",
+  "aliases": [
+   "TD travel"
+  ],
+  "short": "Travel time depends on the departure time (traffic).",
+  "more": "Stays easy if leaving later never makes you arrive earlier (FIFO). The hard part is often looking up the data.",
+  "paper": "07",
+  "see_also": [
+   "FIFO"
+  ]
+ },
+ {
+  "term": "FIFO",
+  "aliases": [
+   "first-in first-out"
+  ],
+  "short": "Leaving later never gets you there earlier.",
+  "more": "A common assumption that keeps time-dependent timing simple.",
+  "paper": "07",
+  "see_also": [
+   "time-dependent travel time"
+  ]
+ },
+ {
+  "term": "resource",
+  "aliases": [],
+  "short": "Something consumed or tracked along a sequence (time, load, driving hours).",
+  "more": "Timing is one resource; others (load, rest) can be handled the same way.",
+  "paper": "07",
+  "see_also": [
+   "timing subproblem"
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "12-01",
+  "paper": "12",
+  "concepts": [
+   "orienteering problem"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What is the main difference between OP and TSP?",
+  "options": [
+   "OP has no time limit",
+   "OP picks which places to visit to maximise score",
+   "OP has multiple depots",
+   "OP is solvable exactly in polynomial time"
+  ],
+  "answer": 1,
+  "explain": "In OP not everyone can be visited, so selection and order are decided together."
+ },
+ {
+  "id": "12-02",
+  "paper": "12",
+  "concepts": [
+   "hotel-first decomposition"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does the genetic part of the OPHS memetic algorithm operate on?",
+  "options": [
+   "Full customer permutations",
+   "Hotel sequences",
+   "Edges",
+   "Time windows"
+  ],
+  "answer": 1,
+  "explain": "The crossover and mutation act on hotels; local search fills the trips."
+ },
+ {
+  "id": "12-03",
+  "paper": "12",
+  "concepts": [
+   "OPHS"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "In the paper, the memetic algorithm found 174 optima on average per run.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "174 is the count in the best of 3 runs; the average run found about 125, the same as SVNS."
+ },
+ {
+  "id": "12-04",
+  "paper": "12",
+  "concepts": [
+   "hotel-first decomposition"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What best predicts how hard an OPHS instance is?",
+  "options": [
+   "Number of customers only",
+   "Number of feasible hotel sequences",
+   "Average score",
+   "Number of hotels only"
+  ],
+  "answer": 1,
+  "explain": "The authors found the total number of feasible hotel sequences matters most."
+ },
+ {
+  "id": "12-05",
+  "paper": "12",
+  "concepts": [
+   "OPHS"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What happened to SVNS on some large instances?",
+  "options": [
+   "It crashed",
+   "It found no feasible solution within 360 s",
+   "It beat the memetic algorithm",
+   "It found all optima"
+  ],
+  "answer": 1,
+  "explain": "SVNS listed all feasible hotel sequences first, which is too slow when there are very many."
+ },
+ {
+  "id": "12-06",
+  "paper": "12",
+  "concepts": [
+   "OPHS"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Why does OPHS not match your Level 2 problem directly, and what part transfers?",
+  "model_answer": "You must visit every agency, so score and selection do not apply. The idea of handling hotels as a separate, small search level transfers, and with at most 3 hotels per night a DP over hotels is likely simpler than a genetic search."
+ }
+]

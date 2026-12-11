@@ -1,0 +1,181 @@
+[
+ {
+  "term": "VRP",
+  "aliases": [
+   "vehicle routing problem"
+  ],
+  "short": "The problem of building routes from a depot to serve a set of customers at minimum cost.",
+  "more": "Vehicle routing problem. It generalizes the TSP: with one vehicle and no other rules it is a TSP. Real versions add many rules (attributes).",
+  "paper": "01",
+  "see_also": [
+   "CVRP",
+   "route",
+   "depot"
+  ]
+ },
+ {
+  "term": "depot",
+  "aliases": [],
+  "short": "The base location where every route starts and ends.",
+  "more": "In your Level 2 project the depot is the HQ. In VRP papers it is node 0.",
+  "paper": "01",
+  "see_also": [
+   "route"
+  ]
+ },
+ {
+  "term": "route",
+  "aliases": [],
+  "short": "One round trip from the depot through some customers and back.",
+  "more": "A VRP solution is a set of routes. In your project, a route may correspond to one day.",
+  "paper": "01",
+  "see_also": [
+   "depot",
+   "VRP"
+  ]
+ },
+ {
+  "term": "CVRP",
+  "aliases": [
+   "capacitated VRP"
+  ],
+  "short": "Capacitated VRP: every customer has a demand and every vehicle has a capacity that a route cannot exceed.",
+  "more": "It is the standard base problem for most VRP algorithm papers and benchmarks. Your problem has no capacity.",
+  "paper": "01",
+  "see_also": [
+   "VRP",
+   "VRPTW"
+  ]
+ },
+ {
+  "term": "VRPTW",
+  "aliases": [
+   "VRP with time windows"
+  ],
+  "short": "VRP with time windows: each customer can only be served within a given time interval.",
+  "more": "Waiting is allowed if you arrive early. Late arrival is forbidden (hard) or penalized (soft). It is the closest classic problem to your opening hours.",
+  "paper": "01",
+  "see_also": [
+   "hard time window",
+   "soft time window",
+   "service time"
+  ]
+ },
+ {
+  "term": "attribute",
+  "aliases": [
+   "VRP attribute"
+  ],
+  "short": "One extra constraint, decision or objective added to the base VRP.",
+  "more": "Examples: time windows, driver rules, multiple days, hotel stops. Variants are named by their attributes.",
+  "paper": "01",
+  "see_also": [
+   "rich VRP"
+  ]
+ },
+ {
+  "term": "rich VRP",
+  "aliases": [
+   "rich vehicle routing problem"
+  ],
+  "short": "A VRP with many attributes at once, close to a real application.",
+  "more": "Your Level 2 problem is a rich VRP: several attributes are combined and few papers study that exact combination.",
+  "paper": "01",
+  "see_also": [
+   "attribute"
+  ]
+ },
+ {
+  "term": "hard time window",
+  "aliases": [],
+  "short": "A time window that must never be violated.",
+  "more": "Arriving after the end is infeasible. Arriving early means waiting.",
+  "paper": "01",
+  "see_also": [
+   "soft time window",
+   "VRPTW"
+  ]
+ },
+ {
+  "term": "soft time window",
+  "aliases": [],
+  "short": "A time window that can be violated at a penalty cost.",
+  "more": "It lets a solver pass through infeasible solutions. Used with penalty weights that adapt during the search (→ 04).",
+  "paper": "01",
+  "see_also": [
+   "hard time window"
+  ]
+ },
+ {
+  "term": "service time",
+  "aliases": [],
+  "short": "The time the vehicle spends at a customer to do the visit.",
+  "more": "It counts in the schedule and must fit inside the time window.",
+  "paper": "01",
+  "see_also": [
+   "VRPTW"
+  ]
+ },
+ {
+  "term": "multi-period",
+  "aliases": [
+   "periodic VRP"
+  ],
+  "short": "A problem planned over several periods (days), where each day's decisions affect the next.",
+  "more": "Also called periodic or multi-day. Your tour over many days with a calendar is multi-period.",
+  "paper": "01",
+  "see_also": [
+   "VRP"
+  ]
+ },
+ {
+  "term": "intermediate stop",
+  "aliases": [
+   "IS"
+  ],
+  "short": "A stop on a route that is not a customer visit: recharging, resting, refuelling, a hotel.",
+  "more": "The survey only names it; paper 10 owns the topic. Hotels are your intermediate stops.",
+  "paper": "01",
+  "see_also": [
+   "multi-period"
+  ]
+ },
+ {
+  "term": "BKS",
+  "aliases": [
+   "best known solution"
+  ],
+  "short": "Best known solution: the best solution ever found for a benchmark instance, not always proven optimal.",
+  "more": "Papers report results as a gap to the BKS.",
+  "paper": "01",
+  "see_also": [
+   "gap %",
+   "benchmark instance"
+  ]
+ },
+ {
+  "term": "gap %",
+  "aliases": [
+   "gap",
+   "percent gap"
+  ],
+  "short": "How far a solution cost is above a reference (usually the BKS), in percent.",
+  "more": "A gap of 0.5% means the solution is half a percent more expensive than the BKS.",
+  "paper": "01",
+  "see_also": [
+   "BKS"
+  ]
+ },
+ {
+  "term": "benchmark instance",
+  "aliases": [
+   "instance"
+  ],
+  "short": "A standard test problem, shared by researchers, used to compare algorithms.",
+  "more": "Same data for everyone makes results comparable. Your 201-agency instance plays this role for you.",
+  "paper": "01",
+  "see_also": [
+   "BKS"
+  ]
+ }
+]

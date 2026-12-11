@@ -1,0 +1,83 @@
+[
+ {
+  "id": "18-01",
+  "paper": "18",
+  "concepts": [
+   "LLM-evolved heuristics"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What does the LLM evolve in PyVRP+?",
+  "options": [
+   "Routes",
+   "Code of HGS components",
+   "Instances",
+   "The LLM weights"
+  ],
+  "answer": 1,
+  "explain": "It writes Python functions such as parent selection."
+ },
+ {
+  "id": "18-02",
+  "paper": "18",
+  "concepts": [
+   "metacognitive evolutionary programming"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "Which ablation result shows the structured cycle matters?",
+  "options": [
+   "Reactive evolution gave marginal or negative gains",
+   "Without notes the LLM crashed",
+   "All variants were equal",
+   "The cycle made runs slower"
+  ],
+  "answer": 0,
+  "explain": "Reactive variants gave small or negative gains on some variants."
+ },
+ {
+  "id": "18-03",
+  "paper": "18",
+  "concepts": [
+   "LLM-evolved heuristics"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "The paper states the stopping budget used in the PyVRP experiments.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It does not, which makes equal-effort comparison hard to check."
+ },
+ {
+  "id": "18-04",
+  "paper": "18",
+  "concepts": [
+   "stratified parent selection"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What does the evolved parent selector do?",
+  "options": [
+   "Chooses parents uniformly",
+   "Splits the population by cost and applies diversity pressure per group",
+   "Always picks the two best",
+   "Removes clones"
+  ],
+  "answer": 1,
+  "explain": "It uses cost bands with different diversity pressure."
+ },
+ {
+  "id": "18-05",
+  "paper": "18",
+  "concepts": [
+   "LLM-evolved heuristics"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Name two reasons to be careful with the headline gains.",
+  "model_answer": "No stated stopping budget, no significance tests, best of several evolution runs reported, and gains of a few percent on the PyVRP of that time."
+ }
+]

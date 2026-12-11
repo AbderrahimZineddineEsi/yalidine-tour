@@ -1,0 +1,102 @@
+[
+ {
+  "id": "09-01",
+  "paper": "09",
+  "concepts": [
+   "solver architecture"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why is the local search written in C++?",
+  "options": [
+   "It takes 80-90% of the runtime",
+   "Python cannot do search",
+   "Penalties need C++",
+   "It is required by INFORMS"
+  ],
+  "answer": 0,
+  "explain": "The hot loop is where speed matters; the rest stays in Python."
+ },
+ {
+  "id": "09-02",
+  "paper": "09",
+  "concepts": [
+   "iterated local search"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What did PyVRP v0.13 change?",
+  "options": [
+   "Added a second population",
+   "Replaced the genetic algorithm with iterated local search",
+   "Removed local search",
+   "Dropped time windows"
+  ],
+  "answer": 1,
+  "explain": "The GA, population, crossover and diversity parts were dropped."
+ },
+ {
+  "id": "09-03",
+  "paper": "09",
+  "concepts": [
+   "perturbation"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "How does perturbation differ from GA mutation?",
+  "options": [
+   "It is a stronger change meant to escape a local optimum, with no second parent",
+   "It is a weaker random bit flip",
+   "It needs a population",
+   "It is applied after acceptance"
+  ],
+  "answer": 0,
+  "explain": "There is no crossover in ILS, so perturbation supplies new structure."
+ },
+ {
+  "id": "09-04",
+  "paper": "09",
+  "concepts": [
+   "acceptance criterion"
+  ],
+  "core": true,
+  "type": "tf",
+  "q": "Accepting only improving solutions is always the best ILS rule.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "It gets stuck in local optima; late acceptance or annealing allow some worse solutions."
+ },
+ {
+  "id": "09-05",
+  "paper": "09",
+  "concepts": [
+   "penalty manager"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "What does the penalty manager do?",
+  "options": [
+   "Adjusts violation weights toward a target feasible share",
+   "Picks parents",
+   "Stops the search",
+   "Draws plots"
+  ],
+  "answer": 0,
+  "explain": "It keeps the penalized search balanced between feasible and infeasible."
+ },
+ {
+  "id": "09-06",
+  "paper": "09",
+  "concepts": [
+   "iterated local search",
+   "solver architecture"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Why would a separable architecture help you test GA versus ILS for Level 2?",
+  "model_answer": "If the decoder, local search and penalties are independent parts, you can swap the outer loop and compare fairly with the same evaluation code."
+ }
+]

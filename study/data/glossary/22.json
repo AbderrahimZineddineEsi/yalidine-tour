@@ -1,0 +1,24 @@
+[
+ {
+  "term": "correlated objectives",
+  "aliases": [
+   "redundant objectives"
+  ],
+  "short": "Objectives that rise and fall together, so improving one improves the other.",
+  "more": "With r near 1 the Pareto front is almost one point. A true multi-objective method then adds little.",
+  "paper": "22",
+  "see_also": [
+   "objective conflict analysis"
+  ]
+ },
+ {
+  "term": "objective conflict analysis",
+  "aliases": [],
+  "short": "Checking which objectives really trade off before building a multi-objective solver.",
+  "more": "Sample many solutions, compute correlations and look at the scatter. Drop or merge objectives that never conflict.",
+  "paper": "22",
+  "see_also": [
+   "correlated objectives"
+  ]
+ }
+]

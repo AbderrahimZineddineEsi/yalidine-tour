@@ -1,0 +1,166 @@
+[
+ {
+  "id": "11-01",
+  "paper": "11",
+  "concepts": [
+   "TSPHS",
+   "trip"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "In TSPHS, what is a trip?",
+  "options": [
+   "The whole tour",
+   "One day of the tour between two hotels with bounded length",
+   "A set of hotels",
+   "A single edge"
+  ],
+  "answer": 1,
+  "explain": "A tour is the chain of trips; each trip ends where the next begins."
+ },
+ {
+  "id": "11-02",
+  "paper": "11",
+  "concepts": [
+   "hotel-aware Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "What are the nodes of the hotel-aware Split graph?",
+  "options": [
+   "Customers only",
+   "Pairs of (position in the order, hotel)",
+   "Hotels only",
+   "Trips already built"
+  ],
+  "answer": 1,
+  "explain": "A node means staying at hotel h before the customer at position i, so cut and hotel are chosen together."
+ },
+ {
+  "id": "11-03",
+  "paper": "11",
+  "concepts": [
+   "hotel-aware Split"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why is Split applied after a TSP tour that ignores L?",
+  "options": [
+   "Because the tour is optimal for TSPHS",
+   "Because Split can cut a long order optimally into feasible trips",
+   "Because Dijkstra needs a TSP tour",
+   "Because hotels must be removed first"
+  ],
+  "answer": 1,
+  "explain": "The TSP tour gives a good order, and Split makes it feasible with the best trip cuts and hotels."
+ },
+ {
+  "id": "11-04",
+  "paper": "11",
+  "concepts": [
+   "JoinTrips"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "Why is JoinTrips risky for the Level 2 problem?",
+  "options": [
+   "It adds hotels",
+   "It reverses trips, which changes time and feasibility when travel is asymmetric or windows apply",
+   "It needs a population",
+   "It is slow"
+  ],
+  "answer": 1,
+  "explain": "Reversed trips are only equal in length on symmetric graphs; with asymmetry or opening hours they may be longer or infeasible."
+ },
+ {
+  "id": "11-05",
+  "paper": "11",
+  "concepts": [
+   "ChangeHotels"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "ChangeHotels replaces a night hotel without changing the customers of the two trips around it.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explain": "Only the hotel changes, so the end of one trip and the start of the next move to the new hotel."
+ },
+ {
+  "id": "11-06",
+  "paper": "11",
+  "concepts": [
+   "day length limit"
+  ],
+  "core": true,
+  "type": "mcq",
+  "q": "How does the algorithm handle trips that exceed L during search?",
+  "options": [
+   "Rejects the move",
+   "Charges a large penalty on the excess",
+   "Splits the trip randomly",
+   "Ignores L"
+  ],
+  "answer": 1,
+  "explain": "The excess is penalised, so the search can pass through infeasible states and recover."
+ },
+ {
+  "id": "11-07",
+  "paper": "11",
+  "concepts": [
+   "VND (best-improvement)"
+  ],
+  "core": false,
+  "type": "mcq",
+  "q": "How does their VND differ from your Level 1 VND?",
+  "options": [
+   "It has one neighbourhood",
+   "It searches each neighbourhood fully and takes the best move",
+   "It uses a population",
+   "It is random"
+  ],
+  "answer": 1,
+  "explain": "Level 1 used first-improvement; here the best move in the neighbourhood is applied."
+ },
+ {
+  "id": "11-08",
+  "paper": "11",
+  "concepts": [
+   "ChangeHotels",
+   "JoinTrips"
+  ],
+  "core": false,
+  "type": "tf",
+  "q": "Both hotel moves are applied during the perturbation phase of the algorithm.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explain": "The perturbations randomly relocate customers and randomly change hotels; ChangeHotels and JoinTrips are VND neighbourhoods."
+ },
+ {
+  "id": "11-09",
+  "paper": "11",
+  "concepts": [
+   "hotel-aware Split"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Sketch how you would change the hotel-aware Split so each arc respects opening hours over a calendar.",
+  "model_answer": "Arc weights must come from simulating a day: start at a hotel, drive the customers in order, wait for windows, stop at the end hotel. The state also needs the day or clock so closed days are handled. This makes the graph larger and needs a labeling step."
+ },
+ {
+  "id": "11-10",
+  "paper": "11",
+  "concepts": [
+   "JoinTrips"
+  ],
+  "core": true,
+  "type": "open",
+  "q": "Explain why JoinTrips lowers the number of trips and what can go wrong.",
+  "model_answer": "Two trips that share a hotel can be merged into one longer trip if the combined length fits L, so a hotel disappears and a day is saved. The merge may reverse a trip, which is only safe if travel times are symmetric and time constraints stay satisfied."
+ }
+]
